@@ -1,0 +1,60 @@
+workflows:
+  ios-simulator-check:
+    name: iOS build + simulator screens (no signing)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    triggering:
+      events: [push]
+      branch_patterns:
+        - pattern: main
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          cd ios
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+      - name: Build for simulator
+        script: |
+          cd ios
+          xcodebuild build -project LockIn.xcodeproj -scheme LockIn -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$CM_BUILD_DIR/dd" CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -40; tail -40 build.log; exit 1; }
+          grep -E "Bundled site" build.log || true
+      - name: Check the guest book site is inside the app
+        script: |
+          APP=$(find "$CM_BUILD_DIR/dd" -name LockIn.app -path '*iphonesimulator*' | head -1)
+          for f in Site/lux/home-royal.html Site/lux/book.html Site/lux/catalog.html Site/lux/host.html Site/lux/vendor/three.module.min.js Site/demo/fonts/pinyon-script-400.woff2; do
+            test -f "$APP/$f" || { echo "missing $f in the app"; exit 1; }
+          done
+          du -sh "$APP" "$APP/Site"
+      - name: Open every tab on iPhone and iPad simulators
+        script: |
+          APP=$(find "$CM_BUILD_DIR/dd" -name LockIn.app -path '*iphonesimulator*' | head -1)
+          mkdir -p "$CM_BUILD_DIR/shots"
+          pick() { xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          for pref in sys.argv[1:]:
+              for r,l in sorted(d.items(), reverse=True):
+                  if 'iOS' not in r: continue
+                  for x in l:
+                      if x['name'].startswith(pref): print(x['udid']); sys.exit()
+          sys.exit(1)" "$@"; }
+          run() { U=$1; P=$2
+            xcrun simctl boot "$U" || true; xcrun simctl bootstatus "$U" -b; sleep 15
+            for t in 1 2 3; do xcrun simctl install "$U" "$APP" && break; sleep 10; done
+            for tab in home book designs drafts events; do
+              xcrun simctl terminate "$U" com.aulxapps.lockin 2>/dev/null || true
+              xcrun simctl launch "$U" com.aulxapps.lockin -tab $tab; sleep 14
+              xcrun simctl io "$U" screenshot "$CM_BUILD_DIR/shots/$P-$tab.png"
+            done
+            xcrun simctl shutdown "$U" || true; }
+          run "$(pick 'iPhone 17 Pro' 'iPhone 16 Pro' 'iPhone 1')" iphone
+          run "$(pick 'iPad Pro 13' 'iPad Air 13' 'iPad Pro' 'iPad')" ipad
+          ls -la "$CM_BUILD_DIR/shots"
+    artifacts:
+      - shots/*.png
+      - ios/build.log
