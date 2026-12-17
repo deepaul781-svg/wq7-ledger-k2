@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LockIn Invitations</title>
+<meta name="claude:search" content="Homepage for LockIn cinematic digital invitations: a sealed envelope that opens into an illustrated scene, a frame-by-frame scroll story of the opening, occasion browsing with animated previews, two design pathways (South Asian luxury and contemporary European) and an invitation studio. Private preview.">
+<link rel="stylesheet" href="lux.css">
+<style>
+/* VOICE: a fashion-house lookbook: quiet, confident, generous space. IDEA: the invitation as a short film; the page is its title sequence.
+   PICTURE: the approved envelope and scene art, playing once in a silver phone. COLOUR: ivory, silver, sage, mist blue. TYPE: Cormorant display, Josefin UI.
+   LAYOUT: full-bleed hero, a pinned frame-by-frame scroll story, then browsing, pathways and honest status. */
+:root{--bg:#f7f5ef;--ink:#26332f;--soft:#5a6763;--line:#e2ddd1;--sage:#6f8f80;--mist:#dceaf0;--silver:#c8cbcf;--gold:#b08d57}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 'Josefin Sans',system-ui,sans-serif}
+.d{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+a{color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);font:600 15px/1 'Josefin Sans';text-decoration:none;cursor:pointer;background:transparent;color:var(--ink)}
+.b.p{background:var(--ink);color:#f7f5ef}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.6,.2,1)}.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);background:rgba(247,245,239,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(226,221,209,.7)}
+.logo{font:600 26px/1 'Cormorant Garamond',serif;text-decoration:none}.logo i{font-style:normal;color:var(--sage)}
+.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}.top nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--soft)}
+.top nav a:hover{color:var(--ink);background:#eef2ef}
+@media(max-width:620px){.top nav a.hide{display:none}}
+</style>
+<header class="top"><a class="logo" href="index.html">Lock<i>In</i></a><nav aria-label="Main"><a class="hide" href="#designs">Designs</a><a class="hide" href="#how">The opening</a><a href="studio.html">Studio</a><a href="dashboard.html">Guests</a></nav></header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(40px,6vw,90px);
+  background:radial-gradient(900px 600px at 85% 10%,var(--mist),transparent 60%),radial-gradient(700px 500px at 0% 100%,#efe7d6,transparent 60%),var(--bg)}
+.hero .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.96;margin:0 0 22px;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--sage)}
+.hero p.l{font-size:clamp(18px,1.6vw,21px);max-width:34ch;color:var(--soft);margin:0 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.ph{position:relative;justify-self:center;width:min(360px,80vw);aspect-ratio:9/19.5;border-radius:48px;padding:11px;background:linear-gradient(145deg,#f6f7f8,#c8cbcf 40%,#eef0f1 70%,#b8bcc1);
+  box-shadow:0 50px 90px -40px rgba(60,80,90,.55),inset 0 0 0 1px rgba(255,255,255,.8)}
+.ph .sc{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#eee}
+.ph .sc>div{position:absolute;inset:0;background:center/cover no-repeat}
+.ph .f1{animation:f1 4.2s cubic-bezier(.45,0,.25,1) .6s both}
+@keyframes f1{0%{transform:scale(1);filter:none}35%{transform:scale(1.25);filter:blur(10px) brightness(1.3)}48%,100%{transform:scale(1.3);filter:blur(16px) brightness(1.4);opacity:0}}
+.ph .f2{animation:f2 4.2s cubic-bezier(.2,.6,.3,1) .6s both}
+@keyframes f2{0%,36%{opacity:0;filter:blur(16px) brightness(1.4);transform:scale(1.06)}58%{opacity:1;filter:none;transform:scale(1)}100%{opacity:1}}
+.ph .f2 .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 18px 26px;text-align:center;background:linear-gradient(180deg,transparent,rgba(251,243,228,.95) 55%);color:#7a3a22}
+.ph .f2 .cap b{display:block;font:400 46px/1 'Great Vibes',cursive}.ph .f2 .cap span{font:600 11px/1.6 'Josefin Sans';letter-spacing:.1em;color:#5a3a2e}
+.ph .again{position:absolute;right:12px;bottom:-56px;font-size:14px}
+.ph.replay .f1,.ph.replay .f2{animation:none}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.ph{margin-top:10px}}
+</style>
+<section class="hero" aria-labelledby="h1"><div class="in">
+  <div><h1 class="d" id="h1">Invitations that open <em>like a film</em></h1>
+    <p class="l">A wax seal that breaks, palace doors that swing wide, and your celebration revealed in one unhurried breath. Then everything your guests need, on any phone.</p>
+    <div class="cta"><a class="b p" href="invite.html?t=royal-punjabi">Open the Royal Punjabi invitation</a><a class="b" href="studio.html">Design your own</a></div>
+    <div class="meta"><span>Works on iPhone, Android and desktop</span><span>Respects reduced motion</span><span>No guest log-in</span></div></div>
+  <div class="ph" id="ph" aria-label="A preview of the invitation opening, playing once"><div class="sc">
+    <div class="f2" style="background-image:url('../demo/films/royal-punjabi/hero.jpg')"><div class="cap"><b>Simran &amp; Arjun</b><span>20 MARCH 2027 · SAMODE PALACE</span></div></div>
+    <div class="f1" style="background-image:url('../demo/films/royal-punjabi/envelope.jpg')"></div></div>
+    <button class="b again" type="button" id="again">Play again</button></div>
+</div></section>
+
+<style>
+.how{position:relative;height:360vh}
+.how .pin{position:sticky;top:64px;height:calc(100vh - 64px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,60px);align-items:center;padding:0 max(5vw,16px);max-width:1340px;margin:0 auto}
+.how h2{font-size:clamp(38px,5vw,64px);line-height:1;margin:0 0 18px}
+.how ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.how li{padding:14px 18px;border-left:3px solid var(--line);color:var(--soft);transition:color .4s,border-color .4s}
+.how li b{display:block;font:600 22px/1.2 'Cormorant Garamond',serif;color:var(--ink)}
+.how li.on{border-color:var(--sage);color:var(--ink)}
+.film{position:relative;height:min(78vh,720px);aspect-ratio:2/3;justify-self:center;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(40,60,60,.6);background:#e9e3d6}
+.film>div{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .6s ease,filter .6s ease,transform .8s ease}
+.film>div.on{opacity:1}
+.film .s2{filter:blur(14px) brightness(1.25);transform:scale(1.35)}
+.film .bar{position:absolute;left:16px;right:16px;bottom:14px;height:3px;border-radius:3px;background:rgba(255,255,255,.4);opacity:1}
+.film .bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+@media(max-width:860px){.how{height:auto}.how .pin{position:static;height:auto;grid-template-columns:1fr;padding-block:56px}.film{height:auto;width:min(420px,100%)}}
+</style>
+<section class="how" id="how" aria-labelledby="h-how"><div class="pin">
+  <div><h2 class="d" id="h-how">Four seconds, four frames</h2><p style="color:var(--soft);max-width:38ch">Scroll to step through the opening your guests see. Every frame is the approved artwork; nothing is warped or invented.</p>
+    <ol id="steps"><li class="on"><b>The sealed envelope</b>Embroidered silk and a wax monogram, waiting for a tap.</li><li><b>The seal gives way</b>The camera leans in and the envelope melts into warm light.</li>
+    <li><b>The palace doors</b>Carved doors come into focus, then swing open.</li><li><b>The celebration</b>Petals drift, the names arrive, and the scroll begins.</li></ol></div>
+  <div class="film" id="film" aria-hidden="true"><div class="s1 on" style="background-image:url('../demo/films/royal-punjabi/envelope.jpg')"></div><div class="s2" style="background-image:url('../demo/films/royal-punjabi/envelope.jpg')"></div>
+    <div class="s3" style="background-image:url('../demo/films/royal-punjabi/gate.jpg')"></div><div class="s4" style="background-image:url('../demo/films/royal-punjabi/hero.jpg')"></div><div class="bar"><i id="barI"></i></div></div>
+</div></section>
+
+<style>
+.designs{padding:clamp(56px,8vw,120px) max(5vw,16px);max-width:1340px;margin:0 auto}
+.designs h2{font-size:clamp(38px,5vw,64px);line-height:1;margin:0 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 28px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px/1 'Josefin Sans';cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#f7f5ef;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.tile{position:relative;display:block;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:2/3;background:#ddd;box-shadow:0 26px 50px -30px rgba(40,60,60,.55)}
+.tile .im{position:absolute;inset:0;background:center/cover;transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.6,.2,1),filter .9s ease}
+.tile .im.h{opacity:0;transform:scale(1.08);filter:blur(10px)}
+.tile:hover .im.e,.tile:focus-visible .im.e,.tile.peek .im.e{opacity:0;transform:scale(1.2);filter:blur(12px) brightness(1.3)}
+.tile:hover .im.h,.tile:focus-visible .im.h,.tile.peek .im.h{opacity:1;transform:none;filter:none}
+.tile .t{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(180deg,transparent,rgba(30,40,38,.72))}
+.tile .t b{display:block;font:500 26px/1.1 'Cormorant Garamond',serif}
+.tile .tag{position:absolute;top:12px;left:12px}
+.tile[hidden]{display:none}
+</style>
+<section class="designs" id="designs" aria-labelledby="h-d">
+  <h2 class="d reveal" id="h-d">Browse by occasion</h2><p class="reveal" style="color:var(--soft);max-width:52ch;margin:0">Hover, focus or tap a card to see the envelope give way to its scene. Every design here is fully editable in the Studio.</p>
+  <div class="chips" role="group" aria-label="Filter by occasion" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="reveal" style="margin:28px 0 0"><a class="tag real" id="allLink" href="catalog.html" style="font-size:15px;padding:12px 18px;text-decoration:none;white-space:normal;max-width:100%;line-height:1.3">Explore every design by country and occasion</a></p>
+</section>
+
+<style>
+.paths{display:grid;grid-template-columns:1fr 1fr;min-height:88vh}
+.path{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:clamp(24px,4vw,56px);color:#fff;text-decoration:none;isolation:isolate}
+.path .im{position:absolute;inset:0;background:center/cover;z-index:-1;transition:transform 1.6s cubic-bezier(.2,.6,.2,1)}
+.path:hover .im{transform:scale(1.04)}
+.path::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(30,36,34,.7))}
+.path h3{font:500 clamp(36px,4.4vw,58px)/1 'Cormorant Garamond',serif;margin:0 0 10px}
+.path p{max-width:36ch;margin:0 0 16px}
+.path .b{border-color:#fff;color:#fff}
+@media(max-width:760px){.paths{grid-template-columns:1fr}.path{min-height:76vh}}
+</style>
+<section class="paths" aria-label="Two design pathways">
+  <a class="path" href="invite.html?t=royal-punjabi"><div class="im" style="background-image:url('../demo/films/royal-punjabi/hero.jpg')"></div><div class="reveal">
+    <span class="tag real" style="margin-bottom:12px">Studio design</span><h3>South Asian luxury</h3><p>Marigold silk, carved palace doors and four evenings of celebration, from Mehndi to Reception.</p><span class="b">Open Royal Punjabi</span></div></a>
+  <a class="path" href="invite.html?t=european-chateau"><div class="im" style="background-image:url('../demo/films/european-chateau/hero.jpg')"></div><div class="reveal">
+    <span class="tag real" style="margin-bottom:12px">Studio design</span><h3>Contemporary European</h3><p>Ivory linen, a rose wax seal and a château terrace that comes slowly into focus.</p><span class="b">Open Château</span></div></a>
+</section>
+
+<style>
+.status{padding:clamp(56px,8vw,110px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.status h2{font-size:clamp(34px,4.4vw,56px);line-height:1.05;margin:0 0 26px}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.feat div{border:1px solid var(--line);border-radius:20px;padding:20px;background:#fffdf8}
+.feat b{display:block;font:600 22px/1.2 'Cormorant Garamond',serif;margin:10px 0 6px}
+.feat p{margin:0;color:var(--soft);font-size:15px}
+.end{text-align:center;padding:clamp(56px,8vw,110px) 20px;background:linear-gradient(180deg,var(--bg),var(--mist))}
+.end h2{font-size:clamp(38px,5vw,64px);margin:0 0 18px}
+footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line)}
+</style>
+<section class="status" aria-labelledby="h-s"><h2 class="d reveal" id="h-s">What is working today, and what is not yet</h2><div class="feat" id="feat"></div></section>
+<section class="end"><h2 class="d reveal">Make one for your celebration</h2><a class="b p" href="studio.html">Open the Studio</a></section>
+<footer><span>LockIn private preview. All names, venues and guests are made up. Illustrations are LockIn's approved artwork.</span><span>Nothing here is published or sent.</span></footer>
+
+<script src="schema.js"></script>
+<script src="catalog-data.js"></script>
+<script src="catalog.js"></script>
+<script>
+{
+const L = window.LUX, esc = L.esc, $ = s => document.querySelector(s);
+/* hero phone: plays once; "Play again" restarts it */
+$("#again").onclick = () => { const p = $("#ph"); p.classList.add("replay"); void p.offsetWidth; p.classList.remove("replay"); };
+/* designs */
+const items = [...Object.values(L.templates).filter(t => !t.catalog).map(t => ({ id: t.id, name: t.name, occ: t.occasion, env: L.envelopes[t.envelope].img, hero: t.art.hero, href: `invite.html?t=${t.id}`, studio: true, sub: t.pathway })),
+  ...L.classic.map(c => ({ id: c.id, name: c.name, occ: c.occasion, env: c.img, hero: c.hero, href: c.href, studio: false, sub: "Classic player" }))];
+const OCC = [["all", "All"], ["wedding", "Weddings"], ["south-asian", "South Asian"], ["european", "European"], ["destination", "Destination"], ["birthday", "Birthdays"], ["baby-shower", "Baby showers"]];
+$("#chips").innerHTML = OCC.map(([k, n], i) => `<button type="button" data-o="${k}" aria-pressed="${!i}">${n}</button>`).join("");
+$("#grid").innerHTML = items.map(it => `<a class="tile" href="${esc(it.href)}" data-occ="${esc(it.occ.join(" "))}"><div class="im h" style="background-image:url('${esc(it.hero)}')"></div><div class="im e" style="background-image:url('${esc(it.env)}')"></div>
+  <span class="tag ${it.studio ? "real" : "soon"}">${it.studio ? "Studio design" : "Classic player"}</span><div class="t"><b>${esc(it.name)}</b><span>${esc(it.sub)}</span></div></a>`).join("");
+$("#chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".tile").forEach(t => t.hidden = b.dataset.o !== "all" && !t.dataset.occ.split(" ").includes(b.dataset.o)); };
+{ const n = L.catalog ? L.catalog.ids.length + 5 : 5; $("#allLink").textContent = `Explore all ${n} designs by country and occasion`; }
+/* touch: first tap peeks, second opens */
+document.querySelectorAll(".tile").forEach(t => t.addEventListener("click", e => { if (matchMedia("(hover:none)").matches && !t.classList.contains("peek")) { e.preventDefault(); document.querySelectorAll(".tile.peek").forEach(x => x.classList.remove("peek")); t.classList.add("peek"); } }));
+/* status */
+const F = [["real", "Live studio preview", "Edit names, dates, venue, photos, lettering, colour, envelope, opening, music, events and section order, and watch the phone update."],
+  ["real", "Cinematic openings", "Palace doors, rack focus or a simple fade, built from the approved art; still cut for reduced motion."],
+  ["real", "Household RSVP", "Each household replies per guest and per event, with dietary needs. Saved in the guest's browser in this preview."],
+  ["demo", "Guest dashboard", "Groups, invite links, responses, event counts and dietary totals, from sample guests plus replies made in this browser."],
+  ["soon", "Sending and live replies", "SMS, email and a shared reply database are not connected yet. Nothing is sent from this preview."],
+  ["real", "Five designs on one engine", "Royal Punjabi, Château, Golden Hour Birthday, Santorini Sunset and Cloud Nine Baby Shower are all described as data in one schema; new designs need no new code."]];
+$("#feat").innerHTML = F.map(([k, t, p]) => `<div class="reveal"><span class="tag ${k}">${k === "real" ? "Working" : k === "demo" ? "Demo data" : "Not connected yet"}</span><b>${esc(t)}</b><p>${esc(p)}</p></div>`).join("");
+/* reveal on scroll, once */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+document.querySelectorAll(".reveal").forEach(el => L.reduced() ? el.classList.add("in") : io.observe(el));
+/* the pinned film: scroll position chooses the frame (runs only on scroll) */
+const how = $("#how"), steps = [...document.querySelectorAll("#steps li")], fr = [...document.querySelectorAll("#film>div:not(.bar)")];
+let raf = 0, cur = 0;
+function step() { raf = 0; if (matchMedia("(max-width:860px)").matches) return;
+  const r = how.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))), i = Math.min(3, Math.floor(p * 4));
+  $("#barI").style.width = (p * 100).toFixed(1) + "%"; if (i === cur) return; cur = i;
+  fr.forEach((f, k) => f.classList.toggle("on", k === i || (k === 3 && i === 3))); steps.forEach((s, k) => s.classList.toggle("on", k === i)); }
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
+/* on phones the frames become a tap-through */
+$("#film").addEventListener("click", () => { cur = (cur + 1) % 4; fr.forEach((f, k) => f.classList.toggle("on", k === cur)); steps.forEach((s, k) => s.classList.toggle("on", k === cur)); });
+}
+</script>
+</body>
+</html>

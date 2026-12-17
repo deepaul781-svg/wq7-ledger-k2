@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Invitation preview · LockIn</title>
+<link rel="stylesheet" href="lux.css">
+<style>
+:root{--ivory:#f9f7f2;--slate:#263b3b;--soft:#5b6b69;--line:#e0e7e5;--blue:#e4f0f8;--sage:#e4efe8}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(800px 500px at 90% 0,var(--blue),transparent 60%),radial-gradient(700px 500px at 0 100%,var(--sage),transparent 60%),var(--ivory);
+  color:var(--slate);font:400 16px/1.6 'Josefin Sans',system-ui,sans-serif;padding:24px}
+.card{max-width:460px;width:100%;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 26px;text-align:center;box-shadow:0 8px 36px rgba(38,59,59,.08)}
+.logo{font:600 18px/1 'Cormorant Garamond',serif;letter-spacing:.3em;margin:0 0 22px}
+h1{font:500 34px/1.1 'Cormorant Garamond',serif;margin:0 0 10px}
+p{color:var(--soft);margin:0 0 12px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--slate);color:#fff;text-decoration:none;font-weight:600;margin-top:10px}
+.note{font-size:13px;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card" aria-live="polite">
+  <p class="logo">LOCKIN</p>
+  <h1 id="h">Opening your invitation…</h1>
+  <p id="m">One moment.</p>
+  <a class="btn" id="b" href="home-preview.html" hidden>Explore LockIn</a>
+  <p class="note">Local preview. These links only open in the browser that made them, and nothing is sent anywhere.</p>
+</main>
+<script src="drafts.js"></script>
+<script>
+{
+  const q = new URLSearchParams(location.search), tk = q.get("p") || "", h = q.get("h") || "";
+  const S = LuxDrafts.createStore({ adapter: LuxDrafts.localAdapter() }), r = S.resolve(tk);
+  const show = (title, msg) => { document.title = title + " · LockIn"; document.getElementById("h").textContent = title; document.getElementById("m").textContent = msg; document.getElementById("b").hidden = false; document.body.dataset.status = r.status; };
+  const when = t => new Date(t).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+  if (r.status === "ok") {
+    document.body.dataset.status = "ok";
+    location.replace("invite.html?preview=" + encodeURIComponent(tk) + (LuxDrafts.patterns.HID.test(h) ? "&h=" + encodeURIComponent(h) : ""));
+  } else if (r.status === "expired") show("This preview has expired", `It was open until ${when(r.preview.expires)}. Ask the host to share a new preview link.`);
+  else if (r.status === "revoked") show("This preview has been closed", "The host has closed this link. Ask them for the current one.");
+  else if (r.status === "invalid") show("This link looks incomplete", "Check that the whole link was copied, or ask the host to send it again.");
+  else show("We couldn't find this preview", "Preview links only open in the browser they were made in, and may have been removed by the host.");
+}
+</script>
+</body>
+</html>

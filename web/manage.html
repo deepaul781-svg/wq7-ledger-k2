@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My invitations · LockIn Invites</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="inv/studio.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./">Lock<b>In</b> Invites</a><a class="btn" href="studio.html">New invitation</a></header>
+<main style="max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 80px" id="out"><p class="note">Loading…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js" charset="utf-8"></script>
+<script src="inv/core.js" charset="utf-8"></script>
+<script>
+(function () {
+  const { api, store, esc, fmtDate } = LK, out = document.getElementById("out");
+  const toast = m => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 3000); };
+  const list = () => store.get("lk_hosted_invites", []);
+  function home() {
+    const l = list();
+    out.innerHTML = `<h1>My invitations</h1>${l.length ? l.map(x => `<div class="card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><h3 style="margin:0">${esc(x.names)}</h3><span class="note">${esc(fmtDate(x.date, "en"))}</span></div><a class="btn" href="#${esc(x.slug)}.${esc(x.token)}">Replies &amp; links</a></div>`).join("") : `<div class="card"><p>No invitations on this device yet.</p><a class="btn" href="studio.html">Create one</a></div>`}
+      <p class="note">Invitations are linked to this device. Open your private host link on another phone to manage it there.</p>`;
+  }
+  async function dash(slug, token) {
+    out.innerHTML = '<p class="note">Loading replies…</p>';
+    let r; try { r = await api.host(slug, token); } catch (e) { out.innerHTML = `<div class="card"><p>${esc(e.message)}</p><a href="#">Back</a></div>`; return; }
+    const l = list(); if (!l.some(x => x.slug === slug)) { l.unshift({ slug, token, names: r.data.names, date: r.data.date }); store.set("lk_hosted_invites", l.slice(0, 50)); }
+    const rs = r.rsvps || [], yes = rs.filter(x => x.attending), no = rs.filter(x => !x.attending), heads = yes.reduce((a, x) => a + (x.party_size || 1), 0);
+    const guests = r.data.guests || [], replied = new Set(rs.map(x => x.guest_ref).filter(x => x != null)), pending = guests.map((g, i) => ({ ...g, i })).filter(g => !replied.has(g.i));
+    const count = arr => { const m = {}; arr.forEach(v => { if (v) m[v] = (m[v] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+    const diets = count(yes.flatMap(x => x.diet || [])), meals = count(yes.map(x => x.meal)), songs = yes.map(x => x.song).filter(Boolean);
+    const base = location.href.replace(/manage\.html.*$/, ""), url = `${base}invite.html?i=${slug}`;
+    out.innerHTML = `<p><a href="#">← My invitations</a></p><h1>${esc(r.data.names)}</h1><p class="note">${esc(fmtDate(r.data.date, "en"))} · <a target="_blank" rel="noopener" href="${esc(url)}">Open invitation</a> · <a href="studio.html#edit=${esc(slug)}.${esc(token)}">Edit</a></p>
+      <div class="stats"><div><b>${heads}</b>Guests coming</div><div><b>${yes.length}</b>Accepted</div><div><b>${no.length}</b>Declined</div><div><b>${pending.length}</b>Not replied</div></div>
+      ${diets.length || meals.length ? `<div class="card"><h3>For the caterer</h3>${meals.length ? `<p><b>Mains:</b> ${meals.map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>` : ""}${diets.length ? `<p><b>Dietary:</b> ${diets.map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>` : ""}</div>` : ""}
+      ${songs.length ? `<div class="card"><h3>Song requests</h3><p>${songs.map(esc).join(" · ")}</p></div>` : ""}
+      <div class="card"><div class="chips" style="justify-content:space-between;margin:0"><h3 style="margin:0">Replies</h3><button class="btn ghost" type="button" id="csv">Download CSV</button></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Reply</th><th class="n">Guests</th><th>Dietary</th><th>Main</th><th>Phone</th><th>Note</th></tr></thead><tbody>
+      ${rs.map(x => `<tr><td>${esc(x.name)}</td><td>${x.attending ? "Coming" : "Declined"}</td><td class="n">${x.party_size || 0}</td><td>${esc([...(x.diet || []), x.diet_other].filter(Boolean).join(", "))}</td><td>${esc(x.meal)}</td><td>${esc(x.phone)}</td><td>${esc([x.answer, x.note, x.song ? "Song: " + x.song : ""].filter(Boolean).join(" · "))}</td></tr>`).join("") || '<tr><td colspan="7" class="note">No replies yet.</td></tr>'}
+      </tbody></table></div></div>
+      ${pending.length ? `<div class="card"><h3>Still to reply</h3><div class="links">${pending.map(g => { const u = `${url}&g=${g.i}`, m = `Dear ${g.name},\nJust a gentle reminder to RSVP to ${r.data.names}'s invitation:\n${u}`; return `<div><span>${esc(g.name)}${g.group ? " · " + esc(g.group) : ""}</span><a class="chip" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">Send reminder</a></div>`; }).join("")}</div></div>` : ""}
+      <div class="card"><h3>Delete invitation</h3><p class="note">This removes the invitation and all replies for good.</p><button class="btn plain" type="button" id="del">Delete invitation</button></div>`;
+    document.getElementById("csv").onclick = () => {
+      const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [["Name", "Reply", "Guests", "Dietary", "Other dietary", "Main", "Song", "Phone", "Email", "Answer", "Note", "Updated"], ...rs.map(x => [x.name, x.attending ? "Coming" : "Declined", x.party_size, (x.diet || []).join("; "), x.diet_other, x.meal, x.song, x.phone, x.email, x.answer, x.note, x.updated_at])];
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(q).join(",")).join("\n")], { type: "text/csv" })); a.download = `rsvps-${slug}.csv`; a.click();
+    };
+    document.getElementById("del").onclick = async () => { if (!confirm("Delete this invitation and every reply? This cannot be undone.")) return; try { await api.remove(slug, token); store.set("lk_hosted_invites", list().filter(x => x.slug !== slug)); location.hash = ""; toast("Invitation deleted"); } catch (e) { toast(e.message); } };
+  }
+  function route() { const m = location.hash.match(/^#([a-z0-9]{6,12})\.([0-9a-f]{20,64})$/); if (m) dash(m[1], m[2]); else home(); }
+  addEventListener("hashchange", route); route();
+})();
+</script>
+</body>
+</html>

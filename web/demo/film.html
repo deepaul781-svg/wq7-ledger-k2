@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sample invitation · LockIn</title>
+<script>
+/* Self-hosted fonts (SIL Open Font License, see fonts/). Skipped in fast mode (data saver, very slow network or ?fast=1). */
+(function () {
+  var q = new URLSearchParams(location.search), c = navigator.connection || {}, pref = null;
+  try { pref = JSON.parse(localStorage.getItem("lk.speed")); } catch (e) {}
+  var fast = q.get("fast") === "1" || (q.get("fast") !== "0" && (pref === "fast" || (!pref && (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")))));
+  window.__lkFastBoot = fast;
+  /* Reduced motion from the first paint: the same choice the player makes later (?motion=, saved choice, system setting),
+     applied now so nothing on the envelope screen starts moving while the template data is still loading.
+     Only "reduce" is set here; full motion is left exactly as before, for the player to apply. */
+  var m = q.get("motion"); try { m = m || JSON.parse(localStorage.getItem("lk.motion")); } catch (e) {}
+  if (m === "reduce" || (!m && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.dataset.motion = "reduce";
+  if (fast) return;
+  var F = [["Pinyon Script", "pinyon-script-400", 400], ["Great Vibes", "great-vibes-400", 400], ["Parisienne", "parisienne-400", 400], ["Sacramento", "sacramento-400", 400],
+    ["Yeseva One", "yeseva-one-400", 400], ["Josefin Sans", "josefin-sans-400", 400], ["Josefin Sans", "josefin-sans-600", 600],
+    ["Cormorant Garamond", "cormorant-garamond-500", 500], ["Cormorant Garamond", "cormorant-garamond-600", 600], ["Cormorant Garamond", "cormorant-garamond-500-italic", 500, "italic"]];
+  var el = document.createElement("style");
+  el.textContent = F.map(function (f) { return "@font-face{font-family:'" + f[0] + "';src:url(fonts/" + f[1] + ".woff2) format('woff2');font-weight:" + f[2] + ";font-style:" + (f[3] || "normal") + ";font-display:swap}"; }).join("");
+  document.head.appendChild(el);
+})();
+</script>
+<style>
+:root{--ink:#3a3128;--g1:#e6cf98;--g2:#a7782c;--card:#fffaf2;--cardink:#3b2a1e;--accent:#9a6b22;--heroink:#fff8ec;--script:'Great Vibes',cursive;--serif:'Cormorant Garamond',Georgia,serif;--scale:1;
+  --ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--soft:#5f5446}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f4efe6;color:var(--cardink);font:18px/1.55 var(--serif);-webkit-text-size-adjust:100%}
+body{min-height:100svh;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #7fb0cf;outline-offset:3px;border-radius:6px}
+
+/* the frame: a phone-shaped stage, full screen on phones, centred with a soft blurred backdrop on wide screens */
+#backdrop{position:fixed;inset:-40px;background:center/cover var(--bd,none);filter:blur(28px) saturate(1.1) brightness(.75);transform:scale(1.1);z-index:0}
+.frame{position:relative;z-index:1;width:min(100vw,480px);margin:0 auto;min-height:100svh;background:#1b1410;box-shadow:0 0 60px rgba(0,0,0,.35);isolation:isolate}
+@media (min-width:600px){.frame{border-left:1px solid rgba(255,255,255,.15);border-right:1px solid rgba(255,255,255,.15)}}
+
+/* ---------- opening scenes ---------- */
+.scene{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,480px);transform:translateX(-50%);overflow:hidden;z-index:6;background:#140f0b}
+.scene[hidden]{display:none}
+.scene .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) var(--fy,50%)}
+#envOpen{opacity:0}
+#stage .pic{animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.035)}}
+#stage.opening .pic{animation:none}
+.sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite;pointer-events:none;mix-blend-mode:soft-light}
+@keyframes sheen{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.scrimT,.scrimB{position:absolute;left:0;right:0;pointer-events:none}
+.scrimT{top:0;height:30%;background:linear-gradient(rgba(20,14,10,.62),transparent)}
+.scrimB{bottom:0;height:34%;background:linear-gradient(transparent,rgba(20,14,10,.7))}
+.who{position:absolute;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;color:#fff8ec;text-shadow:0 1px 12px rgba(0,0,0,.5);transition:opacity .5s}
+.who small{display:block;font:600 11px/1 var(--ui);letter-spacing:.32em;text-transform:uppercase;opacity:.92}
+.who b{display:block;font:400 calc(40px*var(--scale)) /1.15 var(--script);margin-top:8px}
+.tapline{position:absolute;bottom:max(24px,calc(env(safe-area-inset-bottom) + 14px));left:0;right:0;text-align:center;color:#fff8ec;transition:opacity .5s}
+.tapline p{margin:0;font:600 12px/1.4 var(--ui);letter-spacing:.26em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.tapline .st{display:block;margin-top:6px;letter-spacing:.02em;text-transform:none;font:500 14px/1.3 var(--ui)}
+.skiplink{margin-top:10px;background:none;border:0;color:#fff8ec;font:500 14px/1 var(--ui);text-decoration:underline;text-underline-offset:3px;padding:12px;min-height:44px;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+/* frosted backing behind the envelope-screen words: readable over any picture or the neutral landscape sides */
+.who,.tapline p,.skiplink{background:rgba(32,22,15,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.who{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 20px 8px;border-radius:16px}
+.tapline p{display:inline-block;padding:8px 16px;border-radius:999px}
+.skiplink{border-radius:999px;padding:12px 16px}
+.seal{position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:var(--sw,30%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.seal::before,.seal::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:2px solid rgba(255,236,190,.85);animation:ring 2.4s ease-out infinite;pointer-events:none}
+.seal::after{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+#stage.opening .seal::before,#stage.opening .seal::after,#stage.opening .who,#stage.opening .tapline{opacity:0;animation:none}
+.flash{position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:10px;height:10px;transform:translate(-50%,-50%) scale(0);border-radius:50%;background:radial-gradient(circle,rgba(255,244,214,.95),rgba(255,214,140,.5) 40%,transparent 70%);pointer-events:none}
+#stage.opening .flash{animation:flash .7s ease-out forwards}
+@keyframes flash{30%{transform:translate(-50%,-50%) scale(60);opacity:1}100%{transform:translate(-50%,-50%) scale(90);opacity:0}}
+/* closed and open pictures zoom on ONE identical timeline (same start, length, easing and starting scale, taken from the
+   breathing motion at the moment of the tap), so registered parts never double; the open picture only fades in on top */
+#stage.opening #envImg{animation:pushIn 2.2s cubic-bezier(.3,.6,.2,1) forwards}
+#stage.opening #envOpen{animation:pushIn 2.2s cubic-bezier(.3,.6,.2,1) forwards,fadeIn 1.35s cubic-bezier(.3,.6,.2,1) .7s forwards}
+@keyframes pushIn{from{transform:scale(var(--s0,1))}to{transform:scale(var(--s1,1.07))}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* landscape: a portrait envelope is shown whole, centred, at its true shape, with soft neutral linen-toned sides */
+#stage.contain{background:radial-gradient(ellipse at 50% 50%,#efe7da 0%,#e4d9c7 55%,#d3c6b0 100%)}
+#stage.contain{--s1:1}   /* whole picture stays in view: no breathing or push-in zoom that would crop it */
+#stage.contain .pic{object-fit:contain;object-position:50% 50%;animation:none}
+#stage.contain.opening #envImg{animation:pushIn 2.2s cubic-bezier(.3,.6,.2,1) forwards}
+#stage.contain.opening #envOpen{animation:pushIn 2.2s cubic-bezier(.3,.6,.2,1) forwards,fadeIn 1.35s cubic-bezier(.3,.6,.2,1) .7s forwards}
+.bloom{position:absolute;inset:0;background:radial-gradient(circle at var(--sx,50%) 45%,#fff3d6,#f6dcaa 45%,#e9c17a);opacity:0;pointer-events:none}
+#stage.blooming .bloom{animation:bloom .9s ease-in forwards}
+@keyframes bloom{to{opacity:1}}
+
+/* gateway: the doors are the two halves of one picture, swung open in perspective, revealing the scene behind */
+#gate{perspective:900px;background:#140f0b}
+#gate .beyond{position:absolute;inset:0;background:center/cover var(--hero,none);transform:scale(1.18);transition:transform 3s cubic-bezier(.25,.6,.2,1),filter 3s;filter:brightness(1.15)}
+#gate .door{position:absolute;top:0;bottom:0;width:50%;background-image:var(--gate,none);background-size:var(--gw,200%) var(--gh,100%);background-repeat:no-repeat;transition:transform 2.7s cubic-bezier(.55,.05,.25,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#gate .door::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.45));opacity:0;transition:opacity 2.7s}
+/* one picture, cover-cropped across the whole scene at its true proportions; each door shows its own half, seam at the centre */
+#gate .l{left:0;background-position:var(--glx,0) var(--gy,50%);transform-origin:0 50%}
+#gate .r{right:0;background-position:var(--grx,100%) var(--gy,50%);transform-origin:100% 50%}
+#gate .r::after{background:linear-gradient(270deg,rgba(0,0,0,0),rgba(0,0,0,.45))}
+#gate .glow{position:absolute;top:0;bottom:0;left:50%;width:4%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,236,190,.95),transparent);filter:blur(6px);opacity:0;transition:opacity .8s,width 2.6s}
+#gate .push{position:absolute;inset:0;transition:transform 3.2s cubic-bezier(.3,.5,.2,1)}
+#gate.go .glow{opacity:1;width:70%}
+#gate.go .l{transform:rotateY(-104deg)}
+#gate.go .r{transform:rotateY(104deg)}
+#gate.go .door::after{opacity:1}
+#gate.go .push{transform:scale(1.22)}
+#gate.go .beyond{transform:scale(1.02);filter:brightness(1)}
+#gate .fade{position:absolute;inset:0;background:#140f0b;opacity:1;transition:opacity .7s}
+#gate.shown .fade{opacity:0}
+
+/* ---------- the invitation ---------- */
+#inv{position:relative}
+#inv[hidden]{display:none}
+/* at least one screen tall; grows when the greeting, names and buttons need more room (small or landscape phones) */
+.hero{position:relative;min-height:max(100svh,560px);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--heroink);padding:max(60px,env(safe-area-inset-top)) 22px 70px}
+.hero .bg{position:absolute;inset:-4%;background:center/cover var(--hero,none);transform:translateY(calc(var(--p,0) * 18%)) scale(1.04);animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:translateY(calc(var(--p,0) * 18%)) scale(1.12)}}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(18,12,8,.58),rgba(18,12,8,.25) 55%,rgba(18,12,8,.55))}
+.hero>*:not(.bg):not(.shade){position:relative}
+.hero .dear{font:600 12px/1.5 var(--ui);letter-spacing:.3em;text-transform:uppercase;margin:0 0 10px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero .intro{font:italic 500 calc(19px*1) /1.4 var(--serif);margin:0;max-width:24ch;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.hero h1{font:400 calc(66px*var(--scale))/1.02 var(--script);margin:14px 0 6px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
+/* the foil sits on the inner span itself: a clipped background can't paint through an animated child */
+.hero h1 .foil{display:block;background:linear-gradient(100deg,#fff9ee 20%,var(--g1) 45%,#fff9ee 60%,var(--g1) 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards,foil 7s linear infinite;opacity:0}
+.hero h1 .amp{display:block;font-size:.55em;margin:2px 0}
+@keyframes foil{to{background-position:-250% 0}}
+.hero .title{font:500 19px/1.45 var(--serif);max-width:26ch;margin:6px 0 16px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero .when{font:600 13px/1.6 var(--ui);letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero .where{font:500 18px/1.4 var(--serif);margin-top:4px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero .status{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(255,250,240,.9);color:var(--cardink);font:600 14px/1.2 var(--ui)}
+.hero .status[hidden]{display:none}
+.hero .cue{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;font:600 11px/1 var(--ui);letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero .cue i{display:block;width:1px;height:28px;margin:0 auto 8px;background:linear-gradient(transparent,#fff);animation:cue 2s ease-in-out infinite}
+/* opt-in light courtyard (sample heroTone:"light"): dark ink with a soft light glow over a light picture.
+   Without the opt-in nothing below applies, so dark-picture typography is unchanged. */
+[data-hero=light] .hero{color:var(--heroinkd)}
+[data-hero=light] .hero .shade{background:radial-gradient(ellipse 62% 78% at 50% 52%,rgba(255,251,244,.6),rgba(255,251,244,.42) 55%,rgba(255,251,244,0) 100%)}
+[data-hero=light] .hero .dear,[data-hero=light] .hero .intro,[data-hero=light] .hero .title,[data-hero=light] .hero .when,[data-hero=light] .hero .where,[data-hero=light] .hero .cue{text-shadow:0 0 12px rgba(255,252,246,.95),0 0 3px rgba(255,252,246,.9)}
+[data-hero=light] .hero h1{filter:drop-shadow(0 0 10px rgba(255,252,246,.9))}
+[data-hero=light] .hero h1 .foil{background-image:linear-gradient(100deg,var(--heroinkd) 20%,var(--foild) 45%,var(--heroinkd) 60%,var(--foild) 85%)}
+[data-hero=light] .hero .cue i{background:linear-gradient(transparent,currentColor)}
+@keyframes cue{50%{transform:translateY(6px)}}
+.rise{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.ch{display:inline-block;opacity:0;transform:translateY(.5em);animation:rise .7s ease forwards;animation-delay:calc(.25s + var(--i) * 28ms)}
+#fx{position:fixed;top:0;height:100%;left:50%;width:min(100vw,480px);transform:translateX(-50%);pointer-events:none;z-index:3}
+
+.body{position:relative;z-index:2;background:linear-gradient(var(--card),#fff 30%,var(--card));padding:26px 14px calc(30px + env(safe-area-inset-bottom))}
+.sec{position:relative;background:#fffdf9;border-radius:16px;padding:40px 22px 30px;margin:0 0 18px;text-align:center;box-shadow:0 1px 0 #fff inset,0 12px 30px rgba(60,40,20,.10);border:1px solid rgba(160,130,90,.25);opacity:1}
+.sec::before{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--g2) 35%,transparent);border-radius:10px;pointer-events:none}
+.sec .crn{position:absolute;width:96px;height:96px;background:center/contain no-repeat var(--corner,none);pointer-events:none}
+.sec .crn.tl{top:-4px;left:-4px}.sec .crn.br{bottom:-4px;right:-4px;transform:rotate(180deg)}
+.js .sec.pre{opacity:0;transform:translateY(22px)}
+.js .sec{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.chap{font:600 11px/1 var(--ui);letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+h2{font:400 calc(40px*var(--scale))/1.1 var(--script);margin:2px 0 14px;color:var(--cardink)}
+.lead{font-size:19px}
+.rule{display:block;width:150px;height:14px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,var(--g2),transparent) center/100% 1px no-repeat}
+.rule::after{content:"";display:block;width:8px;height:8px;margin:3px auto 0;transform:rotate(45deg);background:var(--g2)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd div{background:var(--card);border:1px solid rgba(160,130,90,.3);border-radius:10px;padding:12px 2px}
+.cd b{display:block;font:600 30px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--cardink)}
+.cd small{font:600 10px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.days{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.days button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(160,130,90,.45);background:#fff;font:600 13px/1 var(--ui);cursor:pointer}
+.days button[aria-pressed=true]{background:var(--cardink);color:#fff;border-color:var(--cardink)}
+.tl{text-align:left;max-width:380px;margin:0 auto}
+.tl>div{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(160,130,90,.4)}
+.tl>div:last-child{border:0}
+.tl b{font:600 13px/1.9 var(--ui);color:var(--accent)}
+.tl p{margin:0}.tl span{display:block;color:var(--soft);font-size:16px}
+.portrait{width:min(78%,300px);aspect-ratio:4/5;margin:4px auto 16px;border-radius:999px 999px 14px 14px;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 1px var(--g2),0 14px 30px rgba(60,40,20,.2);position:relative}
+.portrait img{width:100%;height:100%;object-fit:cover;animation:kb2 14s ease-in-out infinite alternate}
+@keyframes kb2{to{transform:scale(1.08) translateY(-2%)}}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);background-size:260% 100%;animation:sheen 7s ease-in-out infinite;mix-blend-mode:soft-light}
+.painting{display:block;width:100%;height:auto;border-radius:6px;margin:0 0 12px;mix-blend-mode:multiply}
+.paintfig{margin:0 0 12px}.paintfig .painting{margin:0}.paintfig figcaption{margin:6px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--g2) 70%,#fff);background:#fff;color:var(--cardink);font:600 15px/1 var(--ui);text-decoration:none;cursor:pointer}
+.b.fill{background:var(--cardink);border-color:var(--cardink);color:#fff}
+.b:disabled{opacity:.55;cursor:not-allowed}
+.dress{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-top:10px}
+.dress h3{margin:0 0 4px;font:600 12px/1.4 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.dress p{margin:0;font-size:16px}
+.sw{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.sw i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(120,100,70,.35)}
+.menu h3{font:600 12px/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:18px 0 8px}
+.menu p{margin:0 0 8px}.menu span{display:block;color:var(--soft);font-size:16px;font-style:italic}
+.list{text-align:left}.list>div{padding:12px 0;border-bottom:1px dashed rgba(160,130,90,.4)}.list>div:last-child{border:0}
+.list small{display:block;font:600 12px/1.4 var(--ui);color:var(--accent)}.list span{display:block;color:var(--soft);font-size:16px}
+details.q{text-align:left;border-bottom:1px dashed rgba(160,130,90,.4)}
+details.q summary{cursor:pointer;padding:14px 4px;min-height:44px;font-weight:600}
+details.q p{margin:0 4px 14px}
+.pass{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px;border:1px dashed var(--g2);border-radius:12px;background:var(--card)}
+.pass b{display:block;font:600 34px/1 var(--serif)}.pass small{font:600 11px/1.4 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.pass svg{width:34px;height:34px;color:var(--accent)}
+/* RSVP */
+form{text-align:left;max-width:400px;margin:0 auto}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend,label>span{display:block;font:600 12px/1.4 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+label{display:block;margin-bottom:6px}
+label i,legend i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+input[type=text],select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #d7cdbb;border-radius:10px;background:#fff;font:400 17px/1.3 var(--ui);margin-bottom:14px}
+textarea{min-height:84px;resize:vertical}
+#rf>#f-name{margin-bottom:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label,.chips label{margin:0}
+.seg input,.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 10px;border:1px solid #d7cdbb;border-radius:12px;background:#fff;font:600 15px/1.2 var(--ui);text-align:center;cursor:pointer}
+.seg input:checked+span{background:var(--cardink);color:#fff;border-color:var(--cardink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips legend{width:100%}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #d7cdbb;border-radius:999px;background:#fff;font:600 14px/1 var(--ui);cursor:pointer}
+.chips input:checked+span{background:var(--card);border-color:var(--g2);box-shadow:0 0 0 2px color-mix(in srgb,var(--g2) 45%,transparent) inset}
+.chips input:checked+span::before{content:"✓";margin-right:6px}
+.seg input:focus-visible+span,.chips input:focus-visible+span{outline:3px solid #7fb0cf;outline-offset:2px}
+[aria-invalid=true]{border-color:#b9783f!important;box-shadow:0 0 0 2px #f1d9c2}
+.seg input[aria-invalid=true]+span{border-color:#b9783f}
+.err{color:#8a4f22;font:600 14px/1.4 var(--ui);min-height:1.4em;margin:4px 0 0}
+.note{font:500 13px/1.45 var(--ui);color:var(--soft);margin:12px 0 0;text-align:center}
+.sendErr{margin:4px 0 12px;padding:12px 14px;border-radius:10px;background:#fbf1e6;border:1px solid #ecd2b5;font:500 15px/1.45 var(--ui);color:#7a4a22}
+.spin{width:16px;height:16px;margin-right:8px;border-radius:50%;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.reply{background:var(--card);border:1px solid rgba(160,130,90,.3);border-radius:12px;padding:18px;text-align:left;max-width:400px;margin:0 auto}
+.reply h3{margin:0 0 6px;font:600 22px/1.2 var(--serif)}
+.reply dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font:400 15px/1.45 var(--ui)}
+.reply dt{color:var(--soft)}.reply dd{margin:0}
+.closing{text-align:center;padding:24px 10px 6px}
+.closing .h{font:400 calc(38px*var(--scale))/1.15 var(--script);color:var(--cardink)}
+footer{text-align:center;font:500 13px/1.5 var(--ui);color:var(--soft);padding:8px 10px 0}
+details.demo{max-width:400px;margin:14px auto 0;text-align:left;background:rgba(255,255,255,.7);border:1px solid #e3d8c6;border-radius:12px;padding:10px 14px}
+details.demo summary{cursor:pointer;font:600 14px/1.4 var(--ui);min-height:32px}
+details.demo p{margin:10px 0 4px;font:600 12px/1.3 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+details.demo .row{display:flex;gap:8px;flex-wrap:wrap}
+details.demo .b{min-height:44px;font-size:14px}
+details.demo .b[aria-pressed=true]{background:var(--card);border-color:var(--g2);box-shadow:0 0 0 2px color-mix(in srgb,var(--g2) 40%,transparent) inset}
+.fab{position:fixed;z-index:9;top:max(12px,env(safe-area-inset-top));right:max(12px,calc(50vw - 240px + 12px));width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(30,22,16,.45);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fab[hidden]{display:none}.fab svg{width:22px;height:22px}
+.skipfx{position:fixed;z-index:10;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));transform:translateX(-50%);min-height:44px;padding:12px 20px;border-radius:999px;border:1px solid rgba(255,248,236,.55);background:rgba(32,22,15,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff8ec;font:600 15px/1 var(--ui);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.skipfx[hidden]{display:none}
+#toast{position:fixed;z-index:20;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);padding:12px 16px;border-radius:14px;background:#fffdf8;border:1px solid #e3d8c6;box-shadow:0 10px 28px rgba(60,40,20,.25);font:500 15px/1.4 var(--ui);color:#3a3128;transition:opacity .3s}
+#toast:empty{opacity:0;pointer-events:none}
+#toast div+div{margin-top:6px;padding-top:6px;border-top:1px solid #efe6d8}
+
+/* modes */
+[data-motion=reduce] *,[data-motion=reduce] *::before,[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+[data-motion=reduce] .rise,[data-motion=reduce] .ch,[data-motion=reduce] .hero h1 .foil{opacity:1;transform:none}
+[data-motion=reduce] .js .sec.pre{opacity:1;transform:none}
+[data-speed=fast] #stage .pic,[data-speed=fast] .sheen,[data-speed=fast] .hero .bg,[data-speed=fast] .portrait img,[data-speed=fast] .portrait::after{animation:none}
+@media (orientation:landscape) and (max-height:520px){.hero{min-height:100svh}.hero h1{font-size:calc(48px*var(--scale))}}
+</style>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true"></div>
+
+<section class="scene" id="stage" aria-label="Your invitation envelope">
+  <img class="pic" id="envImg" alt="" decoding="async">
+  <img class="pic" id="envOpen" alt="" decoding="async">
+  <div class="sheen" aria-hidden="true"></div>
+  <div class="scrimT"></div><div class="scrimB"></div>
+  <div class="who" aria-hidden="true"><small id="whoSmall">A letter for</small><b id="whoName"></b></div>
+  <button class="seal" id="seal" type="button" aria-describedby="tapHint"></button>
+  <div class="flash"></div>
+  <div class="tapline"><p id="tapHint">Tap the seal to open<span class="st" id="replyHint" hidden></span></p><button class="skiplink" id="skip" type="button">Open without the animation</button></div>
+  <div class="bloom"></div>
+</section>
+
+<button class="skipfx" id="skipFx" type="button" hidden>Skip to the invitation</button>
+<section class="scene" id="gate" hidden aria-hidden="true">
+  <div class="push"><div class="beyond"></div><div class="glow"></div><div class="door l"></div><div class="door r"></div></div>
+  <div class="fade"></div>
+</section>
+
+<canvas id="fx" aria-hidden="true" hidden></canvas>
+<button class="fab" id="snd" type="button" aria-pressed="false" aria-label="Music off" hidden></button>
+
+<div class="frame">
+<main id="inv" hidden tabindex="-1">
+  <header class="hero" id="hero">
+    <div class="bg" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+    <p class="dear rise" style="--d:.1s" id="dear"></p>
+    <p class="intro" id="intro"></p>
+    <h1 id="names"></h1>
+    <p class="title rise" style="--d:1.6s" id="title"></p>
+    <p class="when rise" style="--d:2s" id="when"></p>
+    <p class="where rise" style="--d:2.3s" id="where"></p>
+    <span class="status" id="hstatus" hidden></span>
+    <div class="btns rise" style="--d:2.7s"><a class="b fill" href="#rsvp" id="toRsvp">RSVP</a><a class="b" id="dir" target="_blank" rel="noopener">Directions</a><button class="b" type="button" id="cal">Add to calendar</button></div>
+    <div class="cue rise" style="--d:3.2s" aria-hidden="true"><i></i>Scroll</div>
+  </header>
+  <div class="body" id="body"></div>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><div style="position:fixed;inset:0;z-index:50;background:#fffaf2;padding:24px;font:18px/1.5 Georgia,serif;color:#3b2a1e">Please turn on JavaScript to open this invitation.</div></noscript>
+
+<script src="films/samples.js"></script>
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+  const Q = new URLSearchParams(location.search);
+  const $ = s => document.querySelector(s);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lines = t => String(t || "").split("\n").map(s => s.trim()).filter(Boolean);
+  const cells = l => l.split("|").map(s => s.trim());
+  const now = () => { const t = Q.get("now"); const d = t ? new Date(t) : new Date(); return isNaN(d) ? new Date() : d; };
+
+  /* ---- the five samples: art comes from films/<slug>/, made with ChatGPT image generation ---- */
+  const S = window.LK_SAMPLES || {};
+  const slugs = Object.keys(S);
+  const slug = (Q.get("x") || (location.hash || "").slice(1) || slugs[0] || "").replace(/[^a-z0-9-]/g, "");
+  const D = S[slug] || S[slugs[0]];
+  if (!D) { document.body.innerHTML = "<p style='padding:24px'>This sample is not available.</p>"; return; }
+  const ART = n => D.art && D.art[n] ? `films/${D.slug}/${D.art[n]}` : "";
+  const inv = D.invite, tz = D.tz || "Australia/Melbourne";
+  const fmt = (d, o) => new Intl.DateTimeFormat("en-AU", Object.assign({ timeZone: tz }, o)).format(d);
+  // event start/end as real instants: the date and time are local to the venue (tz); find the UTC instant by correcting the offset
+  function zoned(dateStr, timeStr) { const [y, m, d] = dateStr.split("-").map(Number), [h, mi] = (timeStr || "12:00").split(":").map(Number);
+    let t = Date.UTC(y, m - 1, d, h, mi); for (let k = 0; k < 2; k++) { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(t)).map(x => [x.type, x.value]));
+      const seen = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); t += Date.UTC(y, m - 1, d, h, mi) - seen; } return new Date(t); }
+  const START = zoned(inv.date, inv.time), END = new Date(+START + (D.hours || 6) * 36e5), RSVP_BY = new Date(+zoned(inv.rsvp_by, "00:00") + 864e5 - 1000);
+  const guest = (Q.has("to") ? Q.get("to") : (D.guest || "Priya Sharma")).replace(/\s+/g, " ").trim().slice(0, 60);
+  const gslug = guest.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "guest";
+
+  /* ---- theme ---- */
+  const root = document.documentElement, c = D.colors || {};
+  Object.entries({ "--g1": c.g1, "--g2": c.g2, "--card": c.card, "--cardink": c.cardink, "--accent": c.accent, "--heroink": c.heroink || "#fff8ec", "--soft": c.soft,
+    "--script": `'${D.fonts.script}','Great Vibes',cursive`, "--serif": `'${D.fonts.serif}','Cormorant Garamond',Georgia,serif`, "--scale": D.fonts.scale || 1,
+    "--hero": ART("hero") ? `url("${ART("hero")}")` : "none", "--gate": ART("gate") ? `url("${ART("gate")}")` : "none", "--corner": ART("corner") ? `url("${ART("corner")}")` : "none",
+    "--bd": `url("${ART("hero") || ART("envelope")}")`, "--fx": (D.focus || [50, 50])[0] + "%", "--fy": (D.focus || [50, 50])[1] + "%" }).forEach(([k, v]) => v != null && root.style.setProperty(k, v));
+  if (D.heroTone === "light") { root.dataset.hero = "light";
+    root.style.setProperty("--heroinkd", c.heroinkDark || c.cardink || "#2a211a");
+    root.style.setProperty("--foild", `color-mix(in srgb, ${c.g2 || "#8a6a35"} 45%, ${c.heroinkDark || c.cardink || "#2a211a"})`); }
+  document.title = `${inv.names} · ${D.name} · LockIn sample`;
+
+  /* ---- storage that tells the truth when it can't save ---- */
+  const mem = {}; let canStore = true;
+  try { localStorage.setItem("__lk", "1"); localStorage.removeItem("__lk"); } catch (e) { canStore = false; }
+  const store = { get(k) { try { if (canStore) { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } } catch (e) {} return mem[k] || null; },
+    set(k, v) { mem[k] = v; if (!canStore) return false; try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { canStore = false; return false; } },
+    del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} } };
+
+  /* ---- modes ---- */
+  const mqReduce = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  const conn = navigator.connection || {}, slowNet = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
+  let motion = Q.get("motion") || store.get("lk.motion") || (mqReduce.matches ? "reduce" : "full");
+  let speed = Q.get("fast") === "1" ? "fast" : Q.get("fast") === "0" ? "full" : (store.get("lk.speed") || (slowNet ? "fast" : "full"));
+  if (motion !== "reduce") motion = "full"; if (speed !== "fast") speed = "full";
+  const failMode = Q.get("fail") || "";   // test hooks: rsvp, rsvp-once, calendar, art
+
+  let toastT, toastUntil = 0; const shown = [];
+  function toast(msg, ms) { const t = $("#toast"); if (Date.now() > toastUntil) shown.length = 0; if (!shown.includes(msg)) shown.push(msg);
+    t.innerHTML = shown.map(m => `<div>${esc(m)}</div>`).join(""); toastUntil = Math.max(toastUntil, Date.now() + (ms || 6000)); clearTimeout(toastT);
+    toastT = setTimeout(() => { t.textContent = ""; shown.length = 0; }, toastUntil - Date.now()); }
+
+  /* ---- art loading with an honest fallback ---- */
+  const artFail = new Set();
+  function loadImg(el, src) { return new Promise(res => { if (!src || failMode === "art") { artFail.add(el.id || src); el.removeAttribute("src"); return res(false); }
+    el.onload = () => res(true); el.onerror = () => { artFail.add(el.id || src); res(false); }; el.src = src; }); }
+  const nat = {};   // natural sizes of preloaded pictures, by address
+  function preload(src) { return new Promise(res => { if (!src || failMode === "art") return res(false); const i = new Image(); i.onload = () => { nat[src] = [i.naturalWidth, i.naturalHeight]; res(true); }; i.onerror = () => res(false); i.src = src; }); }
+  const envReady = loadImg($("#envImg"), ART("envelope"));
+  let extras = null;   // envelope-open, gate and hero preload after the envelope is up
+  envReady.then(ok => {
+    if (!ok) { $("#stage").classList.add("noart"); $("#stage").style.background = `linear-gradient(160deg,${c.card || "#fffaf2"},${c.g1 || "#e6cf98"})`;
+      $("#tapHint").firstChild.textContent = "Tap to open";
+      /* only a picture that exists and failed is a failure; a sample with no envelope artwork just uses the simpler envelope */
+      if (ART("envelope")) toast("The envelope artwork didn't load, so you're seeing a simpler version. The invitation still works.", 8000); }
+    placeSeal();
+    extras = Promise.all([speed === "fast" ? Promise.resolve(false) : loadImg($("#envOpen"), ART("envelope_open")), speed === "fast" ? Promise.resolve(false) : preload(ART("gate")), preload(ART("hero"))]);
+    window.__lkReady = true;
+  });
+
+  /* the seal hotspot follows the artwork however the picture is cropped (object-fit: cover) */
+  function placeSeal() {
+    const img = $("#envImg"), st = $("#stage"), [sx, sy, sw] = D.seal || [50, 50, 26];
+    if (!img.naturalWidth) { st.style.setProperty("--sx", "50%"); st.style.setProperty("--sy", "50%"); st.style.setProperty("--sw", "44%"); return; }
+    const W = st.clientWidth, H = st.clientHeight;
+    // wider than the picture (landscape): show it whole (contain); otherwise fill the screen (cover), as before
+    const contain = W / H > img.naturalWidth / img.naturalHeight + .01; st.classList.toggle("contain", contain);
+    const s = contain ? Math.min(W / img.naturalWidth, H / img.naturalHeight) : Math.max(W / img.naturalWidth, H / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    const [fx, fy] = contain ? [50, 50] : (D.focus || [50, 50]), ox = (W - dw) * fx / 100, oy = (H - dh) * fy / 100;
+    st.style.setProperty("--sx", (ox + dw * sx / 100) + "px"); st.style.setProperty("--sy", (oy + dh * sy / 100) + "px"); st.style.setProperty("--sw", Math.max(88, dw * sw / 100) + "px");
+  }
+  addEventListener("resize", placeSeal);
+
+  /* the doors: scale the whole gate picture to cover the scene without changing its shape (crop equally from both
+     sides or top and bottom), centre it, and give each door the matching half, so the seam sits exactly mid-screen */
+  function placeDoors() {
+    const g = $("#gate"), W = g.clientWidth, H = g.clientHeight, [nw, nh] = nat[ART("gate")] || [2, 3];
+    if (!W || !H) return;
+    const s = Math.max(W / nw, H / nh), iw = nw * s, ih = nh * s;
+    g.style.setProperty("--gw", iw + "px"); g.style.setProperty("--gh", ih + "px");
+    const left = (W - iw) / 2, rDoor = g.querySelector(".r").offsetLeft;   // layout position: unaffected by the swing or the camera push
+    g.style.setProperty("--glx", left + "px");                 // left door starts at the scene's left edge
+    g.style.setProperty("--grx", (left - rDoor) + "px");       // right door starts mid-scene: shift the same picture by its offset
+    g.style.setProperty("--gy", (H - ih) / 2 + "px");
+    window.__lkDoors = { W, H, iw, ih, nw, nh };
+  }
+  addEventListener("resize", () => { if (!$("#gate").hidden) placeDoors(); });
+
+  /* ---- guest details ---- */
+  $("#whoName").textContent = guest || inv.names;
+  $("#whoSmall").textContent = guest ? (D.letterFor || "A letter for") : "You're invited by";
+  $("#seal").setAttribute("aria-label", `Open your invitation from ${inv.names.replace("&", "and")}` + (guest ? `, addressed to ${guest}` : ""));
+  $("#dear").textContent = guest ? "Dear " + guest : "Dear friend";
+  let ci = 0; $("#intro").innerHTML = String(inv.intro).split(" ").map(w => `<span style="white-space:nowrap">${[...w].map(ch => `<span class="ch" style="--i:${ci++}">${esc(ch)}</span>`).join("")}</span>`).join(" ");
+  const nm = inv.names.includes("&") ? inv.names.split("&").map(s => esc(s.trim())).join('<span class="amp">&amp;</span>') : esc(inv.names);
+  $("#names").innerHTML = `<span class="foil" style="animation-delay:1s,0s">${nm}</span>`;
+  $("#title").textContent = inv.title;
+  const venue = (inv.blocks || []).find(b => b.type === "venue") || {};
+  $("#when").textContent = fmt(START, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " · " + fmt(START, { hour: "numeric", minute: "2-digit" });
+  $("#where").textContent = venue.name || "";
+  const mapsQ = encodeURIComponent([venue.name, venue.address].filter(Boolean).join(", "));
+  $("#dir").href = "https://www.google.com/maps/dir/?api=1&destination=" + mapsQ;
+
+  /* ---- generated music: each theme has its own little piece, made on the device (nothing to download or license) ---- */
+  const music = (function () {
+    let ac = null, master = null, wet = null, timer = null, next = 0, step = 0, failed = false, on = false;
+    const P = Object.assign({ bpm: 76, root: 60, scale: [0, 2, 4, 7, 9], prog: [0, 7, 9, 5], voice: "box", drone: false, drums: false }, D.music || {});
+    const E = 60 / P.bpm / 2, hz = m => 440 * Math.pow(2, (m - 69) / 12);
+    function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+    function tone(t, m, v, dur, type, parts) {
+      (parts || [[1, 1]]).forEach(([mul, g]) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = type || "sine"; o.frequency.value = hz(m) * mul;
+        a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(v * g, t + .012); a.gain.exponentialRampToValueAtTime(.0001, t + dur);
+        o.connect(a); a.connect(master); a.connect(wet); o.start(t); o.stop(t + dur + .05); });
+    }
+    function drum(t, f0, v, dur) { const o = ac.createOscillator(), a = ac.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * .45, t + dur);
+      a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(a); a.connect(master); o.start(t); o.stop(t + dur + .02); }
+    const VOICE = { box: [[1, 1], [2, .18], [3, .05]], pluck: [[1, 1], [2, .35], [3, .12], [4, .05]], piano: [[1, 1], [2, .4], [3, .15], [5, .04]], glass: [[1, 1], [2.76, .25], [5.4, .08]] };
+    function pump() {
+      while (next < ac.currentTime + .6) {
+        const bar = Math.floor(step / 8) % P.prog.length, i = step % 8, rootN = P.root + P.prog[bar];
+        const chord = [0, 4, 7, 12, 16, 12, 7, 4].map(x => rootN + (P.minorBars && P.minorBars.includes(bar) && (x % 12 === 4) ? x - 1 : x));
+        tone(next, chord[i] + 12, i === 0 ? .14 : .085, P.voice === "piano" ? 2.2 : 1.5, "sine", VOICE[P.voice] || VOICE.box);
+        if (i === 0) tone(next, rootN - 12, .08, 3.4, "triangle");
+        if (P.drone && i === 0) { tone(next, P.root - 24, .05, E * 8.5, "sawtooth", [[1, .25], [1.5, .12]]); }
+        if (P.drums && step > 16) { if (i === 0 || i === 4) drum(next, 110, .35, .25); if (i === 3 || i === 7) drum(next, 220, .12, .12); if (P.drums === "dhol" && i === 6) drum(next, 90, .25, .2); }
+        next += E; step++;
+      }
+    }
+    function build() {
+      const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) throw new Error("no audio");
+      ac = new Ctx(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      const cv = ac.createConvolver(), len = Math.floor(ac.sampleRate * 2.2), ir = ac.createBuffer(2, len, ac.sampleRate), r = rng(99);
+      for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < len; i++) d[i] = (r() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+      cv.buffer = ir; wet = ac.createGain(); wet.gain.value = .32; wet.connect(cv); cv.connect(master);
+    }
+    function fail(why) { if (failed) return; failed = true; on = false; clearInterval(timer); timer = null; ui();
+      toast("The music couldn't start on this device, so the invitation is playing silently. Everything else works.", 7000); window.__lkMusic = "failed:" + why; }
+    async function start() {
+      if (failed) return false;
+      try { if (!ac) build(); } catch (e) { fail("unsupported"); return false; }
+      try { await Promise.race([ac.resume(), wait(1500)]); if (ac.state !== "running") { fail("blocked"); return false; } } catch (e) { fail("blocked"); return false; }
+      next = Math.max(next, ac.currentTime + .05); if (!timer) timer = setInterval(pump, 150); pump();
+      master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(.55, ac.currentTime, .6); on = true; ui(); window.__lkMusic = "playing"; return true;
+    }
+    function stop() { if (ac && master) { master.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => { if (!on && ac) ac.suspend().catch(() => {}); }, 500); } clearInterval(timer); timer = null; on = false; ui(); window.__lkMusic = "stopped"; }
+    function ui() { const b = $("#snd"); b.hidden = false; b.setAttribute("aria-pressed", on); b.disabled = failed;
+      b.setAttribute("aria-label", failed ? "Music unavailable on this device" : on ? "Music on. Tap to turn off" : "Music off. Tap to turn on");
+      b.innerHTML = on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'; }
+    document.addEventListener("visibilitychange", () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (on) ac.resume().catch(() => {}); });
+    function prewarm() { if (ac || failed) return; try { build(); } catch (e) {} }
+    return { start, stop, prewarm, toggle() { on ? stop() : start(); } };
+  })();
+  $("#snd").onclick = () => music.toggle();
+
+  /* ---- particles for the theme (petals, confetti, bubbles); full mode only ---- */
+  const fx = (function () {
+    const cv = $("#fx"), ctx = cv.getContext && cv.getContext("2d"); let raf = 0, P = [], live = false, last = 0; const kind = D.particles || "petals", pal = D.particleColors || ["#fff", "#f3e2c4"];
+    function size() { const d = Math.min(2, devicePixelRatio || 1); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+    function seed() { let s = 7; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; const W = cv.clientWidth, H = cv.clientHeight;
+      P = Array.from({ length: kind === "bubbles" ? 14 : 22 }, () => ({ x: r() * W, y: r() * H, s: (kind === "confetti" ? 4 : 5) + r() * 7, v: (kind === "bubbles" ? -10 : 14) - r() * (kind === "bubbles" ? 10 : -16), w: r() * 6.3, sp: .4 + r() * .8, a: r() * 6.3, c: pal[Math.floor(r() * pal.length)] })); }
+    function draw(t) { const W = cv.clientWidth, H = cv.clientHeight, dt = Math.min(.05, (t - last) / 1000 || 0); last = t; ctx.clearRect(0, 0, W, H);
+      for (const p of P) { p.y += p.v * dt; p.w += p.sp * dt; p.x += Math.sin(p.w) * 16 * dt; p.a += .7 * dt;
+        if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; } if (p.y < -30) { p.y = H + 20; p.x = Math.random() * W; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = kind === "bubbles" ? .5 : .9;
+        if (kind === "confetti") { ctx.scale(1, Math.sin(p.w * 3)); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); }
+        else if (kind === "bubbles") { ctx.strokeStyle = p.c; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.3); ctx.stroke(); ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fill(); }
+        else { ctx.scale(1, .55 + .45 * Math.sin(p.w * 2)); ctx.fillStyle = p.c; ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .55, 0, 0, 6.3); ctx.fill(); }
+        ctx.restore(); }
+      raf = requestAnimationFrame(draw); }
+    function sync() { const want = live && ctx && motion === "full" && speed === "full" && !document.hidden; cv.hidden = !want; cancelAnimationFrame(raf); raf = 0;
+      if (want) { size(); if (!P.length) seed(); last = performance.now(); raf = requestAnimationFrame(draw); } }
+    addEventListener("resize", () => raf && size()); document.addEventListener("visibilitychange", sync);
+    return { sync, start() { live = true; sync(); } };
+  })();
+
+  /* ---- the opening ---- */
+  let opened = false, skipped = false, skipNow = null;
+  async function open(skipAnim) {
+    if (opened) return; opened = true;
+    const st = $("#stage"), hadFocus = document.activeElement === $("#seal"); $("#seal").disabled = true;
+    const anim = !skipAnim && motion === "full";
+    if (anim) { const m = getComputedStyle($("#envImg")).transform; st.style.setProperty("--s0", m && m !== "none" ? m.split("(")[1].split(",")[0].trim() : "1"); st.classList.add("opening"); }
+    music.start();
+    if (anim) {
+      /* a visible skip control for the whole opening (the one on the envelope fades out with the words), holding keyboard focus */
+      const sk = $("#skipFx"), skipP = new Promise(r => { skipNow = r; }), step = p => Promise.race([p, skipP]);
+      $("#skip").hidden = true; sk.hidden = false; if (hadFocus) sk.focus({ preventScroll: true });
+      const fast = speed === "fast";
+      await step(wait(fast ? 900 : 2300)); if (skipped) return reveal(st);
+      const ok = await step(Promise.race([extras || Promise.resolve([false, false, false]), wait(fast ? 300 : 2500).then(() => null)])); if (skipped) return reveal(st);
+      const haveGate = !fast && ok && ok[1] && ok[2];
+      if (ok === null) toast("The entrance scene is still loading on this connection, so we've gone straight to your invitation.", 6000);
+      if (haveGate) {
+        st.classList.add("blooming"); await step(wait(700)); if (skipped) return reveal(st);
+        const g = $("#gate"); g.hidden = false; st.hidden = true; placeDoors(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        g.classList.add("shown"); await step(wait(500)); if (skipped) return reveal(g);
+        g.classList.add("go"); await step(wait(2900));
+        reveal(g);
+        return;
+      }
+    }
+    reveal(st);
+  }
+  $("#skipFx").onclick = () => { if (skipped || !skipNow) return; skipped = true; skipNow(); };
+  function reveal(from) {
+    const inv = $("#inv"); inv.hidden = false; window.scrollTo(0, 0); $("#skipFx").hidden = true;
+    [$("#stage"), $("#gate")].forEach(s => { s.inert = true; s.setAttribute("aria-hidden", "true"); });
+    if (motion === "reduce" || from.id === "stage" && !from.classList.contains("opening")) { $("#stage").hidden = true; $("#gate").hidden = true; }
+    else { const ms = skipped ? 250 : 800; from.style.transition = `opacity ${ms / 1000}s`; from.style.opacity = "0"; setTimeout(() => { $("#stage").hidden = true; $("#gate").hidden = true; }, ms + 20); }
+    if (artFail.has("envOpen") && ART("envelope_open") && speed !== "fast") toast("Some of the opening artwork didn't load, so a few scenes were skipped.", 6000);
+    inv.focus({ preventScroll: true }); fx.start(); tick(); observe(); window.__lkOpened = true;
+  }
+  $("#seal").onclick = () => open(false);
+  $("#skip").onclick = () => open(true);
+
+  /* ---- sections ---- */
+  const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+  function head(title, n) { return `<span class="crn tl" aria-hidden="true"></span><span class="crn br" aria-hidden="true"></span><p class="chap">Chapter ${ROMAN[n] || n + 1}</p><h2>${esc(title)}</h2><span class="rule" aria-hidden="true"></span>`; }
+  function block(b, n) {
+    let body = "";
+    switch (b.type) {
+      case "countdown": body = `${b.text ? `<p class="lead">${esc(b.text)}</p>` : ""}<div class="cd" id="cd" role="timer" aria-live="off"></div>`; break;
+      case "story": body = `${ART("portrait") ? `<div class="portrait"><img alt="${esc(D.portraitAlt || "An illustrated portrait of the hosts")}" loading="lazy" src="${esc(ART("portrait"))}" onerror="this.parentNode.remove()"></div>` : ""}${lines(b.text).map(l => `<p>${esc(l)}</p>`).join("")}`; break;
+      case "schedule": { const days = []; let cur = null;
+        for (const l of lines(b.text)) { const m = l.match(/^day\s*:\s*(.+)$/i); if (m) { cur = { label: m[1], items: [] }; days.push(cur); continue; } if (!cur) { cur = { label: "", items: [] }; days.push(cur); } const [t, ti, tx] = cells(l); cur.items.push({ t, ti, tx }); }
+        body = (days.length > 1 ? `<div class="days" role="group" aria-label="Choose a day">${days.map((d, i) => `<button type="button" data-day="${i}" aria-pressed="${i === 0}">${esc(d.label)}</button>`).join("")}</div>` : "") +
+          days.map((d, i) => `<div class="tl" data-dayp="${i}" ${i ? "hidden" : ""}>${d.items.map(it => `<div><b>${esc(it.t)}</b><p><strong>${esc(it.ti || "")}</strong>${it.tx ? `<span>${esc(it.tx)}</span>` : ""}</p></div>`).join("")}</div>`).join(""); break; }
+      case "venue": body = `${ART("venue") ? `<figure class="paintfig"><img class="painting" alt="${esc(D.venueAlt || "An illustrative painting, not a picture of the actual venue")}" loading="lazy" src="${esc(ART("venue"))}" onerror="this.parentNode.remove()"><figcaption class="note">Illustration</figcaption></figure>` : ""}<p class="lead"><strong>${esc(b.name)}</strong></p><p>${esc(b.address)}</p>${b.text ? `<p>${esc(b.text)}</p>` : ""}
+          <div class="btns"><a class="b fill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ}">Directions</a><a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${mapsQ}">Open in Google Maps</a></div>`; break;
+      case "dress": { const sw = String(b.colours || "").split(",").map(s => s.trim()).filter(x => /^#[0-9a-f]{6}$/i.test(x));
+        body = `<p class="lead">${esc(b.text)}</p><div class="dress">${b.women ? `<div><h3>For her</h3><p>${esc(b.women)}</p></div>` : ""}${b.men ? `<div><h3>For him</h3><p>${esc(b.men)}</p></div>` : ""}</div>${sw.length ? `<div class="sw" role="img" aria-label="Suggested colours">${sw.map(x => `<i style="background:${x}"></i>`).join("")}</div>` : ""}`; break; }
+      case "menu": body = `<div class="menu">${lines(b.text).map(l => /^[—–-]+\s*.+\s*[—–-]+$/.test(l) ? `<h3>${esc(l.replace(/^[—–-]+\s*|\s*[—–-]+$/g, ""))}</h3>` : (() => { const [d, x] = cells(l); return `<p><strong>${esc(d)}</strong>${x ? `<span>${esc(x)}</span>` : ""}</p>`; })()).join("")}</div>`; break;
+      case "hotels": case "things": body = `<div class="list">${lines(b.text).map(l => { const p = cells(l).filter(Boolean); return `<div><strong>${esc(p[0])}</strong>${p[1] ? `<small>${esc(p[1])}</small>` : ""}${p[2] ? `<span>${esc(p[2])}</span>` : ""}</div>`; }).join("")}</div>`; break;
+      case "faq": body = lines(b.text).map(l => { const [q, a] = cells(l); return `<details class="q"><summary>${esc(q)}</summary><p>${esc(a || "")}</p></details>`; }).join(""); break;
+      case "boarding": { const sp = s => [String(s || "").split(" ")[0], String(s || "").split(" ").slice(1).join(" ")];
+        const [fc, fn] = sp(b.from), [tc, tn] = sp(b.to);
+        body = `<div class="pass" role="img" aria-label="Flight from ${esc(fn)} to ${esc(tn)}"><div><b>${esc(fc)}</b><small>${esc(fn)}</small></div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><div><b>${esc(tc)}</b><small>${esc(tn)}</small></div></div>${lines(b.text).map(l => `<p>${esc(l)}</p>`).join("")}`; break; }
+      default: body = lines(b.text).map(l => `<p>${esc(l)}</p>`).join("");
+    }
+    return `<section class="sec pre" aria-label="${esc(b.title || "")}">${head(b.title || "", n)}${body}</section>`;
+  }
+  const blocks = (inv.blocks || []).filter(b => b.on !== false);
+  $("#body").innerHTML = blocks.map(block).join("") +
+    `<section class="sec pre" id="rsvp" aria-labelledby="h-rsvp">${head("Kindly reply", blocks.length).replace("<h2>", '<h2 id="h-rsvp">')}<p style="margin:0 0 14px">by <strong id="rsvpBy">${esc(fmt(RSVP_BY, { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</strong>. We've saved <strong>${D.seats || 2} seats</strong> for you.</p><div id="rsvpBox" aria-live="polite"></div></section>
+     <div class="closing"><p class="h">${esc(inv.closing)}</p></div>
+     <footer><p>A sample invitation made with LockIn. The hosts, guests and bookings are made up for this demo. Artwork made with ChatGPT image generation; music made on your device.</p>
+      <details class="demo" id="demo"><summary>Demo settings</summary>
+        <p>Motion</p><div class="row"><button class="b" type="button" data-motion="full">Full</button><button class="b" type="button" data-motion="reduce">Reduced</button></div>
+        <p>Loading</p><div class="row"><button class="b" type="button" data-speed="full">Full effects</button><button class="b" type="button" data-speed="fast">Fast (data saver)</button></div>
+        <p>Reply</p><div class="row"><button class="b" type="button" id="reset">Clear my demo reply</button><button class="b" type="button" id="again">See the envelope again</button></div>
+        <p>More samples</p><div class="row" id="others"></div></details></footer>`;
+  $("#others").innerHTML = slugs.filter(s => s !== D.slug).map(s => `<a class="b" href="?x=${s}">${esc(S[s].name)}</a>`).join("");
+  $("#body").querySelectorAll(".days").forEach(d => d.onclick = e => { const b = e.target.closest("[data-day]"); if (!b) return; const s = d.closest(".sec");
+    s.querySelectorAll("[data-day]").forEach(x => x.setAttribute("aria-pressed", x === b)); s.querySelectorAll("[data-dayp]").forEach(p => p.hidden = p.dataset.dayp !== b.dataset.day); });
+  $("#again").onclick = () => location.reload();
+  function observe() {
+    const secs = document.querySelectorAll(".sec.pre");
+    if (motion === "reduce" || !("IntersectionObserver" in window)) { secs.forEach(s => s.classList.remove("pre")); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); } }), { threshold: .12 });
+    secs.forEach(s => io.observe(s));
+  }
+  addEventListener("scroll", () => { const p = Math.min(1, scrollY / innerHeight); if (motion === "full") root.style.setProperty("--p", p.toFixed(3));
+    $("#fx").style.opacity = String(Math.max(0, 1 - p * 1.4)); }, { passive: true });   // petals belong to the opening scene, not over the reading text
+
+  /* ---- countdown and calendar ---- */
+  function tick() { const el = $("#cd"); if (!el) return; const ms = START - now();
+    if (ms <= 0) { el.innerHTML = `<div style="grid-column:1/-1"><b>Today's the day</b></div>`; return; }
+    const v = [Math.floor(ms / 864e5), Math.floor(ms % 864e5 / 36e5), Math.floor(ms % 36e5 / 6e4), Math.floor(ms % 6e4 / 1e3)];
+    el.innerHTML = v.map((x, i) => `<div><b>${x}</b><small>${["Days", "Hours", "Mins", "Secs"][i]}</small></div>`).join(""); el.setAttribute("aria-label", `${v[0]} days and ${v[1]} hours to go`); }
+  setInterval(() => { if (!$("#inv").hidden && !document.hidden) tick(); }, 1000);
+  $("#cal").onclick = () => {
+    const f = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), tx = t => String(t).replace(/[\\;,]/g, ch => "\\" + ch).replace(/\r?\n/g, "\\n");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LockIn//Sample//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT", `UID:${D.slug}@lockin.au`, "DTSTAMP:" + f(new Date()),
+      "DTSTART:" + f(START), "DTEND:" + f(END), "SUMMARY:" + tx(inv.names + " · " + D.name), "LOCATION:" + tx([venue.name, venue.address].filter(Boolean).join(", ")), "END:VEVENT", "END:VCALENDAR"].join("\r\n") + "\r\n";
+    const g = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(inv.names + " · " + D.name) + "&dates=" + f(START) + "/" + f(END) + "&location=" + mapsQ;
+    if (!$("#gcal")) $("#cal").insertAdjacentHTML("afterend", `<a class="b" id="gcal" target="_blank" rel="noopener" href="${esc(g)}">Google Calendar</a>`);
+    window.__lkIcs = ics;
+    try { if (failMode === "calendar") throw new Error("blocked");
+      const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })), a = document.createElement("a"); a.href = url; a.download = D.slug + ".ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+      toast("If no calendar file appeared, use the Google Calendar button. Some browsers and previews block downloads.", 7000);
+    } catch (e) { toast("Your browser blocked the calendar file. Use the Google Calendar button instead.", 7000); $("#gcal").focus(); }
+  };
+
+  /* ---- RSVP: the invite_rsvp contract (docs/RSVP-CONTRACT.md); the "server" here is this browser ---- */
+  const KEY = `lk.rsvp.${D.slug}.${gslug}`, DIETS = D.diets || ["Vegetarian", "Vegan", "Gluten free", "Dairy free", "Nut allergy", "Halal"], SEATS = D.seats || 2;
+  const token = (() => { const k = "lk.tok." + D.slug; let t = store.get(k); if (!t || String(t).length < 32) { const a = new Uint8Array(16); crypto.getRandomValues(a); t = [...a].map(x => x.toString(16).padStart(2, "0")).join(""); store.set(k, t); } return t; })();
+  let failedOnce = false;
+  const api = { async inviteRsvp(p_slug, p_guest_token, p) { await wait(speed === "fast" ? 120 : 450);
+    if (failMode === "rsvp" || (failMode === "rsvp-once" && !failedOnce)) { failedOnce = true; throw new Error("network"); }
+    window.__lkLastCall = { fn: "invite_rsvp", args: { p_slug, p_guest_token, p } }; return { ok: true }; } };
+  let editing = false, sending = false;
+  const closed = () => now() > RSVP_BY;
+  const statusLine = p => p.attending ? `You're coming${p.party_size > 1 ? `, ${p.party_size} guests` : ""}` : "You've said you can't make it";
+  const dietText = p => [...(p.diet || []), p.diet_other].filter(Boolean).join(", ");
+  function renderRsvp(focusFirst) {
+    const r = store.get(KEY), box = $("#rsvpBox"), hs = $("#hstatus"), rh = $("#replyHint");
+    hs.hidden = !r; rh.hidden = !r; if (r) { hs.textContent = "Your reply: " + statusLine(r.p); rh.textContent = "Your reply is saved: " + statusLine(r.p).toLowerCase(); }
+    if (r && !editing) { const p = r.p, when = fmt(new Date(r.updated), { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+      box.innerHTML = `<div class="reply" id="replyCard" tabindex="-1"><h3>${p.attending ? "Thank you, we can't wait to see you" : "Thank you for letting us know"}</h3>
+        <dl><dt>Name</dt><dd>${esc(p.name)}</dd><dt>Reply</dt><dd>${esc(statusLine(p))}</dd>${p.attending && dietText(p) ? `<dt>Dietary</dt><dd>${esc(dietText(p))}</dd>` : ""}${p.attending && p.song ? `<dt>Song</dt><dd>${esc(p.song)}</dd>` : ""}${p.note ? `<dt>Note</dt><dd>${esc(p.note)}</dd>` : ""}
+        <dt>${r.created === r.updated ? "Sent" : "Updated"}</dt><dd>${esc(when)}</dd></dl>
+        <div class="btns" style="justify-content:flex-start">${closed() ? `<p class="note" style="text-align:left;margin:0">Replies have closed. Please contact the hosts directly to change your reply.</p>` : `<button class="b" type="button" id="edit">Edit my reply</button>`}</div></div>
+        <p class="note">${canStore ? "Demo only: your reply is saved in this browser, not sent to anyone." : "Demo only: this browser won't let us save, so your reply will be lost if you close the page."}</p>`;
+      const e = $("#edit"); if (e) e.onclick = () => { editing = true; renderRsvp(true); }; return; }
+    if (closed()) { box.innerHTML = `<p class="note" style="font-size:15px">Replies have closed. Please contact the hosts directly.</p>`; return; }
+    const v = r ? r.p : { name: guest, attending: null, party_size: SEATS, diet: [], diet_other: "", song: "", note: "" };
+    box.innerHTML = `<form id="rf" novalidate><p class="note" style="margin:0 0 14px;text-align:left">Fields marked optional can be left blank.</p>
+      <label for="f-name"><span>Your name</span></label><input type="text" id="f-name" name="name" maxlength="80" autocomplete="name" value="${esc(v.name)}" required aria-required="true" aria-describedby="e-name"><p class="err" id="e-name"></p>
+      <fieldset id="f-att" aria-describedby="e-att"><legend>Will you join us?</legend><div class="seg">
+        <label><input type="radio" name="att" value="yes" required ${v.attending === true ? "checked" : ""}><span>${esc(D.yes || "Joyfully accepts")}</span></label>
+        <label><input type="radio" name="att" value="no" ${v.attending === false ? "checked" : ""}><span>${esc(D.no || "Regretfully declines")}</span></label></div><p class="err" id="e-att"></p></fieldset>
+      <div id="yesOnly" ${v.attending === false ? "hidden" : ""}>
+        <label for="f-count"><span>How many of you are coming?</span></label><select id="f-count" name="party_size">${Array.from({ length: SEATS }, (_, i) => `<option value="${i + 1}" ${(v.party_size || SEATS) === i + 1 ? "selected" : ""}>${i + 1} ${i ? "guests, including you" : "guest (just you)"}</option>`).join("")}</select>
+        <fieldset class="chips"><legend>Dietary needs <i>(optional)</i></legend>${DIETS.map(d => `<label><input type="checkbox" name="diet" value="${esc(d)}" ${(v.diet || []).includes(d) ? "checked" : ""}><span>${esc(d)}</span></label>`).join("")}</fieldset>
+        <label for="f-diet"><span>Anything else for the kitchen? <i>(optional)</i></span></label><input type="text" id="f-diet" name="diet_other" maxlength="200" value="${esc(v.diet_other)}">
+        <label for="f-song"><span>A song that gets you dancing <i>(optional)</i></span></label><input type="text" id="f-song" name="song" maxlength="120" value="${esc(v.song)}"></div>
+      <label for="f-note"><span>A note for the hosts <i>(optional)</i></span></label><textarea id="f-note" name="note" maxlength="500">${esc(v.note)}</textarea>
+      <div class="sendErr" id="sendErr" role="alert" hidden></div>
+      <div class="btns"><button class="b fill" type="submit" id="send">${r ? "Save changes" : "Send my reply"}</button>${r ? `<button class="b" type="button" id="cancel">Keep my reply</button>` : ""}</div></form>
+      <p class="note">Demo only: replies stay in this browser and are not sent to anyone.</p>`;
+    const fm = $("#rf");
+    fm.addEventListener("change", e => { if (e.target.name === "att") { $("#yesOnly").hidden = e.target.value === "no"; fieldErr("att", ""); } });
+    fm.name.addEventListener("input", () => { if (fm.name.value.trim()) fieldErr("name", ""); });
+    if ($("#cancel")) $("#cancel").onclick = () => { editing = false; renderRsvp(); const c2 = $("#replyCard"); c2 && c2.focus(); };
+    fm.onsubmit = e => { e.preventDefault(); submit(fm, r); };
+    if (focusFirst) fm.querySelector(v.attending === null ? "[name=att]" : "[name=att]:checked").focus();
+  }
+  function fieldErr(k, msg) { const e = $("#e-" + k), f = k === "name" ? $("#f-name") : $("#f-att"); if (!e) return; e.textContent = msg;
+    if (msg) f.setAttribute("aria-invalid", "true"); else f.removeAttribute("aria-invalid");
+    if (k === "att") document.querySelectorAll("#f-att input").forEach(i => msg ? i.setAttribute("aria-invalid", "true") : i.removeAttribute("aria-invalid")); }
+  async function submit(fm, r) {
+    if (sending) return;
+    const fd = new FormData(fm), name = String(fd.get("name") || "").replace(/\s+/g, " ").trim(), att = fd.get("att");
+    fieldErr("name", name ? "" : "Please add your name."); fieldErr("att", att ? "" : "Please choose whether you can come.");
+    if (!name) { fm.name.focus(); return; } if (!att) { fm.querySelector("[name=att]").focus(); return; } if (closed()) { renderRsvp(); return; }
+    const yes = att === "yes";
+    const p = { name: name.slice(0, 80), attending: yes, party_size: yes ? Math.min(SEATS, Math.max(1, +fd.get("party_size") || 1)) : 0,
+      diet: yes ? fd.getAll("diet").map(String).filter(d => DIETS.includes(d)).slice(0, 12) : [], diet_other: yes ? String(fd.get("diet_other") || "").trim().slice(0, 200) : "",
+      song: yes ? String(fd.get("song") || "").trim().slice(0, 120) : "", note: String(fd.get("note") || "").trim().slice(0, 500) };
+    const btn = $("#send"), err = $("#sendErr"), label = btn.textContent;
+    sending = true; fm.setAttribute("aria-busy", "true"); btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Sending…'; err.hidden = true;
+    try { await api.inviteRsvp(D.slug, token, p); }
+    catch (x) { sending = false; fm.removeAttribute("aria-busy"); btn.disabled = false; btn.textContent = label; err.hidden = false;
+      err.innerHTML = "<strong>Your reply wasn't sent.</strong> Check your connection and try again. Your answers are still here."; err.setAttribute("tabindex", "-1"); err.focus(); return; }
+    const t = now().toISOString(), saved = store.set(KEY, { p, created: r ? r.created : t, updated: t });
+    sending = false; editing = false; renderRsvp();
+    toast(saved ? (r ? "Your changes are saved." : "Your reply is saved.") : "We couldn't save your reply in this browser. It will disappear if you close the page.", 5000);
+    const card = $("#replyCard"); if (card) { card.focus({ preventScroll: true }); card.scrollIntoView({ block: "center", behavior: motion === "full" ? "smooth" : "auto" }); }
+  }
+  $("#reset").onclick = () => { store.del(KEY); editing = false; renderRsvp(); toast("Demo reply cleared."); };
+
+  /* ---- demo settings ---- */
+  function applyModes() { root.dataset.motion = motion; root.dataset.speed = speed;
+    document.querySelectorAll("button[data-motion]").forEach(b => b.setAttribute("aria-pressed", b.dataset.motion === motion));
+    document.querySelectorAll("button[data-speed]").forEach(b => b.setAttribute("aria-pressed", b.dataset.speed === speed)); fx.sync(); }
+  document.querySelectorAll("button[data-motion]").forEach(b => b.onclick = () => { motion = b.dataset.motion; store.set("lk.motion", motion); applyModes(); });
+  document.querySelectorAll("button[data-speed]").forEach(b => b.onclick = () => { speed = b.dataset.speed; store.set("lk.speed", speed); applyModes(); });
+  if (mqReduce.addEventListener) mqReduce.addEventListener("change", e => { if (!Q.get("motion") && !store.get("lk.motion")) { motion = e.matches ? "reduce" : "full"; applyModes(); } });
+
+  applyModes(); renderRsvp(); tick();
+  (window.requestIdleCallback || (f => setTimeout(f, 400)))(() => music.prewarm(), { timeout: 1200 });
+  if (Q.get("open") === "1") envReady.then(() => open(true));
+})();
+</script>
+</body>
+</html>

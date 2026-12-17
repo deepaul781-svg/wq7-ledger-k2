@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinematic invitations · LockIn Invites</title>
+<link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fbf8f2;--ink:#3b4a52;--soft:#7d8b92;--line:#e6dfd2;--sky:#bcd6e6;--mint:#cfe6d6;--silver:#c9cdd1}
+  *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fbf8f2,#eef5f8);color:var(--ink);font:16px/1.5 'Cormorant Garamond',Georgia,serif;min-height:100vh}
+  header{text-align:center;padding:48px 20px 12px}h1{font:400 clamp(44px,8vw,72px)/1 'Great Vibes',cursive;margin:0;color:#6f8796}
+  header p{max-width:620px;margin:12px auto 0;color:var(--soft);font-size:19px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;max-width:1200px;margin:28px auto 60px;padding:0 20px}
+  .c{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 10px 30px rgba(110,140,160,.12);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+  .c:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(110,140,160,.2)}
+  .c .im{aspect-ratio:9/16;background:#eef2f3 center/cover;position:relative}
+  .c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.c:hover video{opacity:1}
+  .c .t{padding:14px 16px 16px}.c b{display:block;font-size:22px;font-weight:600}.c small{color:var(--soft);font-size:16px}
+  .c .a{display:flex;gap:10px;margin-top:10px;font:600 13px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+  .c .a span{padding:8px 10px;border-radius:999px;background:var(--mint)}.c .a span+span{background:var(--sky)}
+  .empty{grid-column:1/-1;text-align:center;color:var(--soft);font-size:20px;padding:40px}
+</style>
+</head>
+<body>
+<header><h1>Cinematic invitations</h1><p>Five full film invitations: an opening film, a grand entrance, a living painted background, music timed to the reveal, and a full invitation website. Tap one to open it the way a guest would.</p></header>
+<main class="grid" id="g"><div class="empty">Loading…</div></main>
+<script>
+const SLUGS = ["royal-punjabi", "european-chateau", "cinematic-birthday", "santorini-destination", "cloud-baby-shower"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+(async () => {
+  const got = await Promise.all(SLUGS.map(s => fetch(`samples/${s}/manifest.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)));
+  const g = document.getElementById("g"), b = s => `samples/${s}/`;
+  const cards = got.map((M, i) => M && `<a class="c" href="sample.html?x=${SLUGS[i]}"><div class="im" style="background-image:url('${esc(b(SLUGS[i]) + (M.assets.envelope || M.assets.hero))}')">${M.assets.loop ? `<video muted loop playsinline preload="none" src="${esc(b(SLUGS[i]) + M.assets.loop)}"></video>` : ""}</div>
+    <div class="t"><b>${esc(M.invite.names)}</b><small>${esc(M.name)}</small><div class="a"><span>Open invitation</span>${M.story ? `<span onclick="event.preventDefault();location.href='${esc(b(SLUGS[i]) + M.story)}'">Video</span>` : ""}</div></div></a>`).filter(Boolean);
+  g.innerHTML = cards.length ? cards.join("") : `<div class="empty">The cinematic samples are being generated. Check back soon.</div>`;
+  g.querySelectorAll(".c").forEach(c => { const v = c.querySelector("video"); if (!v) return; c.onmouseenter = () => v.play().catch(() => {}); c.onmouseleave = () => v.pause(); });
+})();
+</script>
+</body>
+</html>

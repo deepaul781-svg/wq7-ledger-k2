@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LockIn · Party invites, Aussie style</title>
+<meta name="description" content="Free party invites for BBQs, footy finals, Cup Day and Chrissy drinks. Send a link, mates RSVP in 5 seconds. No app needed.">
+<meta property="og:title" content="LockIn · Party invites, Aussie style">
+<meta property="og:description" content="Make a free invite in 30 seconds. Mates RSVP from the link — no app, no login.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="./"><span class="lock">🔒</span><span data-app-name>LockIn</span></a>
+    <a class="btn btn-soft small" href="#create" style="min-height:40px;padding:10px 14px">Make an invite</a>
+  </header>
+  <div id="demo" class="demo hidden">Demo mode: invites are saved on this device only until the database is connected.</div>
+
+  <section class="hero-home">
+    <div class="emojis">🔥🏉🐎🎄🏖️</div>
+    <h1>Party invites,<br>Aussie style.</h1>
+    <p class="muted">Make an invite in 30 seconds. Drop the link in the group chat. Mates tap <b>Lock it in</b> — no app, no login, works on any phone.</p>
+    <div class="pills"><span class="pill">🥩 Who's bringing what</span><span class="pill">🐎 Cup sweep</span><span class="pill">📸 Story-ready cards</span><span class="pill">☀️ Weather</span></div>
+  </section>
+
+  <a href="studio.html" class="card" style="display:block;text-decoration:none;margin:14px 0;background:linear-gradient(135deg,#FFFDF8,#EEF7F2);border:1.5px solid #D9DEE3">
+    <b style="font-family:var(--display);font-size:19px">New: luxury AI invitations ✨</b><br>
+    <span class="muted small">Weddings, sangeets, birthdays and galas. An AI-painted envelope with your wax seal, music, a moving background and full RSVP. Open the studio →</span>
+  </a>
+
+  <section id="mine" class="hidden">
+    <h2 style="font-size:22px;margin-top:18px">Your events</h2>
+    <div class="mylist" id="mylist"></div>
+  </section>
+
+  <form id="create" class="card" autocomplete="on" novalidate>
+    <h2>Make your invite</h2>
+    <label>Pick a vibe</label>
+    <div class="themes" id="themes" role="group" aria-label="Theme"></div>
+
+    <label for="title">What's on?</label>
+    <input id="title" maxlength="80" required placeholder="Arvo BBQ at mine">
+
+    <div class="grid2">
+      <div><label for="date">Date</label><input id="date" type="date" required></div>
+      <div><label for="time">Time</label><input id="time" type="time" required value="16:00"></div>
+    </div>
+
+    <label for="location">Where?</label>
+    <input id="location" maxlength="160" placeholder="12 Beach Rd, Glenelg SA">
+
+    <label for="host">Your name</label>
+    <input id="host" maxlength="40" required placeholder="First name is fine" autocomplete="given-name">
+
+    <label for="details">Anything else? <span class="muted small">(optional)</span></label>
+    <textarea id="details" maxlength="1000" placeholder="BYO drinks. Bring a chair. Dogs welcome 🐶"></textarea>
+
+    <label>Who's bringing what? <span class="muted small">(optional)</span></label>
+    <div class="row"><input id="itemInput" maxlength="40" placeholder="Add an item, e.g. Ice"><button type="button" class="btn btn-soft" id="addItem" style="flex:0 0 auto">Add</button></div>
+    <div class="chips" id="chips"></div>
+
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer;font-weight:700">More options</summary>
+      <label for="chip">Chip in <span class="muted small">(optional)</span></label>
+      <input id="chip" maxlength="120" placeholder="$20 for meat & drinks · PayID 04xx xxx xxx">
+      <div class="hint">Guests pay you from their own banking app. We never touch the money.</div>
+      <label class="check"><input type="checkbox" id="sweep"> Add a Cup-style sweep</label>
+      <label class="check"><input type="checkbox" id="classic"> Plain buttons (Going / Maybe / Can't go)</label>
+    </details>
+
+    <button class="btn btn-primary btn-block" style="margin-top:20px" id="go" type="submit">Create invite 🎉</button>
+    <p class="hint" style="text-align:center">Free. No account needed.</p>
+  </form>
+
+  <footer class="footer">
+    An <b>aulxapps</b> app · Made in Australia 🇦🇺 · <a href="privacy.html">Privacy</a>
+  </footer>
+</div>
+
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script>
+(function () {
+  const { THEMES, DEMO, api, hostEvents, myName, esc, fmtDate, toast, C } = LK;
+  document.querySelectorAll("[data-app-name]").forEach(n => n.textContent = C.APP_NAME);
+  document.title = `${C.APP_NAME} · ${C.TAGLINE}`;
+  if (DEMO) document.getElementById("demo").classList.remove("hidden");
+
+  // your events
+  const mine = hostEvents.all().filter(e => new Date(e.starts_at) > Date.now() - 2 * 864e5);
+  if (mine.length) {
+    document.getElementById("mine").classList.remove("hidden");
+    document.getElementById("mylist").innerHTML = mine.map(e => {
+      const th = THEMES[e.theme] || THEMES.bbq;
+      return `<a href="e.html?s=${encodeURIComponent(e.slug)}#host=${e.host_token}"><span class="e" style="background:linear-gradient(135deg,${th.bg[0]},${th.bg[1]})">${th.emoji}</span><span><b>${esc(e.title)}</b><br><span class="muted small">${fmtDate(e.starts_at)} · you're hosting</span></span></a>`;
+    }).join("");
+  }
+
+  // theme picker
+  let theme = "bbq", items = [], titleTouched = false;
+  const $ = id => document.getElementById(id);
+  const themesEl = $("themes");
+  themesEl.innerHTML = Object.entries(THEMES).map(([id, t]) =>
+    `<button type="button" class="theme" data-id="${id}" aria-pressed="${id === theme}" style="background:linear-gradient(135deg,${t.bg[0]},${t.bg[1]})"><span class="e">${t.emoji}</span>${t.name}</button>`).join("");
+  function pick(id) {
+    theme = id;
+    themesEl.querySelectorAll(".theme").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
+    const t = THEMES[id];
+    if (!titleTouched) $("title").placeholder = t.title;
+    items = [...t.items]; renderChips();
+    $("sweep").checked = !!t.sweep;
+  }
+  themesEl.addEventListener("click", e => { const b = e.target.closest(".theme"); if (b) pick(b.dataset.id); });
+  $("title").addEventListener("input", () => titleTouched = true);
+
+  function renderChips() {
+    $("chips").innerHTML = items.map((it, i) => `<span class="chip">${esc(it)}<button type="button" aria-label="Remove ${esc(it)}" data-i="${i}">×</button></span>`).join("");
+  }
+  $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { items.splice(+b.dataset.i, 1); renderChips(); } });
+  function addItem() { const v = $("itemInput").value.trim(); if (v && !items.some(x => x.toLowerCase() === v.toLowerCase()) && items.length < 30) { items.push(v); renderChips(); } $("itemInput").value = ""; $("itemInput").focus(); }
+  $("addItem").onclick = addItem;
+  $("itemInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addItem(); } });
+
+  // default date: next Saturday
+  const d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7));
+  $("date").value = d.toLocaleDateString("en-CA");
+  $("host").value = myName.get();
+  pick("bbq");
+
+  $("create").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const title = $("title").value.trim() || THEMES[theme].title;
+    const host = $("host").value.trim();
+    if (!host) { toast("Add your name so mates know who's hosting"); $("host").focus(); return; }
+    if (!$("date").value || !$("time").value) { toast("Pick a date and time"); return; }
+    const starts = new Date(`${$("date").value}T${$("time").value}`);
+    if (isNaN(starts)) { toast("That date doesn't look right"); return; }
+    $("go").disabled = true; $("go").textContent = "Making it…";
+    try {
+      myName.set(host);
+      const p = { title, host_name: host, starts_at: starts.toISOString(), location: $("location").value.trim(), details: $("details").value.trim(), theme, items, chip_in: $("chip").value.trim(), sweep_enabled: $("sweep").checked, rsvp_style: $("classic").checked ? "classic" : "aussie" };
+      const r = await api.createEvent(p);
+      hostEvents.save({ slug: r.slug, host_token: r.host_token, title, starts_at: p.starts_at, theme });
+      location.href = `e.html?s=${encodeURIComponent(r.slug)}&new=1#host=${r.host_token}`;
+    } catch (e) {
+      toast(e.message); $("go").disabled = false; $("go").textContent = "Create invite 🎉";
+    }
+  });
+})();
+</script>
+</body>
+</html>

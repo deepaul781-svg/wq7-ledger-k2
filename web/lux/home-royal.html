@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>LockIn · Every celebration begins with a story</title>
+<link rel="stylesheet" href="lux.css">
+<style>
+/* REVIEW-ONLY HOME CANDIDATE (royal guest book). The approved Home (web/index.html, web/lux/index.html) is untouched.
+   Brief from ChatGPT, 12 Dec 2026: the royal book is the real way in, not a banner. Palette: porcelain, ivory, silver,
+   champagne, powder blue, sage. Text is sage-slate for contrast. All art is original (our own 3D renders and design art). */
+:root{--white:#ffffff;--ivory:#f8f5ed;--silver:#dce2e7;--champ:#d8c5a3;--champ2:#b9a27a;--blue:#d4e5f3;--blue2:#a9c8e0;--sage:#ddeadf;--ink:#3f5a4c;--soft:#66796d;
+  --serif:'Cormorant Garamond',Georgia,serif;--ui:'Josefin Sans',system-ui,sans-serif;--script:'Pinyon Script','Great Vibes',cursive;--pad:clamp(18px,5vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);font:400 17px/1.6 var(--ui);background:var(--ivory);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d8c5a3' stroke-opacity='.28' stroke-width='1'%3E%3Cpath d='M60 14c10 14 10 26 0 40-10-14-10-26 0-40zM60 66c10 14 10 26 0 40-10-14-10-26 0-40zM14 60c14-10 26-10 40 0-14 10-26 10-40 0zM66 60c14-10 26-10 40 0-14 10-26 10-40 0z'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='120' cy='0' r='8'/%3E%3Ccircle cx='0' cy='120' r='8'/%3E%3Ccircle cx='120' cy='120' r='8'/%3E%3C/g%3E%3C/svg%3E");}
+a{color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:#fff;padding:12px 16px;border-radius:10px}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #6aa5c9;outline-offset:3px}
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ivory) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--champ) 55%,transparent)}
+.nav .in{max-width:1240px;margin:0 auto;padding:10px var(--pad);display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.brand svg{width:34px;height:34px;color:var(--champ2)}
+.brand b{font:600 20px/1 var(--serif);letter-spacing:.34em}
+.nav nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:600 14px/1 var(--ui);letter-spacing:.04em}
+.nav nav a:hover{background:var(--white)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;text-decoration:none;font:600 15px/1 var(--ui);letter-spacing:.06em;border:1px solid var(--blue2);cursor:pointer;
+  background:linear-gradient(180deg,#e6f0f8,#cfe1f0);color:#2f4a5c;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(95,138,160,.2)}
+.btn:hover{filter:brightness(1.03)}.btn.ghost{background:var(--white);border-color:var(--champ);box-shadow:none;color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14px}
+.menu{display:none}
+@media(max-width:820px){.nav nav a.lk{display:none}.nav .btn{padding:0 14px}}
+/* sections */
+section{padding:clamp(56px,9vw,120px) var(--pad);position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;font:600 12px/1 var(--ui);letter-spacing:.32em;text-transform:uppercase;color:var(--champ2);margin:0 0 14px}
+@media(max-width:480px){.eyebrow{letter-spacing:.2em;font-size:11px;gap:10px}.eyebrow:before,.eyebrow:after{width:22px}}
+.eyebrow:before,.eyebrow:after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--champ))}.eyebrow:after{transform:scaleX(-1)}
+h1,h2{font-family:var(--serif);font-weight:500;color:var(--ink);text-align:center;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,7vw,86px);letter-spacing:-.01em}h2{font-size:clamp(34px,5vw,60px)}
+.lede{text-align:center;max-width:560px;margin:14px auto 0;color:var(--soft);font-size:clamp(17px,1.8vw,20px)}
+.script{font-family:var(--script);font-weight:400}
+/* hero */
+.hero{padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(40px,6vw,80px);text-align:center}
+.hero h1 .script{display:block;font-size:.62em;color:var(--champ2);margin-bottom:-.06em}
+.stage{position:relative;margin:clamp(22px,4vw,40px) auto 0;max-width:1180px;border-radius:26px;padding:10px;background:linear-gradient(135deg,#efe3c8,#fff8ea 30%,#e3d3b0 55%,#fffaf0 75%,#d8c5a3);box-shadow:0 30px 80px rgba(120,100,60,.18)}
+.stage .inner{position:relative;border-radius:18px;overflow:hidden;background:var(--ivory);border:1px solid #fff;aspect-ratio:16/9}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+.stage .poster.gone{opacity:0;pointer-events:none}
+.orn{position:absolute;width:64px;height:64px;color:var(--champ2);pointer-events:none}
+.orn.tl{left:-6px;top:-6px}.orn.tr{right:-6px;top:-6px;transform:scaleX(-1)}.orn.bl{left:-6px;bottom:-6px;transform:scaleY(-1)}.orn.br{right:-6px;bottom:-6px;transform:scale(-1,-1)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(22px,3vw,30px)}
+.tiny{font:500 13px/1.4 var(--ui);color:var(--soft);margin:12px 0 0}
+@media(max-width:700px){.stage .inner{aspect-ratio:4/5}.stage{padding:7px;border-radius:20px}}
+/* chapter stamps */
+.steps{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin:22px 0 0;padding:0;list-style:none;font:600 13px/1.3 var(--ui);letter-spacing:.08em;color:var(--soft)}
+.steps li{display:flex;align-items:center;gap:8px}.steps i{font:600 15px/1 var(--serif);font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--champ);color:var(--champ2)}
+.seals{display:grid;gap:clamp(14px,2.4vw,26px);grid-template-columns:repeat(6,1fr);margin-top:clamp(30px,4vw,48px)}
+@media(max-width:900px){.seals{grid-template-columns:repeat(3,1fr)}}@media(max-width:460px){.seals{grid-template-columns:repeat(2,1fr)}}
+.seal{display:grid;justify-items:center;gap:12px;text-decoration:none;padding:16px 6px;border-radius:20px;transition:background .3s,transform .3s}
+.seal:hover{background:var(--white);transform:translateY(-3px)}
+.wax{width:clamp(86px,10vw,112px);aspect-ratio:1;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;display:grid;place-items:center;color:#fff;position:relative;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),transparent 34%),radial-gradient(circle at 50% 55%,var(--c),color-mix(in srgb,var(--c) 78%,#7d8a86));
+  box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.5),0 10px 18px rgba(90,80,50,.18)}
+.wax:before{content:"";position:absolute;inset:14%;border-radius:50%;border:2px solid rgba(255,255,255,.65)}
+.wax svg{width:42%;height:42%;filter:drop-shadow(0 1px 0 rgba(0,0,0,.12))}
+.seal b{font:500 22px/1.1 var(--serif)}
+@media(prefers-reduced-motion:no-preference){.seal:hover .wax{animation:press .5s ease}@keyframes press{40%{transform:scale(.92)}}}
+/* pages carousel */
+.pages{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,26vw,300px);gap:clamp(16px,2.4vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 4px 26px;margin-top:20px;scrollbar-width:thin}
+.page{scroll-snap-align:center;text-decoration:none;background:linear-gradient(180deg,#fffdf8,#f6f0e2);border-radius:6px 14px 14px 6px;padding:18px 18px 16px;
+  box-shadow:inset 8px 0 14px -10px rgba(120,100,60,.35),0 18px 34px rgba(120,100,60,.14);border:1px solid #efe4cc;display:grid;gap:12px;transition:transform .35s}
+.page:hover{transform:translateY(-6px) rotate(-.4deg)}
+.frame{position:relative;aspect-ratio:3/4;border-radius:4px;padding:7px;background:linear-gradient(135deg,#e6d6b2,#fff6e2 40%,#d8c5a3 70%,#fffaf0)}
+.frame img,.frame .ph{width:100%;height:100%;object-fit:cover;border-radius:2px;display:block;background:var(--sage)}
+.page b{font:500 22px/1.15 var(--serif);text-align:center}.page span{font:600 12px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--champ2);text-align:center}
+.row-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px;justify-content:center}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--champ);background:var(--white);font:400 24px/1 var(--serif);color:var(--ink);cursor:pointer}
+/* collections */
+.coll{display:grid;gap:clamp(16px,2.6vw,30px);grid-template-columns:repeat(3,1fr);margin-top:clamp(30px,4vw,48px)}
+@media(max-width:820px){.coll{grid-template-columns:1fr}}
+.col{position:relative;text-decoration:none;border-radius:20px;padding:10px;background:linear-gradient(135deg,#e6d6b2,#fff8ea 35%,#d8c5a3 65%,#fffaf0);box-shadow:0 20px 44px rgba(120,100,60,.15);transition:transform .4s}
+.col:hover{transform:translateY(-6px)}
+.col .pic{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--sage)}
+@media(max-width:820px){.col .pic{aspect-ratio:16/10}}
+.col img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.col:hover img{transform:scale(1.05)}
+.col .cap{position:absolute;left:12px;right:12px;bottom:12px;border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.col .cap b{display:block;font:500 26px/1.1 var(--serif)}.col .cap span{font:500 14px/1.4 var(--ui);color:var(--soft)}
+/* manuscript */
+.ms{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,70px);align-items:center}
+@media(max-width:860px){.ms{grid-template-columns:1fr}}
+.paper{position:relative;border-radius:8px;padding:clamp(28px,5vw,56px) clamp(22px,4vw,48px);background:linear-gradient(180deg,#fffdf8,#f7f1e3);box-shadow:0 24px 60px rgba(120,100,60,.16);border:1px solid #efe4cc;text-align:center}
+.paper:before{content:"";position:absolute;inset:12px;border:1px solid var(--champ);border-radius:4px;pointer-events:none}
+.paper .k{font:600 12px/1 var(--ui);letter-spacing:.3em;color:var(--champ2);text-transform:uppercase}
+.paper .names{font:400 clamp(46px,7vw,82px)/1.05 var(--script);color:var(--ink);margin:18px 0 6px;white-space:nowrap}
+.paper .amp{font:400 clamp(28px,4vw,40px)/1 var(--script);color:var(--champ2)}
+.paper .date{font:500 20px/1.4 var(--serif);margin-top:12px}
+.write{display:inline-block;clip-path:inset(0 100% 0 0)}
+.in .write{animation:write 2.4s ease forwards}.in .write.d2{animation-delay:1.2s}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.write{clip-path:none!important;animation:none!important}}
+.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:center;font:500 18px/1.4 var(--ui)}
+.ticks li:before{content:"";width:26px;height:26px;flex:none;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%233f5a4c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.ms h2,.ms .lede{text-align:left;margin-left:0}@media(max-width:860px){.ms h2,.ms .lede{text-align:center;margin-left:auto}}
+/* rsvp board */
+.board{border-radius:22px;background:var(--white);padding:clamp(18px,3vw,28px);box-shadow:0 24px 60px rgba(120,100,60,.14);border:1px solid var(--silver)}
+.board .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.board .hd b{font:500 26px/1.1 var(--serif)}
+.meter{height:10px;border-radius:99px;background:var(--silver);overflow:hidden;margin:14px 0 18px}.meter i{display:block;height:100%;width:67%;background:linear-gradient(90deg,var(--sage),#a8c9b0)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats div{background:var(--ivory);border-radius:14px;padding:12px;text-align:center}.stats b{display:block;font:600 28px/1 var(--serif)}.stats span{font:600 12px/1.3 var(--ui);color:var(--soft)}
+.guests{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}.guests li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#fbfaf6;font:500 15px/1.3 var(--ui)}
+.chip{font:600 12px/1 var(--ui);padding:6px 10px;border-radius:99px;background:var(--sage)}.chip.b{background:var(--blue)}
+/* closing */
+.closing{text-align:center;background:linear-gradient(180deg,transparent,rgba(212,229,243,.45))}
+.closing .wax{margin:0 auto 20px;--c:#a9c8e0}
+footer{padding:30px var(--pad) 40px;text-align:center;font:500 14px/1.6 var(--ui);color:var(--soft);border-top:1px solid color-mix(in srgb,var(--champ) 50%,transparent)}
+footer nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none}
+/* reveal */
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#designs">Skip to designs</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crest" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="24" cy="27" rx="13" ry="15"/><path d="M15 15l2-7 4 4 3-6 3 6 4-4 2 7"/><path d="M11 30c-4-6-3-12 1-16M37 30c4-6 3-12-1-16"/><path d="M19 32c2-6 8-6 10 0M24 20v14"/></g></symbol>
+  <symbol id="flourish" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6h22M6 6v22"/><path d="M10 10c16 0 24 8 24 22 0 7-5 10-9 7s-2-9 4-7"/><path d="M10 10c0 16 8 24 22 24"/></g><circle cx="10" cy="10" r="3" fill="currentColor"/></symbol>
+</svg>
+<header class="nav"><div class="in">
+  <a class="brand" href="home-royal.html" aria-label="LockIn home"><svg aria-hidden="true"><use href="#crest"/></svg><b>LOCKIN</b></a>
+  <nav aria-label="Main">
+    <a class="lk" href="catalog.html">Explore</a>
+    <a class="lk" href="host.html">My invitations</a>
+    <a class="lk" href="#how">How it works</a>
+    <a class="btn" href="book.html">Create invitation</a>
+  </nav>
+</div></header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1"><span class="script">Every celebration</span> begins with a story</h1>
+    <p class="lede">Open your guest book and discover yours.</p>
+    <div class="stage" id="stage">
+      <svg class="orn tl" aria-hidden="true"><use href="#flourish"/></svg><svg class="orn tr" aria-hidden="true"><use href="#flourish"/></svg>
+      <svg class="orn bl" aria-hidden="true"><use href="#flourish"/></svg><svg class="orn br" aria-hidden="true"><use href="#flourish"/></svg>
+      <div class="inner">
+        <img class="poster" id="poster" src="img/home/book-closed.webp" alt="An ivory guest book tied with a soft blue satin ribbon, beside a tray of wax seal stamps" width="1400" height="1046">
+        <iframe id="bookFrame" title="The guest book. Tap the ribbon to open it." loading="lazy" tabindex="0"></iframe>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="book.html">Open your guest book <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#designs">Skip to designs</a>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="h2a">
+    <div class="wrap">
+      <p class="eyebrow">Choose your chapter</p>
+      <h2 id="h2a">What are we celebrating?</h2>
+      <p class="lede">Every moment deserves something beautiful.</p>
+      <ol class="steps"><li><i>1</i>Press your seal</li><li><i>2</i>Pick your design</li><li><i>3</i>Share &amp; track replies</li></ol>
+      <div class="seals rv" id="seals"></div>
+    </div>
+  </section>
+
+  <section id="designs" aria-labelledby="h2b">
+    <div class="wrap">
+      <p class="eyebrow">Discover your invitation</p>
+      <h2 id="h2b">Love at first invitation</h2>
+      <p class="lede">Over 1,000 animated designs, one page at a time.</p>
+      <div class="pages rv" id="pages" tabindex="0" aria-label="Featured designs, scroll sideways"></div>
+      <div class="row-cta"><div class="arrows"><button type="button" id="pl" aria-label="Previous designs">‹</button><button type="button" id="pr" aria-label="More designs">›</button></div>
+        <a class="btn ghost" href="catalog.html">View all designs</a></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h2c">
+    <div class="wrap">
+      <p class="eyebrow">Signature collections</p>
+      <h2 id="h2c">Beyond the ordinary</h2>
+      <p class="lede">Invitations inspired by extraordinary places.</p>
+      <div class="coll rv" id="coll"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h2d">
+    <div class="wrap ms">
+      <div class="paper rv" id="paper" aria-hidden="true">
+        <p class="k">Together with their families</p>
+        <div class="names"><span class="write">Charlotte</span></div>
+        <div class="amp"><span class="write d2">&amp;</span></div>
+        <div class="names" style="margin-top:0"><span class="write d2">Oliver</span></div>
+        <p class="date">Saturday 12 June 2027 · Château de Chantilly</p>
+      </div>
+      <div>
+        <p class="eyebrow" style="justify-content:flex-start">Make it yours</p>
+        <h2 id="h2d">Your names. Your story.</h2>
+        <p class="lede">Personalise every beautiful detail.</p>
+        <ul class="ticks"><li>Names written in calligraphy</li><li>Your own photo and music</li><li>Your day's schedule, stays and questions</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h2e">
+    <div class="wrap ms">
+      <div>
+        <p class="eyebrow" style="justify-content:flex-start">Invite with ease</p>
+        <h2 id="h2e">Beautiful beginnings. Effortless planning.</h2>
+        <p class="lede">Share your invitation and see every reply in one place.</p>
+        <ul class="ticks"><li>A personal link for each household</li><li>Meals, plus-ones and dietary notes</li><li>Your own questions, with a reply-by date</li></ul>
+      </div>
+      <div class="board rv" role="img" aria-label="Example reply board: 12 of 18 guests coming, 7 lamb and 5 fish, 2 plus-ones">
+        <div class="hd"><b>Charlotte &amp; Oliver</b><span class="chip b">Replies</span></div>
+        <div class="meter"><i></i></div>
+        <div class="stats"><div><b>12</b><span>coming</span></div><div><b>4</b><span>waiting</span></div><div><b>2</b><span>plus-ones</span></div></div>
+        <ul class="guests"><li>The Walker family<span class="chip">3 coming</span></li><li>Hannah Bennett<span class="chip">Roast lamb</span></li><li>The Romano family<span class="chip b">Shuttle: yes</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="h2f">
+    <div class="wrap">
+      <div class="wax" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div>
+      <h2 id="h2f"><span class="script" style="color:var(--champ2)">Your beautiful story</span> awaits</h2>
+      <div class="cta"><a class="btn" href="book.html">Open your guest book <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <nav aria-label="Footer"><a href="catalog.html">Explore designs</a><a href="host.html">My invitations</a><a href="book.html">The guest book</a></nav>
+  <p style="margin:0">LockIn · Made in Australia · Review preview, not live</p>
+</footer>
+
+<script src="schema.js"></script>
+<script src="catalog-data.js"></script>
+<script src="kits.js"></script>
+<script src="catalog.js"></script>
+<script>
+(() => {
+  const L = window.LUX, esc = L.esc, $ = s => document.querySelector(s);
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* six wax seals: each opens the guest book with that seal already pressed */
+  const P = { wedding: "M4 14a5 5 0 1 0 10 0a5 5 0 1 0-10 0M10 14a5 5 0 1 0 10 0a5 5 0 1 0-10 0M13 3l2 2-2 2-2-2z", birthday: "M4 20h16v-7H4zM6 13v-3h12v3M12 10V6M12 3v1",
+    baby: "M15 4a8 8 0 1 0 5 13a7 7 0 0 1-5-13zM19 4l.6 1.4L21 6l-1.4.6L19 8l-.6-1.4L17 6l1.4-.6z", anniversary: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",
+    party: "M6 3h6l-1 6a2 2 0 0 1-4 0zM9 11v8M6 20h6M14 4h6l-1 6a2 2 0 0 1-4 0zM17 12v8M14 20h6", home: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" };
+  const OCC = [["wedding", "Wedding", "#9fc1dc"], ["birthday", "Birthday", "#e2c98f"], ["baby", "New baby", "#b6d6b0"], ["anniversary", "Anniversary", "#c6ccd2"], ["party", "Party", "#a9d6d4"], ["home", "New home", "#e8d9b0"]];
+  $("#seals").innerHTML = OCC.map(([id, label, c]) => `<a class="seal" href="book.html?occ=${id}" style="--c:${c}" data-occ="${id}"><span class="wax" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${P[id]}"/></svg></span><b>${label}</b><span class="vh"> – open the guest book</span></a>`).join("");
+  /* featured designs, one per page */
+  const T = L.templates, pick = ["european-chateau", "royal-punjabi", "cloud-baby-shower", "AU101", "B019", "F029", "US101", "EU001", "A001", "W004"].filter(id => T[id]);
+  const occName = t => ((t.occasion || [])[0] || "celebration").replace(/-/g, " ");
+  $("#pages").innerHTML = pick.map(id => { const t = T[id]; return `<a class="page" href="invite.html?t=${encodeURIComponent(id)}" data-design="${esc(id)}"><span>${esc(occName(t))}</span><div class="frame">${t.art && t.art.hero ? `<img src="${esc(t.art.hero)}" alt="" loading="lazy">` : `<div class="ph"></div>`}</div><b>${esc(t.name)}</b></a>`; }).join("");
+  const pg = $("#pages"), step = () => pg.firstElementChild ? pg.firstElementChild.getBoundingClientRect().width + 24 : 300;
+  $("#pl").onclick = () => pg.scrollBy({ left: -step(), behavior: RM ? "auto" : "smooth" }); $("#pr").onclick = () => pg.scrollBy({ left: step(), behavior: RM ? "auto" : "smooth" });
+  /* signature collections */
+  const COL = [["Royal Palaces", "Grand halls, gilded arches and royal gardens.", "palace", "royal-punjabi"], ["European Romance", "Châteaux, villas and candlelit terraces.", "romance", "european-chateau"], ["Little Celebrations", "Soft clouds and gentle welcomes for new arrivals.", "baby", "cloud-baby-shower"]];
+  $("#coll").innerHTML = COL.map(([n, d, q, id]) => `<a class="col" href="catalog.html?q=${encodeURIComponent(q)}" data-q="${q}"><div class="pic"><img src="${esc(T[id] ? T[id].art.hero : "")}" alt="" loading="lazy"><div class="cap"><b>${esc(n)}</b><span>${esc(d)}</span></div></div></a>`).join("");
+  /* the live 3D book loads when the hero is on screen; the still picture stays for no-3D devices */
+  const fr = $("#bookFrame"), gl = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
+  if (gl) { fr.src = "book.html?embed=1"; fr.addEventListener("load", () => { const w = fr.contentWindow; const ready = () => { if (w.__book && w.__book.state && !w.document.getElementById("loading")) $("#poster").classList.add("gone"); else setTimeout(ready, 300); }; ready(); }); }
+  else fr.remove();
+  /* gentle reveals */
+  const io = "IntersectionObserver" in window && !RM ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2 }) : null;
+  document.querySelectorAll(".rv, #paper").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+  window.__home = { ok: true, webgl: gl };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+id,name,occasion,country,palette,motif,envelope,seal,gate,scene,font,opening
+W001,Peacock Mandap,Wedding,India,#006B65 #F5E8D0 #C6A250 #ECA52B,Peacock and lotus,Embroidered raw silk,Emerald lotus,Carved temple doors,Golden garden mandap,Regal serif,doors
+W002,Amritsar Amber,Wedding,India,#782F36 #D4AF63 #FFF0D4 #ED9B35,Phulkari and marigold,Burgundy velvet,Gold floral crest,Punjabi haveli doors,Illuminated courtyard,Traditional serif,doors
+W003,Kashmir Saffron Mist,Wedding,India,#A85B3D #D9B875 #EDE1CC #758B77,Saffron and chinar leaves,Pashmina texture,Copper leaf,Walnut lattice doors,Mountain garden at sunrise,Delicate serif,petals
+W004,Malabar Moonwater,Wedding,India,#3A7462 #E8D6AC #F8F1E5 #AA8251,Coconut palms and jasmine,Ivory kasavu silk,Gold jasmine,Carved teak doorway,Lantern-lit Kerala backwaters,Refined serif,rackfocus
+W005,Jaipur Rose Pavilion,Wedding,India,#CD887C #CBA66B #F8E8D6 #8A6555,Pink sandstone and roses,Rose silk,Rose-gold rosette,Scalloped palace gates,Sunlit royal pavilion,Ornamental serif,doors
+W006,Emerald Nikah,Wedding,Pakistan,#07563D #D9B66B #FFF5E5 #8293BA,Geometric stars,Emerald velvet,Gold crescent rosette,Marble lattice doors,Blue-hour reflecting courtyard,Graceful serif,doors
+W007,Lahore Pearl Court,Wedding,Pakistan,#E9D8BB #A17953 #FDF8EC #536B64,Pearls and Mughal florals,Ivory jamawar,Antique gold pearl,Carved sandstone arch,Garden pavilion and water channels,Classical serif,doors
+W008,Indus Silk Reverie,Wedding,Pakistan,#264A67 #B98452 #E9D1A9 #9E564D,Ajrak-inspired geometry,Embroidered indigo silk,Bronze geometric medallion,Blue tiled entrance,Sunset river terrace,Geometric serif,curtain
+W009,Blossoms of Hunza,Wedding,Pakistan,#BBD1DC #E9B9BD #F6EFE2 #667A5C,Apricot blossoms,Cotton silk,Blush blossom,Timber garden doors,Mountain valley orchard,Romantic serif,petals
+W010,Karachi Champagne Night,Wedding,Pakistan,#4C475D #D2B88E #FAF0DF #937887,Pearls and crystal,Champagne satin,Brushed gold oval,Art deco doors,Seaside ballroom at twilight,Art deco serif,curtain
+W011,Desert Pearl Mirage,Wedding,UAE/Gulf,#E6D1AF #CBA567 #F5F0DD #82958E,Pearls and desert dunes,Champagne silk,Pearlescent seal,Alabaster arch doors,Desert pavilion at sunset,Modern luxury serif,doors
+W012,Oasis of Ivory,Wedding,UAE/Gulf,#78967C #ECE3D0 #C7A66A #A9C4BF,Palms and intricate lattice,Ivory linen,Gold palm crest,Brass mashrabiya doors,Private palm oasis,Airy serif,doors
+W013,Opal Crescent Courtyard,Wedding,UAE/Gulf,#BEC8D4 #E9DCC4 #D7BC78 #F8F5EB,Opal and crescent,Mother-of-pearl paper,Opal rosette,Glazed marble gateway,Illuminated fountain courtyard,Luminous serif,rackfocus
+W014,Rose of the Dunes,Wedding,UAE/Gulf,#C98B80 #E7C3A8 #F5E4D3 #A68C63,Desert rose,Blush suede,Champagne rose,Carved desert arch,Silk-canopy dune celebration,Elegant script,curtain
+W015,English Wisteria House,Wedding,UK,#A99AC6 #EAE5F3 #F6F2E8 #718E75,Wisteria and ivy,Lavender cotton paper,Silver blossom,Georgian garden doors,Country manor in spring,Romantic serif,petals
+W016,Highland Heather Vows,Wedding,UK,#797D69 #B5A3BC #E6DCCC #5A6678,Heather and thistle,Soft woven linen,Silver thistle,Stone castle gate,Misty Scottish highland estate,Heritage serif,doors
+W017,London Afterglow,Wedding,UK,#272D46 #D7BD87 #F2E7D6 #9E8D92,Art deco geometry,Navy velvet,Gold sunburst,Brass hotel doors,City rooftop ballroom,Art deco serif,curtain
+W018,Orangery Promise,Wedding,UK,#E1B674 #A0A98B #FFF7E5 #C78C79,Orange blossom,Textured botanical paper,Citrus medallion,Glasshouse double doors,Victorian conservatory,Editorial serif,doors
+W019,Napa Golden Hour,Wedding,USA,#817D62 #D8AF80 #F5E9D6 #854F42,Vine leaves and oak,Handmade deckled paper,Copper vine,Rustic oak gates,Sunset vineyard terrace,Organic serif,petals
+W020,Manhattan Crystal,Wedding,USA,#343744 #C7BFC5 #F5F3F0 #D4B06E,Crystal facets,Metallic cotton paper,Silver diamond,Art deco elevator doors,Glittering penthouse skyline,Modern geometric serif,doors
+W021,Pacific Wildflower Tide,Wedding,USA,#8AB3B9 #F4E4D0 #D6A4A1 #72916B,Coastal wildflowers,Sand-colored linen,Sea-glass seal,Driftwood arch,California ocean cliffs,Modern handwritten,petals
+W022,Southern Magnolia,Wedding,USA,#63806A #FAF5E7 #D6B89B #D4A9AE,Magnolia blossoms,Ivory pressed cotton,Magnolia wax,White estate gates,Oak-lined garden reception,Traditional serif,doors
+W023,Maple Ember Estate,Wedding,Canada,#A54F3A #D4A264 #EDE0CD #64745E,Autumn maple leaves,Rust-colored silk,Copper maple,Wooden estate doors,Glowing autumn forest,Contemporary serif,petals
+W024,Alpine Mirror Vows,Wedding,Canada,#759BB0 #E4EBE7 #F8F4E9 #567165,Pine and alpine water,Icy blue linen,Silver pine,Timber lodge doors,Turquoise mountain lake,Minimal serif,rackfocus
+W025,Montréal Velvet Evening,Wedding,Canada,#69374C #D8B382 #F5E6DC #737286,Velvet and antique chandeliers,Aubergine velvet,Gold crest,French salon doors,Historic candlelit ballroom,Opulent serif,curtain
+W026,Northern Sky Romance,Wedding,Canada,#597C8C #83B8AB #D5C4DD #EEEEF4,Aurora ribbons,Shimmering pearl paper,Opal star,Birch woodland gateway,Northern lights over a lake,Modern luminous serif,rackfocus
+W027,Eucalypt & Champagne,Wedding,Australia,#789489 #D9B997 #FAF4E8 #B4BDB0,Eucalyptus and champagne grasses,Australian linen,Gold gumleaf,Timber garden doors,Native botanical estate,Modern editorial serif,petals
+W028,Barossa Ember Vines,Wedding,Australia,#8F6651 #C5A46F #F0E3D1 #7B835E,Grapevines and sandstone,Olive linen,Bronze vine,Stone winery entrance,Golden vineyard hills,Contemporary rustic serif,doors
+W029,Coral Coast Promise,Wedding,Australia,#74B3BF #E8B5A9 #F7EAD7 #B4D0C9,Coral forms and seashells,Ivory silk,Shell ivory seal,Coastal white arch,Turquoise tropical coastline,Airy modern serif,rackfocus
+W030,Sydney Harbour Silk,Wedding,Australia,#365E78 #D0B37B #F7F3EA #C4D8DD,Water ripples and metallic lines,Blue satin,Champagne wave,Contemporary glass doors,Imaginary harbour terrace,Architectural serif,curtain
+W031,Alpine Fern Forever,Wedding,NZ,#506F61 #B5C6B2 #EFECE2 #92A6B4,Silver fern and mountain mist,Fern-green linen,Silver fern,Timber lodge gateway,Alpine lake and mountains,Organic serif,doors
+W032,South Island Lupin,Wedding,NZ,#9C99CF #E4B8D2 #F4E9D8 #779A8B,Lupin blossoms,Lavender handmade paper,Violet flower,Flower-covered arch,Lakeside meadow,Soft romantic serif,petals
+W033,Pohutukawa Shore,Wedding,NZ,#A84543 #7C9275 #F3E5CF #6DA5B1,Red coastal blossoms,Textured ivory cotton,Crimson blossom,Driftwood entrance,Sunlit coastal garden,Modern serif,petals
+W034,Cloud Country Estate,Wedding,NZ,#B3C5C2 #E0D2BC #F7F5EE #80906A,Rolling hills and soft clouds,Stone-gray silk,Antique silver oval,Carved estate doors,Misty green countryside,Minimal editorial serif,rackfocus
+W035,Lagos Gold Rhythm,Wedding,Nigeria,#B88742 #E6C890 #472D4C #F6E7CE,Layered woven geometry,Gold woven cotton,Brass geometric crest,Geometric ceremonial gates,Luxury tropical reception,Statement serif,doors
+W036,Adire Indigo Garden,Wedding,Nigeria,#234C78 #EEE4CF #839DA1 #C5A76C,Original resist-dye patterns,Indigo-dyed cotton,Silver patterned seal,Decorative timber doors,Lantern-lit garden terrace,Artisan serif,curtain
+W037,Coral Bead Palace,Wedding,Nigeria,#D47B61 #E8BFA3 #FFF0D9 #C4A15A,Coral beads and gold foliage,Peach embroidered silk,Coral rosette,Ornamental bronze gates,Palatial floral courtyard,Regal serif,doors
+W038,Palm Wine Celebration,Wedding,Nigeria,#4D7856 #DEB56C #FAE9CF #9C7154,Palm leaves and woven raffia,Natural woven linen,Amber palm seal,Botanical gateway,Tropical sunset banquet,Modern organic serif,petals
+W039,Orchid Rain Court,Wedding,Malaysia/Singapore,#9B75B1 #F3E6ED #D1BC84 #629486,Orchids and tropical foliage,Orchid silk,Gold orchid,Carved tropical doors,Rainforest conservatory,Graceful serif,petals
+W040,Peranakan Porcelain,Wedding,Malaysia/Singapore,#369B99 #DDA9B4 #F5E7C9 #C99C52,Original ceramic floral geometry,Teal embossed paper,Porcelain-style medallion,Colorful heritage doors,Decorative heritage courtyard,Decorative serif,doors
+W041,Songket Golden Garden,Wedding,Malaysia/Singapore,#B08D4E #496E66 #F1E6CE #A98376,Gold woven floral patterns,Songket-inspired fabric,Antique gold blossom,Carved timber entrance,Silk-draped tropical pavilion,Formal serif,doors
+W042,Marina Moonlight,Wedding,Malaysia/Singapore,#566A86 #C5B3A6 #FAF5EB #8BB6AD,Contemporary skyline and orchids,Midnight blue satin,Silver orchid,Glass ballroom doors,Imaginary waterfront skyline,Contemporary luxury serif,rackfocus
+W043,Capiz Lantern Dreams,Wedding,Philippines,#F0E6CA #C6A66E #B6C6B7 #E4C7B9,Capiz shell lanterns,Pearlescent silk,Shell rosette,Wood and shell-inlaid doors,Glowing tropical garden,Delicate serif,doors
+W044,Sampaguita Reverie,Wedding,Philippines,#FBF6E5 #819C78 #DBC190 #C9D8CE,Sampaguita flowers,Handmade ivory paper,White floral wax,Floral courtyard gates,Jasmine-lined reception garden,Romantic serif,petals
+W045,Palawan Pearl Horizon,Wedding,Philippines,#6DAFB1 #D7E5DD #F3E4CB #D5A68C,Pearls and island limestone,Sea-green linen,Pearl seal,Open bamboo gateway,Tropical island sunset,Airy script,rackfocus
+W046,Manila Heritage Salon,Wedding,Philippines,#9B654E #D2B38A #F7E8D3 #71827B,Carved hardwood and lace,Champagne embroidered cloth,Antique brass seal,Heritage timber double doors,Old-world courtyard ballroom,Classic serif,doors
+W047,Hacienda Copper Sun,Wedding,Mexico/LatAm,#BC714E #E8C29A #F4E6D3 #78886D,Terracotta and agave,Copper linen,Agave wax,Carved hacienda doors,Sunset stone courtyard,Warm classical serif,doors
+W048,Bougainvillea Serenade,Wedding,Mexico/LatAm,#C25388 #F5D4DF #F8ECD3 #4F9478,Bougainvillea and paper florals,Magenta silk,Gold blossom,Floral garden doors,Colorful colonial-style courtyard,Romantic script,petals
+W049,Andean Cloud Garden,Wedding,Mexico/LatAm,#698C8B #C3AC91 #F4E9D8 #9B7395,Mountain flowers and clouds,Natural woven cotton,Silver mountain crest,Timber garden gateway,Misty mountain terrace,Artisan serif,rackfocus
+W050,Caribbean Lace at Dawn,Wedding,Mexico/LatAm,#80BDBB #F9EDDA #E6AB94 #C5AF79,Tropical palms and lace,Ivory linen,Coral shell seal,White coastal double doors,Sunrise oceanfront pavilion,Breezy editorial serif,curtain

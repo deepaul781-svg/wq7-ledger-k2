@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LockIn Studio</title>
+<meta name="claude:search" content="An invitation design studio: edit names, dates, venue, photos, fonts, colours, the envelope and opening, music, events and the order of sections, and watch a live phone preview of the cinematic invitation update as you type. Drafts save in the browser.">
+<link rel="stylesheet" href="lux.css">
+<style>
+/* VOICE: calm atelier. IDEA: a designer's bench beside a phone held up to the light. PICTURE: the live invitation in a phone.
+   COLOUR: ivory, silver and soft sage (brand). TYPE: Cormorant display, Josefin UI. LAYOUT: tools left, phone right; tabs on phones. */
+:root{--bg:#f6f4ee;--panel:#fffdf8;--ink:#2e3a37;--soft:#5d6b67;--line:#e3ddd0;--sage:#6f8f80;--sky:#9cc3d5;--silver:#c9ccd0}
+body{background:radial-gradient(1200px 700px at 80% -10%,#eaf3f6 0,transparent 60%),var(--bg);color:var(--ink);font:400 15px/1.5 'Josefin Sans',system-ui,sans-serif;min-height:100vh}
+header.bar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(255,253,248,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font:600 22px/1 'Cormorant Garamond',serif;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.logo i{font-style:normal;color:var(--sage)}
+.bar nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.bar a.n{color:var(--soft);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:600}
+.bar a.n[aria-current]{color:var(--ink);background:#eef3f1}
+.save{font-size:13px;color:var(--soft)}
+.wrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:0;min-height:calc(100vh - 62px)}
+.tools{border-right:1px solid var(--line);background:var(--panel);overflow:auto;max-height:calc(100vh - 62px);padding:8px 0 40px}
+.stage{position:sticky;top:62px;height:calc(100vh - 62px);display:grid;grid-template-rows:auto 1fr;align-items:center;justify-items:center;padding:16px}
+.stage .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.phone{position:relative;width:390px;height:844px;border-radius:52px;padding:12px;background:linear-gradient(145deg,#f4f5f6,#c9ccd0 40%,#eef0f1 70%,#b9bdc2);
+  box-shadow:0 40px 80px -30px rgba(60,80,90,.45),inset 0 0 0 1px rgba(255,255,255,.7);transform-origin:top center}
+.phone iframe{width:366px;height:820px;border:0;border-radius:42px;background:#fff;display:block}
+details.g{border-bottom:1px solid var(--line)}
+details.g>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;cursor:pointer;font:600 16px/1.3 'Josefin Sans';min-height:56px}
+details.g>summary::-webkit-details-marker{display:none}
+details.g>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .2s}
+details.g[open]>summary::after{transform:rotate(-135deg)}
+.gb{padding:0 20px 20px;display:grid;gap:12px}
+label.f{display:grid;gap:5px;font-weight:600;font-size:13px;color:var(--soft)}
+.f input,.f select,.f textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;font:400 16px/1.35 'Josefin Sans';color:var(--ink)}
+.f textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.card{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0}
+.card input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.card span{display:block;padding:8px 10px;font:600 13px/1.3 'Josefin Sans'}
+.card small{display:block;font-weight:400;color:var(--soft)}
+.card:has(input:checked){border-color:var(--sage);box-shadow:0 0 0 2px var(--sage)}
+.card:has(input:focus-visible){outline:3px solid #6aa5c9;outline-offset:2px}
+.pill{display:flex;gap:8px;flex-wrap:wrap}
+.pill label{position:relative}.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:600}
+.pill input:checked+span{border-color:var(--sage);background:#eef4f1;color:#2f5a4b}.pill input:focus-visible+span{outline:3px solid #6aa5c9;outline-offset:2px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw label{position:relative;width:38px;height:38px}.sw input[type=radio]{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw i{display:block;width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw input:checked+i{box-shadow:0 0 0 2px var(--ink)}.sw input:focus-visible+i{outline:3px solid #6aa5c9;outline-offset:2px}
+.sw input[type=color]{width:44px;height:40px;border:1px solid var(--line);border-radius:10px;padding:2px;background:#fff}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px/1 'Josefin Sans';cursor:pointer;color:var(--ink);text-decoration:none}
+.b.p{background:var(--ink);color:#fff;border-color:var(--ink)}.b.sm{min-height:36px;padding:0 10px;font-size:13px}
+.ev{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;background:#fff}
+.ev .h{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.secs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.secs li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 12px;background:#fff}
+.secs li b{flex:1;font-weight:600}
+.tg{position:relative;width:48px;height:28px}.tg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.tg i{position:absolute;inset:0;border-radius:99px;background:#d9dcd8;transition:background .2s}.tg i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg input:checked+i{background:var(--sage)}.tg input:checked+i::after{transform:translateX(20px)}.tg input:focus-visible+i{outline:3px solid #6aa5c9;outline-offset:2px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs figure{margin:0;position:relative}.thumbs img{width:76px;height:96px;object-fit:cover;border-radius:10px}
+.thumbs button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer}
+.note{font-size:13px;color:var(--soft);margin:0}
+.status{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:#fbfaf6}
+.tabs{display:none}
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr}.tools{max-height:none;border-right:0}
+  .stage{position:static;height:auto;padding:14px 0 30px}
+  .tabs{display:flex;gap:6px;padding:10px 14px;position:sticky;top:62px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+  .tabs button{flex:1}
+  body[data-tab=edit] .stage{display:none} body[data-tab=preview] .tools{display:none}
+}
+</style>
+</head>
+<body data-tab="edit">
+<header class="bar">
+  <a class="logo" href="index.html">Lock<i>In</i> Studio</a>
+  <span class="save" id="saved" role="status" aria-live="polite">Draft saved in this browser</span>
+  <nav aria-label="LockIn"><a class="n" href="index.html">Home</a><a class="n" href="studio.html" aria-current="page">Studio</a><a class="n" href="dashboard.html">Guests</a></nav>
+</header>
+<div class="tabs" role="tablist"><button class="b" role="tab" id="tEdit" aria-selected="true">Edit</button><button class="b" role="tab" id="tPrev" aria-selected="false">Preview</button></div>
+<div class="wrap">
+  <section class="tools" aria-label="Design tools">
+    <div class="status"><span class="tag real">Real: live preview and saved draft</span><span class="tag demo">Demo: sample guests and replies</span><span class="tag soon">Not connected: publishing and sending</span></div>
+    <form id="F" onsubmit="return false"></form>
+  </section>
+  <section class="stage" aria-label="Live preview">
+    <div class="acts"><button class="b p" type="button" id="replay">▶ Play the opening</button><a class="b" id="full" href="invite.html?draft=1" target="_blank" rel="noopener">Open full screen</a></div>
+    <div class="phone" id="phone"><iframe id="pv" title="Live invitation preview" src="invite.html?draft=1&amp;embed=1"></iframe></div>
+  </section>
+</div>
+<script src="schema.js"></script>
+<script src="catalog-data.js"></script>
+<script src="kits.js"></script>
+<script src="catalog.js"></script>
+<script src="music.js"></script>
+<script>
+{
+const L = window.LUX, esc = L.esc, $ = s => document.querySelector(s), F = $("#F");
+let D = L.loadDraft() || L.draftFor("royal-punjabi");
+{ const qt = new URLSearchParams(location.search).get("t"); if (qt && L.templates[qt] && qt !== D.template) { D = L.draftFor(qt); L.saveDraft(D); } }
+const ACCENTS = { "royal-punjabi": ["#a8431f", "#b3407a", "#c39136", "#1f6b52", "#7a2e5b"], "european-chateau": ["#5b7a6c", "#a8895a", "#7d6b9a", "#5f86a0", "#b07a7a"],
+  "cinematic-birthday": ["#9a6527", "#b07a7a", "#7d6b9a", "#c9944f", "#3f6b6b"], "santorini-destination": ["#2f5d7c", "#d6357c", "#5f9fb3", "#b79a6b", "#4f7d77"], "cloud-baby-shower": ["#4f7d77", "#7fa1b0", "#9b8bb0", "#c49a7a", "#6f8f80"] };
+const save = () => { const ok = L.saveDraft(D); $("#saved").textContent = ok ? "Draft saved in this browser" : "This browser would not save (storage full or blocked)"; };
+let pushT = 0;
+const push = () => { clearTimeout(pushT); pushT = setTimeout(() => { save(); const w = $("#pv").contentWindow; w && w.postMessage({ type: "lux:draft", draft: D }, location.origin); }, 120); };
+
+function group(id, title, body, open) { return `<details class="g" id="g-${id}" ${open ? "open" : ""}><summary>${title}</summary><div class="gb">${body}</div></details>`; }
+const inp = (k, label, type = "text", extra = "") => `<label class="f">${label}<input name="${k}" type="${type}" value="${esc(D[k] ?? "")}" ${extra}></label>`;
+function build() {
+  const T = L.templates[D.template];
+  F.innerHTML =
+    group("tpl", "Design", `<p class="note"><a href="catalog.html">Browse all ${(L.catalog ? L.catalog.ids.length : 0) + 5} designs by country and occasion</a></p><div class="cards">${Object.values(L.templates).filter(t => !t.catalog || t.id === D.template).map(t => `<label class="card"><input type="radio" name="template" value="${t.id}" ${t.id === D.template ? "checked" : ""}>
+      <img src="${esc(t.art.hero)}" alt="" loading="lazy"><span>${esc(t.name)}<small>${esc(t.pathway)}</small></span></label>`).join("")}</div>
+      <p class="note">Switching design keeps your names, date and photos, and loads that design's look, events and wording.</p>`, true) +
+    group("names", "Names and date", `<div class="two">${inp("a", "First name")}${inp("b", "Second name (leave empty for one person)")}</div>${inp("intro", "Opening line")}${inp("title", "Invitation line")}${inp("caption", "Romantic caption (optional, shown on the card and under your names)")}
+      <div class="two">${inp("date", "Main date", "date")}${inp("time", "Time", "time")}</div><label class="f">Language of the invitation's labels<select name="lang">${Object.entries(L.langs).map(([k, n]) => `<option value="${k}" ${k === (D.lang || "en") ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label><div class="two">${inp("rsvpBy", "Reply by", "date")}${inp("closing", "Closing line")}</div>`, true) +
+    group("open", "Envelope and opening", `<div class="cards">${Object.entries(L.envelopes).filter(([k]) => !(L.catalog && L.catalog.byId[k]) || k === D.envelope || k === D.template).map(([k, e]) => `<label class="card"><input type="radio" name="envelope" value="${k}" ${k === D.envelope ? "checked" : ""}>
+      <img src="${esc(e.img)}" alt="" loading="lazy"><span>${esc(e.name)}</span></label>`).join("")}</div>
+      <div class="pill" role="radiogroup" aria-label="Opening">${Object.entries(L.openings).map(([k, o]) => `<label><input type="radio" name="opening" value="${k}" ${k === D.opening ? "checked" : ""}><span>${esc(o.name)}</span></label>`).join("")}</div>
+      <p class="note" id="openNote">${esc(L.openings[D.opening].note)}. Visitors who prefer reduced motion always get a still cut.</p>`) +
+    group("look", "Type and colour", `<div class="pill" role="radiogroup" aria-label="Lettering">${Object.entries(L.fontPairs).map(([k, f]) => `<label><input type="radio" name="fonts" value="${k}" ${k === D.fonts ? "checked" : ""}><span style="font-family:${f.display};font-size:${Math.round(22 * f.scale)}px">${esc(D.a || "Aa")}</span></label>`).join("")}</div>
+      <div class="sw" role="radiogroup" aria-label="Accent colour">${(ACCENTS[D.template] || T.accents || []).map(c => `<label><input type="radio" name="accent" value="${c}" ${c === D.accent ? "checked" : ""} aria-label="Accent ${c}"><i style="background:${c}"></i></label>`).join("")}
+      <label class="f" style="display:flex;align-items:center;gap:8px">Custom<input type="color" name="accentC" value="${esc(D.accent)}"></label></div>`) +
+    group("photos", "Photos", `<label class="f">Main scene photo (replaces the illustrated scene)<input type="file" name="heroFile" accept="image/*"></label>
+      ${D.hero ? `<div class="thumbs"><figure><img src="${esc(D.hero)}" alt="Your main photo"><button type="button" data-k="hero" aria-label="Remove main photo">×</button></figure></div>` : `<p class="note">Using the ${esc(T.name)} scene.</p>`}
+      <label class="f">Gallery photos (up to 6)<input type="file" name="galFile" accept="image/*" multiple></label>
+      <div class="thumbs">${(D.photos || []).map((u, i) => `<figure><img src="${esc(u)}" alt="Gallery photo ${i + 1}"><button type="button" data-ph="${i}" aria-label="Remove gallery photo ${i + 1}">×</button></figure>`).join("")}</div>
+      <p class="note">Photos are resized on this device and kept in this browser's draft. Nothing is uploaded.</p>`) +
+    group("music", "Music", `<div class="pill" role="radiogroup" aria-label="Music">${Object.entries(L.music).map(([k, m]) => `<label><input type="radio" name="music" value="${k}" ${k === D.music ? "checked" : ""}><span>${esc(m.name)}</span></label>`).join("")}</div>
+      <div><button class="b sm" type="button" id="hear">Listen for 10 seconds</button></div><p class="note">Made on the guest's device when they tap the seal; they can turn it off at any time.</p>`) +
+    group("events", "Events", `<div id="evs" style="display:grid;gap:10px">${D.events.map((e, i) => `<div class="ev"><div class="h"><b>${esc(e.name || "Event")}</b><span>
+      <button class="b sm" type="button" data-em="${i}:-1" aria-label="Move ${esc(e.name)} up">↑</button><button class="b sm" type="button" data-em="${i}:1" aria-label="Move ${esc(e.name)} down">↓</button>
+      <button class="b sm" type="button" data-ed="${i}" aria-label="Remove ${esc(e.name)}">Remove</button></span></div>
+      <div class="two"><label class="f">Name<input data-e="${i}" name="name" value="${esc(e.name)}"></label><label class="f">Place<input data-e="${i}" name="place" value="${esc(e.place)}"></label></div>
+      <div class="two"><label class="f">Date<input data-e="${i}" name="date" type="date" value="${esc(e.date)}"></label><label class="f">Time<input data-e="${i}" name="time" type="time" value="${esc(e.time)}"></label></div>
+      <label class="f">Description<input data-e="${i}" name="note" value="${esc(e.note)}"></label><div class="two"><label class="f">Dress<input data-e="${i}" name="dress" value="${esc(e.dress || "")}"></label>
+      <label class="f">Colour<input data-e="${i}" name="tone" type="color" value="${esc(e.tone || "#b8862f")}"></label></div></div>`).join("")}</div>
+      <div><button class="b" type="button" id="addEv">+ Add an event</button></div>`) +
+    group("venue", "Venue and story", `<label class="f">Venue name<input name="v.name" value="${esc(D.venue.name)}"></label><label class="f">Address<input name="v.address" value="${esc(D.venue.address)}"></label>
+      <label class="f">Getting there<input name="v.note" value="${esc(D.venue.note)}"></label><label class="f">Your story<textarea name="story">${esc(D.story)}</textarea></label>`) +
+    group("secs", "Sections", `<p class="note">Turn sections on or off and set their order. The couple's names always come first.</p><ol class="secs">${D.sections.map((s, i) => `<li><b>${esc(L.sections[s.id])}</b>
+      <button class="b sm" type="button" data-sm="${i}:-1" aria-label="Move ${esc(L.sections[s.id])} up" ${i ? "" : "disabled"}>↑</button><button class="b sm" type="button" data-sm="${i}:1" aria-label="Move ${esc(L.sections[s.id])} down" ${i < D.sections.length - 1 ? "" : "disabled"}>↓</button>
+      <label class="tg"><input type="checkbox" data-st="${i}" ${s.on ? "checked" : ""} aria-label="Show ${esc(L.sections[s.id])}"><i></i></label></li>`).join("")}</ol>`) +
+    group("draft", "Draft and sharing", `<p class="note">Your draft lives in this browser only. Guest links and sending are not connected in this preview, so nothing leaves this device.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="b" href="invite.html?draft=1" target="_blank" rel="noopener">Open my draft</a><a class="b" href="dashboard.html">Guest list (demo)</a><button class="b" type="button" id="reset">Start again</button></div>`);
+}
+function refocus(name) { const el = F.querySelector(`[name="${name}"]`); el && el.focus(); }
+function rebuild(keep) { const open = [...F.querySelectorAll("details[open]")].map(d => d.id); build(); open.forEach(id => { const d = document.getElementById(id); d && (d.open = true); }); keep && refocus(keep); }
+
+F.addEventListener("input", e => { const t = e.target, n = t.name;
+  if (t.dataset.e !== undefined) { D.events[+t.dataset.e][n] = t.value; if (n === "name") t.closest(".ev").querySelector(".h b").textContent = t.value || "Event"; return push(); }
+  if (t.type === "file" || t.type === "radio" || t.type === "checkbox") return;
+  if (n === "accentC") { D.accent = t.value; F.querySelectorAll("[name=accent]").forEach(r => r.checked = false); return push(); }
+  if (n.startsWith("v.")) D.venue[n.slice(2)] = t.value; else D[n] = t.value; push(); });
+F.addEventListener("change", async e => { const t = e.target, n = t.name;
+  if (n === "template") { const nd = L.draftFor(t.value); for (const k of ["a", "b", "date", "photos", "hero", "caption"]) nd[k] = D[k]; D = nd; push(); rebuild(); return; }
+  if (["envelope", "opening", "fonts", "music", "accent"].includes(n)) { D[n] = t.value; if (n === "opening") $("#openNote").textContent = L.openings[t.value].note + ". Visitors who prefer reduced motion always get a still cut.";
+    if (n === "accent") F.querySelector("[name=accentC]").value = t.value; push(); if (n === "envelope" || n === "opening") replay(); return; }
+  if (t.dataset.st !== undefined) { D.sections[+t.dataset.st].on = t.checked; return push(); }
+  if (n === "heroFile" && t.files[0]) { D.hero = await shrink(t.files[0], 1400); push(); rebuild("heroFile"); }
+  if (n === "galFile" && t.files.length) { for (const f of [...t.files].slice(0, 6 - D.photos.length)) D.photos.push(await shrink(f, 1100)); push(); rebuild("galFile"); } });
+F.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.sm) { const [i, d] = b.dataset.sm.split(":").map(Number), j = i + d; [D.sections[i], D.sections[j]] = [D.sections[j], D.sections[i]]; push(); rebuild(); F.querySelector(`[data-sm="${j}:${d}"]`)?.focus(); return; }
+  if (b.dataset.em) { const [i, d] = b.dataset.em.split(":").map(Number), j = i + d; if (j < 0 || j >= D.events.length) return; [D.events[i], D.events[j]] = [D.events[j], D.events[i]]; push(); rebuild(); return; }
+  if (b.dataset.ed) { D.events.splice(+b.dataset.ed, 1); push(); rebuild(); return; }
+  if (b.dataset.ph) { D.photos.splice(+b.dataset.ph, 1); push(); rebuild(); return; }
+  if (b.dataset.k === "hero") { D.hero = ""; push(); rebuild(); return; }
+  if (b.id === "addEv") { D.events.push({ id: "e" + Date.now().toString(36), name: "New event", date: D.date, time: "18:00", place: D.venue.name, note: "", dress: "", tone: D.accent }); push(); rebuild(); return; }
+  if (b.id === "hear") { if (LuxMusic.playing) { LuxMusic.stop(); b.textContent = "Listen for 10 seconds"; return; } if (LuxMusic.start(D.music)) { b.textContent = "Stop"; setTimeout(() => { LuxMusic.stop(); b.textContent = "Listen for 10 seconds"; }, 10000); } return; }
+  if (b.id === "reset") { if (b.dataset.sure) { L.store.del(L.KEY); D = L.draftFor(D.template); push(); rebuild(); } else { b.dataset.sure = 1; b.textContent = "Tap again to clear your draft"; } } });
+function shrink(file, max) { return new Promise((res, rej) => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+  c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", .82)); }; img.onerror = rej; img.src = u; }); }
+function replay() { const w = $("#pv").contentWindow; if (!w) return; w.postMessage({ type: "lux:draft", draft: D }, location.origin); w.postMessage({ type: "lux:replay" }, location.origin);
+  if (matchMedia("(max-width:900px)").matches) tab("preview"); }
+$("#replay").onclick = replay;
+/* phone scales to fit the stage */
+const fit = () => { const ph = $("#phone"), st = document.querySelector(".stage"), avail = (matchMedia("(max-width:900px)").matches ? innerHeight - 150 : st.clientHeight - 70), s = Math.min(1, avail / 844, (st.clientWidth - 20) / 390);
+  ph.style.transform = `scale(${s})`; ph.style.marginBottom = `${-844 * (1 - s)}px`; };
+addEventListener("resize", fit);
+function tab(t) { document.body.dataset.tab = t; $("#tEdit").setAttribute("aria-selected", t === "edit"); $("#tPrev").setAttribute("aria-selected", t === "preview"); fit(); }
+$("#tEdit").onclick = () => tab("edit"); $("#tPrev").onclick = () => tab("preview");
+$("#pv").addEventListener("load", () => push());
+build(); save(); fit();
+}
+</script>
+</body>
+</html>

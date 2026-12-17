@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0a">
+<title>Sample invitation · LockIn Invites</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Josefin+Sans:wght@400;600&family=Nunito+Sans:wght@400;600&family=Parisienne&family=Pinyon+Script&family=Sacramento&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="inv/cine.css">
+</head>
+<body>
+<div class="backdrop"></div>
+<div id="cine"><div class="loading">Preparing your invitation…</div></div>
+<script src="config.js" charset="utf-8"></script>
+<script src="inv/core.js" charset="utf-8"></script>
+<script src="inv/fx.js" charset="utf-8"></script>
+<script src="inv/cine.js" charset="utf-8"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), slug = (q.get("x") || "royal-punjabi").replace(/[^a-z0-9-]/g, "");
+  const base = `samples/${slug}/`, root = document.getElementById("cine");
+  try {
+    const M = await fetch(base + "manifest.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("This sample is not published yet."); return r.json(); });
+    document.title = `${M.invite.names} · ${M.name}`;
+    LKCine.mount(root, M, base, { guestName: q.get("to") || "" });
+  } catch (e) { root.innerHTML = `<div class="loading">${LK.esc(e.message)}</div>`; }
+})();
+</script>
+</body>
+</html>

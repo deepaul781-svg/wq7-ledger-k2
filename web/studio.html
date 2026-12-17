@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockIn Invites Studio</title>
+<meta name="description" content="Create an AI-painted digital invitation with a wax-sealed envelope, music, animated background and RSVP.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="inv/studio.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./">Lock<b>In</b> Invites</a><a class="btn plain" href="manage.html">My invitations</a></header>
+<div class="wrapS">
+  <main>
+    <h1>Create your invitation</h1>
+    <p class="note" id="liveNote"></p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="theme">1. Theme</button>
+      <button role="tab" aria-selected="false" data-tab="details">2. Details</button>
+      <button role="tab" aria-selected="false" data-tab="sections">3. Sections</button>
+      <button role="tab" aria-selected="false" data-tab="rsvp">4. RSVP</button>
+      <button role="tab" aria-selected="false" data-tab="guests">5. Guests</button>
+      <button role="tab" aria-selected="false" data-tab="publish">6. Send</button>
+    </div>
+
+    <section class="pane" data-pane="theme">
+      <div class="row"><div><label for="occ">Occasion</label><select id="occ"></select></div><div><label for="lang">Guest language</label><select id="lang"></select></div></div>
+      <div class="card paint">
+        <h2>Paint my own theme with AI</h2>
+        <p class="note" style="margin:0">Describe your dream look. The AI paints a background, a matching envelope, ornaments and (optionally) your venue, then animates the envelope opening and the background. Takes about 2 to 4 minutes.</p>
+        <label for="pPrompt">Your idea</label>
+        <textarea id="pPrompt">Hand-painted watercolour garden of blush peonies, eucalyptus and soft gold leaf on cream linen paper</textarea>
+        <div class="chips" id="ideas"></div>
+        <div class="row">
+          <div><label for="pTone">Light or dark</label><select id="pTone"><option value="light">Light background</option><option value="dark">Dark background</option></select></div>
+          <div><label for="pName">Theme name</label><input id="pName" placeholder="e.g. Peony Garden" maxlength="60"></div>
+        </div>
+        <label><input type="checkbox" id="pVenue" style="width:auto;min-height:0;margin-right:8px">Also paint our venue (uses the venue name in Sections)</label>
+        <div class="row"><div><label for="pCode">Studio code</label><input id="pCode" placeholder="Given with your order" autocomplete="off"></div><div style="display:flex;align-items:end"><button class="btn" type="button" id="paint" style="width:100%">Paint my theme</button></div></div>
+        <div id="paintProg"></div>
+      </div>
+      <h2 style="margin-top:22px">Or pick a theme</h2>
+      <div class="themes" id="themes"></div>
+      <div class="card">
+        <h3>Finishing touches</h3>
+        <div class="row">
+          <div><label for="font">Lettering</label><select id="font"></select></div>
+          <div><label for="foil">Foil colour</label><select id="foil"><option value="">Theme default</option><option value="gold">Gold</option><option value="rose">Rose gold</option><option value="silver">Silver</option><option value="emerald">Emerald</option><option value="blush">Blush</option><option value="sky">Sky blue</option></select></div>
+          <div><label for="fx">Moving effect</label><select id="fx"></select></div>
+          <div><label for="seal">Wax seal</label><select id="seal"></select></div>
+          <div><label for="sealStyle">Seal style</label><select id="sealStyle"><option value="0">Classic monogram</option><option value="1">Floral rim</option><option value="2">Script initials</option></select></div>
+          <div><label for="track">Music when opened</label><select id="track"></select></div>
+        </div>
+        <label for="mp3">Or your own song (a link to an MP3 file you have the rights to)</label><input id="mp3" placeholder="https://…/our-song.mp3">
+        <label><input type="checkbox" id="chapters" style="width:auto;min-height:0;margin-right:8px">Show "Chapter I, II…" above each section</label>
+      </div>
+    </section>
+
+    <section class="pane" data-pane="details" hidden>
+      <label for="intro">Opening line</label><input id="intro" maxlength="80">
+      <label for="names">Names</label><input id="names" maxlength="80" placeholder="Priya & Arjun">
+      <label for="title">Headline under the names</label><input id="title" maxlength="120">
+      <div class="row"><div><label for="date">Date</label><input id="date" type="date"></div><div><label for="time">Time</label><input id="time" type="time"></div></div>
+      <div class="row"><div><label for="rsvp_by">Reply by</label><input id="rsvp_by" type="date"></div><div><label for="closing">Closing line</label><input id="closing" maxlength="100"></div></div>
+    </section>
+
+    <section class="pane" data-pane="sections" hidden>
+      <p class="note">Switch sections on or off, edit them, and change their order. A section can be shown to one guest group only (for example, only evening guests see the dinner menu).</p>
+      <div id="blocks"></div>
+    </section>
+
+    <section class="pane" data-pane="rsvp" hidden>
+      <div class="card">
+        <label><input type="checkbox" id="r_phone" style="width:auto;min-height:0;margin-right:8px">Ask for a phone number</label>
+        <label><input type="checkbox" id="r_email" style="width:auto;min-height:0;margin-right:8px">Ask for an email address</label>
+        <label><input type="checkbox" id="r_diet" style="width:auto;min-height:0;margin-right:8px">Ask about allergies and dietary needs</label>
+        <label><input type="checkbox" id="r_song" style="width:auto;min-height:0;margin-right:8px">Ask for a song request</label>
+        <label><input type="checkbox" id="r_note" style="width:auto;min-height:0;margin-right:8px">Let guests leave a note</label>
+        <label for="r_max">Most guests per reply (including the guest)</label><input id="r_max" type="number" min="1" max="20">
+        <label for="r_meals">Main course choices (one per line, leave empty to skip)</label><textarea id="r_meals"></textarea>
+        <label for="r_q">Your own question (optional)</label><input id="r_q" maxlength="200" placeholder="e.g. Will you join us for the Sunday brunch?">
+      </div>
+    </section>
+
+    <section class="pane" data-pane="guests" hidden>
+      <p class="note">Add guests to give each one a personal link that greets them by name. Add a group to show them group-only sections.</p>
+      <label for="groups">Guest groups (comma separated)</label><input id="groups" placeholder="Ceremony, Evening, Family">
+      <label for="guestList">Guest list, one per line:  Name | group</label><textarea id="guestList" rows="8" placeholder="Uncle Raj & Aunty Simran | Family&#10;Sam & Ella | Evening"></textarea>
+      <label for="pvGuest">Preview as</label><select id="pvGuest"></select>
+    </section>
+
+    <section class="pane" data-pane="publish" hidden>
+      <div class="card"><h2>Save and send</h2><p class="note" id="pubNote">Saving gives you one link for everyone, group links, and a personal link for every guest.</p>
+        <div class="chips"><button class="btn" type="button" id="save">Save invitation</button><button class="btn plain" type="button" id="newInv">Start a new invitation</button></div>
+        <div id="pubOut"></div></div>
+    </section>
+  </main>
+  <aside class="pvcol" id="pvcol">
+    <div class="phone"><iframe id="pv" title="Invitation preview" src="invite.html?preview=1"></iframe></div>
+    <div class="chips"><button class="btn plain" type="button" id="replay">Replay opening</button><button class="btn plain" type="button" id="toRsvp">See RSVP</button><button class="btn plain pvclose" type="button" id="pvClose">Close preview</button></div>
+  </aside>
+</div>
+<button class="btn pvbtn" type="button" id="pvOpen">Preview</button>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js" charset="utf-8"></script>
+<script src="inv/core.js" charset="utf-8"></script>
+<script src="inv/fx.js" charset="utf-8"></script>
+<script src="inv/invite.js" charset="utf-8"></script>
+<script src="inv/studio.js" charset="utf-8"></script>
+</body>
+</html>

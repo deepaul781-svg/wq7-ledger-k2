@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're invited · LockIn</title>
+<meta name="description" content="Tap to RSVP in 5 seconds. No app needed.">
+<meta property="og:title" content="You're invited 🎉">
+<meta property="og:description" content="Tap to RSVP in 5 seconds — no app, no login.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="./"><span class="lock">🔒</span><span data-app-name>LockIn</span></a>
+  </header>
+  <div id="demo" class="demo hidden">Demo mode: this invite only exists on this device until the database is connected.</div>
+  <main id="app"><div class="skeleton"></div></main>
+  <footer class="footer"><a href="./">Make your own invite — free</a> · <a href="privacy.html">Privacy</a><br>An <b>aulxapps</b> app</footer>
+</div>
+
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="card.js?v=2"></script>
+<script>
+(function () {
+  const { THEMES, LABELS, DEMO, api, hostEvents, myName, esc, fmtDate, fmtLong, initials, eventUrl, toast, copy, shareLink, whatsappUrl, icsFile, googleCalUrl, mapsUrl, weather, C } = LK;
+  document.querySelectorAll("[data-app-name]").forEach(n => n.textContent = C.APP_NAME);
+  if (DEMO) document.getElementById("demo").classList.remove("hidden");
+
+  const params = new URLSearchParams(location.search);
+  const slug = (params.get("s") || "").trim();
+  const isNew = params.get("new") === "1";
+  const hashTok = new URLSearchParams(location.hash.slice(1)).get("host");
+  let hostToken = hashTok || hostEvents.find(slug)?.host_token || null;
+  const app = document.getElementById("app");
+  let ev = null, wx = null, plus = 0, editing = false, busy = false;
+
+  if (!slug) { app.innerHTML = `<div class="card done"><div class="big">🤔</div><h2>No invite here</h2><p class="muted">Check the link, or <a href="./">make your own</a>.</p></div>`; return; }
+
+  async function load(quiet) {
+    try {
+      ev = await api.getEvent(slug, hostToken);
+      if (ev.is_host && hostToken) hostEvents.save({ slug, host_token: hostToken, title: ev.title, starts_at: ev.starts_at, theme: ev.theme });
+      if (hashTok && !ev.is_host) hostToken = null;
+      document.title = `${ev.title} · ${C.APP_NAME}`;
+      if (!quiet || !editing) render();
+      if (wx === null) { wx = false; weather(ev).then(w => { wx = w; if (w) render(); }); }
+    } catch (e) {
+      if (!quiet) app.innerHTML = `<div class="card done"><div class="big">😕</div><h2>Can't find that invite</h2><p class="muted">${esc(e.message)}. It may have been deleted.</p><a class="btn btn-primary" href="./">Make your own invite</a></div>`;
+    }
+  }
+
+  function render() {
+    const th = THEMES[ev.theme] || THEMES.bbq, L = LABELS[ev.rsvp_style] || LABELS.aussie;
+    const going = ev.guests.filter(g => g.status === "going"), maybe = ev.guests.filter(g => g.status === "maybe"), no = ev.guests.filter(g => g.status === "no");
+    const past = new Date(ev.starts_at) < Date.now() - 6 * 3600e3;
+    const nameVal = ev.me?.name || myName.get();
+    let h = "";
+
+    // hero
+    h += `<section class="invite" style="background:linear-gradient(140deg,${th.bg[0]},${th.bg[1]})">
+      <span class="float" style="left:-6px;top:6px;transform:rotate(-14deg)">${th.emoji}</span>
+      <span class="float" style="right:-4px;bottom:10px;transform:rotate(16deg)">${th.emoji}</span>
+      <div class="small" style="font-weight:800;letter-spacing:.14em">YOU'RE INVITED</div>
+      <div class="big" aria-hidden="true">${th.emoji}</div>
+      <h1>${esc(ev.title)}</h1>
+      <div class="when">🗓 ${esc(fmtLong(ev.starts_at))}</div>
+      ${ev.location ? `<div class="where">📍 <a href="${mapsUrl(ev.location)}" target="_blank" rel="noopener">${esc(ev.location)}</a></div>` : ""}
+      ${wx ? `<div class="wx">${wx.emoji} ${esc(wx.text)} · ${wx.max}°${wx.rain != null ? ` · ${wx.rain}% rain` : ""}</div>` : ""}
+      <div class="by">Hosted by ${esc(ev.host_name)}</div>
+      ${ev.counts.going > 0 ? `<div class="badge">🔥 ${ev.counts.going} ${ev.rsvp_style === "aussie" ? "locked in" : "going"}${ev.counts.maybe ? ` · ${ev.counts.maybe} maybe` : ""}</div>` : ""}
+    </section>`;
+
+    if (isNew && ev.is_host) h += `<div class="card cta"><h2>Your invite is live 🎉</h2><p class="small" style="margin:0 0 12px">Now drop it in the group chat.</p><div class="row"><button class="btn btn-primary" data-act="share">Share link</button><a class="btn btn-wa" href="${whatsappUrl(ev)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
+
+    // RSVP
+    if (ev.me && !editing) {
+      const msg = { going: ["🔒", `You're ${L.goingShort.toLowerCase()}!`], maybe: ["🤔", "You said maybe"], no: ["😢", "You can't make it"] }[ev.me.status];
+      h += `<section class="card done"><div class="big">${msg[0]}</div><h2>${msg[1]}</h2>
+        <p class="muted small" style="margin:0">${esc(ev.me.name)}${ev.me.plus_ones ? ` + ${ev.me.plus_ones}` : ""}</p>
+        <div class="row" style="margin-top:14px"><button class="btn btn-soft" data-act="edit">Change RSVP</button>
+        <button class="btn btn-soft" data-act="cal">Add to calendar</button></div></section>`;
+    } else if (!past) {
+      h += `<section class="card"><h2>Are you in?</h2>
+        <label for="rname">Your name</label><input id="rname" maxlength="40" value="${esc(nameVal)}" placeholder="First name" autocomplete="given-name">
+        <div class="stepper"><span>Bringing anyone?</span><button type="button" data-act="minus" aria-label="Fewer">−</button><b id="plus">${plus}</b><button type="button" data-act="plusone" aria-label="More">+</button></div>
+        <div class="rsvp-btns">
+          <button class="btn" data-s="going">${L.going}</button>
+          <div class="row"><button class="btn" data-s="maybe">${L.maybe}</button><button class="btn" data-s="no">${L.no}</button></div>
+        </div>
+        <p class="hint" style="text-align:center">No app or login needed. Only your first name is shown.</p></section>`;
+    }
+
+    // details & chip in
+    if (ev.details || ev.chip_in) {
+      h += `<section class="card">${ev.details ? `<h2>The details</h2><p style="white-space:pre-wrap;margin:0">${esc(ev.details)}</p>` : ""}
+        ${ev.chip_in ? `<div style="margin-top:${ev.details ? 14 : 0}px;background:#FFF6DD;border-radius:14px;padding:12px 14px"><b>💸 Chip in</b><br>${esc(ev.chip_in)}<div class="hint">Pay ${esc(ev.host_name)} directly from your banking app.</div></div>` : ""}</section>`;
+    }
+
+    // guests
+    h += `<section class="card"><div class="section-title"><h2>Who's coming</h2><span class="muted small">${going.length + maybe.length} replies</span></div>
+      ${going.length ? `<div class="avatars">${going.map(g => `<div class="av"><span>${esc(initials(g.name))}</span>${esc(g.name)}${g.plus_ones ? `<em>+${g.plus_ones}</em>` : ""}</div>`).join("")}</div>` : `<p class="muted">Be the first to ${L.going.replace(/ .$/u, "").toLowerCase()}!</p>`}
+      ${maybe.length ? `<p class="small" style="margin:14px 0 0"><b>${L.maybeShort}:</b> ${maybe.map(g => esc(g.name)).join(", ")}</p>` : ""}
+      ${no.length ? `<p class="small muted" style="margin:6px 0 0"><b>${L.noShort}:</b> ${no.map(g => esc(g.name)).join(", ")}</p>` : ""}
+    </section>`;
+
+    // BYO
+    if (ev.items.length || ev.is_host) {
+      h += `<section class="card"><h2>Who's bringing what</h2><p class="muted small" style="margin:0">Tap to claim something so we don't end up with 12 bags of chips and no ice.</p>
+        <ul class="items">${ev.items.map(i => `<li><div><b>${esc(i.name)}</b>${i.claimed_by ? `<div class="who">${esc(i.claimed_by)} ${i.mine ? "(you)" : ""} is on it</div>` : ""}</div>
+          <div style="display:flex;gap:6px">${ev.is_host ? `<button data-rm="${i.id}" aria-label="Remove ${esc(i.name)}" title="Remove">✕</button>` : ""}
+          <button data-claim="${i.id}" class="${i.mine ? "mine" : ""}" ${i.claimed_by && !i.mine ? "disabled" : ""}>${i.mine ? "✓ Mine" : i.claimed_by ? "Taken" : "I'll bring it"}</button></div></li>`).join("")}</ul>
+        ${ev.is_host ? `<div class="row" style="margin-top:10px"><input id="newItem" maxlength="40" placeholder="Add an item"><button class="btn btn-soft" data-act="additem" style="flex:0 0 auto">Add</button></div>` : ""}</section>`;
+    }
+
+    // sweep
+    if (ev.sweep_enabled) {
+      h += `<section class="card"><h2>🐎 The sweep</h2>`;
+      if (ev.sweep?.picks) {
+        const mineName = ev.me?.name;
+        h += `<p class="muted small" style="margin:0">Drawn ${esc(fmtDate(ev.sweep.drawn_at))} · ${ev.sweep.runners} runners. Money stays offline 😉</p>
+          <div class="sweep">${ev.sweep.picks.map(p => `<div style="${p.name === mineName ? "background:#DDF3E6" : ""}"><b>${p.runner}</b>${esc(p.name)}</div>`).join("")}</div>`;
+      } else h += `<p class="muted" style="margin:0">${esc(ev.host_name)} will draw the runners once everyone's locked in.</p>`;
+      if (ev.is_host) h += `<div class="row" style="margin-top:12px"><input id="runners" type="number" min="2" max="40" value="${ev.sweep?.runners || 24}" aria-label="Number of runners" style="flex:0 0 90px"><button class="btn btn-mint" data-act="sweep">${ev.sweep ? "Redraw" : "Draw the sweep"}</button></div><div class="hint">Melbourne Cup usually has 24 runners. Everyone locked in gets a horse.</div>`;
+      h += `</section>`;
+    }
+
+    // wall
+    h += `<section class="card"><h2>The hype wall</h2>
+      <div class="wall">${ev.comments.length ? ev.comments.map(c => `<div class="msg"><b>${esc(c.name)}</b><p>${esc(c.body)}</p></div>`).join("") : `<p class="muted" style="margin:0">Nothing yet. Get it going 🎉</p>`}</div>
+      <div class="row"><input id="cbody" maxlength="280" placeholder="Who's bringing the pav?"><button class="btn btn-primary" data-act="comment" style="flex:0 0 auto">Post</button></div></section>`;
+
+    // host tools
+    if (ev.is_host) {
+      const hostLink = `${eventUrl(slug)}#host=${hostToken}`;
+      h += `<section class="card host"><h2>Host tools 🛠️</h2>
+        <div class="grid2"><button class="btn btn-primary" data-act="share">Share link</button><a class="btn btn-wa" href="${whatsappUrl(ev)}" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn btn-soft" data-act="copy">Copy link</button><button class="btn btn-soft" data-act="cal">Add to calendar</button></div>
+        <label style="margin-top:18px">Invitation card 📸</label>
+        <div class="grid2"><button class="btn btn-mint" data-act="card-story">Story (9:16)</button><button class="btn btn-mint" data-act="card-post">Post (4:5)</button></div>
+        <div class="hint">For Instagram Stories, Facebook, or the family chat.</div>
+        <label style="margin-top:18px">Chip in</label>
+        <div class="row"><input id="chipEdit" maxlength="120" value="${esc(ev.chip_in)}" placeholder="$20 for meat · PayID 04xx"><button class="btn btn-soft" data-act="savechip" style="flex:0 0 auto">Save</button></div>
+        <label class="check"><input type="checkbox" id="sweepToggle" ${ev.sweep_enabled ? "checked" : ""}> Cup-style sweep</label>
+        <label style="margin-top:18px">Your private host link 🔑</label>
+        <div class="host-link">${esc(hostLink)}</div>
+        <div class="hint">Keep this to yourself — it lets you manage the event from any device. It's saved on this one already.</div>
+        <div class="row" style="margin-top:8px"><button class="btn btn-soft" data-act="copyhost">Copy host link</button><button class="btn btn-soft" data-act="delete" style="color:#8A5A00">Delete event</button></div>
+      </section>`;
+    } else {
+      h += `<section class="card cta"><h2>Throwing your own?</h2><p class="small" style="margin:0 0 12px">Make a free invite like this in 30 seconds.</p><a class="btn btn-primary" href="./">Make an invite 🎉</a></section>`;
+    }
+    app.innerHTML = h;
+  }
+
+  async function act(fn, okMsg) {
+    if (busy) return; busy = true;
+    try { await fn(); if (okMsg) toast(okMsg); await load(true); render(); }
+    catch (e) { toast(e.message); }
+    finally { busy = false; }
+  }
+
+  app.addEventListener("click", async e => {
+    const t = e.target.closest("button, a"); if (!t) return;
+    const s = t.dataset.s, a = t.dataset.act;
+    if (s) {
+      const name = document.getElementById("rname").value.trim();
+      if (!name) { toast("Pop your name in first"); document.getElementById("rname").focus(); return; }
+      myName.set(name);
+      editing = false;
+      act(() => api.rsvp(slug, name, s, plus), s === "going" ? "Locked in! 🔒" : "Got it 👍");
+    }
+    else if (t.dataset.claim) {
+      const name = ev.me?.name || myName.get() || document.getElementById("rname")?.value.trim();
+      if (!name) { toast("RSVP first so mates know who's bringing it"); document.getElementById("rname")?.focus(); return; }
+      act(() => api.claimItem(slug, t.dataset.claim, name));
+    }
+    else if (t.dataset.rm) act(() => api.updateEvent(slug, hostToken, { remove_item: t.dataset.rm }));
+    else if (a === "edit") { editing = true; plus = ev.me?.plus_ones || 0; render(); }
+    else if (a === "minus") { plus = Math.max(0, plus - 1); document.getElementById("plus").textContent = plus; }
+    else if (a === "plusone") { plus = Math.min(5, plus + 1); document.getElementById("plus").textContent = plus; }
+    else if (a === "share") shareLink(ev);
+    else if (a === "copy") copy(eventUrl(slug));
+    else if (a === "copyhost") copy(`${eventUrl(slug)}#host=${hostToken}`);
+    else if (a === "cal") {
+      const ios = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+      if (ios) { const l = document.createElement("a"); l.href = icsFile(ev); l.download = "invite.ics"; l.click(); }
+      else window.open(googleCalUrl(ev), "_blank", "noopener");
+    }
+    else if (a === "card-story" || a === "card-post") { t.disabled = true; try { await LKCard.shareCard(ev, a === "card-story" ? "story" : "post"); } finally { t.disabled = false; } }
+    else if (a === "comment") {
+      const body = document.getElementById("cbody").value.trim();
+      const name = ev.me?.name || myName.get() || document.getElementById("rname")?.value.trim();
+      if (!body) return;
+      if (!name) { toast("Pop your name in the RSVP box first"); return; }
+      act(() => api.addComment(slug, name, body));
+    }
+    else if (a === "additem") { const v = document.getElementById("newItem").value.trim(); if (v) act(() => api.updateEvent(slug, hostToken, { items: [v] }), "Added"); }
+    else if (a === "savechip") act(() => api.updateEvent(slug, hostToken, { chip_in: document.getElementById("chipEdit").value.trim() }), "Saved");
+    else if (a === "sweep") act(() => api.drawSweep(slug, hostToken, +document.getElementById("runners").value || 24), "Sweep drawn 🐎");
+    else if (a === "delete") {
+      if (!confirm("Delete this event for everyone? This can't be undone.")) return;
+      try { await api.deleteEvent(slug, hostToken); hostEvents.remove(slug); location.href = "./"; } catch (err) { toast(err.message); }
+    }
+  });
+  app.addEventListener("change", e => {
+    if (e.target.id === "sweepToggle") act(() => api.updateEvent(slug, hostToken, { sweep_enabled: e.target.checked }));
+  });
+  app.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    if (e.target.id === "cbody") app.querySelector('[data-act="comment"]').click();
+    if (e.target.id === "newItem") app.querySelector('[data-act="additem"]').click();
+  });
+
+  load();
+  // keep it fresh while the page is open
+  setInterval(() => { if (!document.hidden && !busy && !document.activeElement?.matches("input, textarea")) load(true); }, 20000);
+})();
+</script>
+</body>
+</html>

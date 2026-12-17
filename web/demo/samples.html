@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LockIn sample invitations</title>
+<style>
+@font-face{font-family:'Pinyon Script';src:url(fonts/pinyon-script-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--ink:#3b4a52;--soft:#55636a}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fbf8f2,#eef5f8);color:var(--ink);font:17px/1.5 'Cormorant Garamond',Georgia,serif;min-height:100vh}
+header{text-align:center;padding:44px 20px 6px}
+h1{font:400 clamp(44px,9vw,68px)/1 'Pinyon Script',cursive;margin:0;color:#5b7a6c}
+header p{max-width:560px;margin:10px auto 0;color:var(--soft);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;max-width:1180px;margin:26px auto 50px;padding:0 18px}
+a.c{display:flex;flex-direction:column;background:#fff;border:1px solid #e6dfd2;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 10px 28px rgba(110,140,160,.14);transition:transform .25s}
+a.c:hover{transform:translateY(-3px)}
+a.c:focus-visible{outline:3px solid #7fb0cf;outline-offset:3px}
+.im{aspect-ratio:2/3;background:#efe9de center/cover}
+.t{padding:12px 14px 14px}.t b{display:block;font-size:21px}.t small{color:var(--soft);font:500 14px/1.4 system-ui,sans-serif}
+.soon{display:flex;align-items:center;justify-content:center;color:var(--soft);font:500 14px/1.4 system-ui,sans-serif;text-align:center;padding:20px}
+footer{text-align:center;color:var(--soft);font:500 13px/1.5 system-ui,sans-serif;padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){a.c{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>Sample invitations</h1><p>Five invitations with artwork made by AI image generation. Tap one to open it the way a guest would.</p></header>
+<main class="grid" id="g"></main>
+<footer>All names, dates and bookings are made up. Replies stay in your browser.</footer>
+<script src="films/samples.js"></script>
+<script>
+{
+  const S = window.LK_SAMPLES || {}, esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  document.getElementById("g").innerHTML = Object.values(S).map(d => d.art && d.art.envelope
+    ? `<a class="c" href="film.html?x=${esc(d.slug)}"><div class="im" style="background-image:url('films/${esc(d.slug)}/${esc(d.art.envelope)}')" role="img" aria-label="The envelope for ${esc(d.invite.names)}"></div><div class="t"><b>${esc(d.invite.names)}</b><small>${esc(d.name)}</small></div></a>`
+    : `<div class="c" style="border:1px dashed #d8cfbf;border-radius:16px"><div class="im soon">Artwork in progress</div><div class="t"><b>${esc(d.invite.names)}</b><small>${esc(d.name)}</small></div></div>`).join("");
+}
+</script>
+</body>
+</html>

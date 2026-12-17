@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guests · LockIn</title>
+<meta name="claude:search" content="An organiser's guest dashboard for a multi-event wedding: households in groups, personal invite links, reply status, head counts per event and dietary totals, with sample guests plus any replies made in this browser. Demo data; sending is not connected.">
+<link rel="stylesheet" href="lux.css">
+<style>
+/* VOICE: a wedding planner's ledger, calm and exact. IDEA: the seating-and-RSVP binder. PICTURE: per-event head counts as large figures with bars.
+   COLOUR: ivory, sage, mist blue, silver (brand). TYPE: Cormorant figures, Josefin UI. LAYOUT: status banner, event counts, filters, household table. */
+:root{--bg:#f7f5ef;--ink:#26332f;--soft:#5a6763;--line:#e2ddd1;--sage:#6f8f80;--mist:#dceaf0;--card:#fffdf8}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 'Josefin Sans',system-ui,sans-serif}
+.top{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:rgba(255,253,248,.9);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font:600 22px/1 'Cormorant Garamond',serif;text-decoration:none;color:var(--ink)}.logo i{font-style:normal;color:var(--sage)}
+.top nav{margin-left:auto;display:flex;gap:4px}.top nav a{padding:8px 10px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--soft)}.top nav a[aria-current]{background:#eef3f1;color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 70px}
+h1{font:500 clamp(34px,4.6vw,52px)/1.05 'Cormorant Garamond',serif;margin:6px 0 6px}
+.banner{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-radius:16px;background:#fdf3df;color:#6b4708;margin:16px 0 22px;font-size:15px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px/1 'Josefin Sans';cursor:pointer;color:var(--ink);text-decoration:none}
+.b[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.b.sm{min-height:36px;font-size:13px;padding:0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi b{display:block;font:600 40px/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--soft);font-size:14px}
+.kpi .bar{height:6px;border-radius:6px;background:#ece8de;margin-top:10px;overflow:hidden}.kpi .bar i{display:block;height:100%;background:var(--tone,var(--sage))}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input,.filters select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:400 16px 'Josefin Sans';background:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{font:600 12px/1 'Josefin Sans';padding:6px 9px;border-radius:999px;white-space:nowrap;display:inline-block}
+.st.yes{background:#e5f2ea;color:#245a3c}.st.no{background:#efe9e6;color:#6b4b40}.st.pending{background:#e8eef4;color:#3d5568}.st.partial{background:#fdf0d8;color:#7a4b06}
+.src{font-size:12px;color:var(--soft)}
+.diet li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.diet{list-style:none;margin:0;padding:0}
+@media(max-width:640px){
+  table.stack thead{display:none}table.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+  table.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-size:13px}
+  table.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="index.html">Lock<i>In</i></a><nav aria-label="LockIn"><a href="index.html">Home</a><a href="studio.html">Studio</a><a href="dashboard.html" aria-current="page">Guests</a></nav></header>
+<main>
+  <div class="pick" role="group" aria-label="Celebration" id="pick"></div>
+  <h1 id="ttl">Guests</h1>
+  <p class="banner" role="note"><span class="tag demo">Demo data</span><span>Sample households, plus any replies made in this browser through the guest links below. Invitations are not sent and replies are not stored on a server yet.</span></p>
+  <section aria-label="Head counts per event"><div class="kpis" id="kpis"></div></section>
+  <div class="cols">
+    <section class="panel" aria-labelledby="h-g"><h2 id="h-g" style="font:600 22px/1.2 'Cormorant Garamond',serif;margin:0 0 12px">Households</h2>
+      <div class="filters"><label class="vh" for="q">Search</label><input id="q" type="search" placeholder="Search names"><label class="vh" for="grp">Group</label><select id="grp"></select>
+        <label class="vh" for="sts">Status</label><select id="sts"><option value="">All replies</option><option value="yes">Coming</option><option value="partial">Some events</option><option value="pending">Waiting</option><option value="no">Can't come</option></select></div>
+      <div style="overflow-x:auto"><table class="stack" id="tbl"><thead><tr><th>Household</th><th>Group</th><th>Reply</th><th class="n">Guests</th><th>Invite link</th></tr></thead><tbody></tbody></table></div>
+      <p class="src" id="cnt"></p></section>
+    <aside class="panel" aria-labelledby="h-d"><h2 id="h-d" style="font:600 22px/1.2 'Cormorant Garamond',serif;margin:0 0 12px">Kitchen notes</h2><ul class="diet" id="diet"></ul>
+      <p class="src" style="margin-top:14px">Counts every guest with a dietary need, across all events they are coming to.</p></aside>
+  </div>
+</main>
+<script src="schema.js"></script>
+<script>
+{
+const L = window.LUX, esc = L.esc, $ = s => document.querySelector(s);
+let tid = new URLSearchParams(location.search).get("t") || "royal-punjabi";
+$("#pick").innerHTML = Object.values(L.templates).map(t => `<button class="b" type="button" data-t="${t.id}">${esc(t.defaults.b ? t.defaults.a + " & " + t.defaults.b : t.defaults.a)} · ${esc(t.name)}</button>`).join("");
+const STL = { yes: "Coming", no: "Can't come", pending: "Waiting", partial: "Some events" };
+function rows() {
+  const T = L.templates[tid], evs = T.defaults.events;
+  return (L.households[tid] || []).map(h => {
+    const local = L.store.get(L.rsvpKey(tid, h.id));
+    if (local) { const att = Object.fromEntries(evs.map(e => [e.id, local.people.filter(p => p.go[e.id]).length])), any = Object.values(att).some(n => n), all = h.events.every(id => local.people.every(p => p.go[id]));
+      return { ...h, status: !any ? "no" : all ? "yes" : "partial", attending: att, diets: local.people.filter(p => Object.values(p.go).some(Boolean)).map(p => p.diet), src: "Reply made in this browser" }; }
+    return { ...h, status: h.demo.status, attending: h.demo.attending || {}, diets: h.demo.diets || [], src: "Sample reply" };
+  });
+}
+function draw() {
+  const T = L.templates[tid], evs = T.defaults.events, R = rows();
+  document.querySelectorAll("#pick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === tid));
+  $("#ttl").textContent = `${T.defaults.b ? T.defaults.a + " & " + T.defaults.b : T.defaults.a}: guests`;
+  const invited = id => R.filter(h => h.events.includes(id)).reduce((n, h) => n + h.members.length, 0);
+  $("#kpis").innerHTML = `<div class="kpi"><b>${R.filter(h => h.status !== "pending").length}/${R.length}</b><span>households replied</span><div class="bar"><i style="width:${R.filter(h => h.status !== "pending").length / R.length * 100}%"></i></div></div>` +
+    evs.map(e => { const y = R.reduce((n, h) => n + (h.attending[e.id] || 0), 0), inv = invited(e.id);
+      return `<div class="kpi" style="--tone:${esc(e.tone)}"><b>${y}</b><span>coming to ${esc(e.name)} of ${inv} invited</span><div class="bar"><i style="width:${inv ? y / inv * 100 : 0}%"></i></div></div>`; }).join("");
+  const groups = [...new Set(R.map(h => h.group))]; const gs = $("#grp"), gv = gs.value;
+  gs.innerHTML = `<option value="">All groups</option>` + groups.map(g => `<option ${g === gv ? "selected" : ""}>${esc(g)}</option>`).join("");
+  const q = $("#q").value.trim().toLowerCase(), st = $("#sts").value;
+  const vis = R.filter(h => (!gs.value || h.group === gs.value) && (!st || h.status === st) && (!q || (h.name + " " + h.members.join(" ")).toLowerCase().includes(q)));
+  const base = new URL("invite.html", location.href);
+  $("#tbl tbody").innerHTML = vis.map(h => { const link = `${base.href}?t=${tid}&h=${h.id}`;
+    return `<tr><td data-l="Household"><b>${esc(h.name)}</b><div class="src">${esc(h.members.join(", "))}</div></td><td data-l="Group">${esc(h.group)}</td>
+    <td data-l="Reply"><span class="st ${h.status}">${STL[h.status]}</span><div class="src">${esc(h.src)}</div></td><td data-l="Guests" class="n">${h.members.length}</td>
+    <td data-l="Invite link"><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="b sm" href="${esc(link)}" target="_blank" rel="noopener">Open as guest</a><button class="b sm" type="button" data-copy="${esc(link)}">Copy link</button></div></td></tr>`; }).join("") ||
+    `<tr><td colspan="5">No households match.</td></tr>`;
+  $("#cnt").textContent = `Showing ${vis.length} of ${R.length} households. Links open the invitation as that household; a reply made there appears here in this browser.`;
+  const dc = {}; R.forEach(h => h.diets.forEach(d => { if (d) dc[d] = (dc[d] || 0) + 1; }));
+  $("#diet").innerHTML = Object.entries(dc).sort((a, b) => b[1] - a[1]).map(([d, n]) => `<li><span>${esc(d)}</span><b>${n}</b></li>`).join("") || "<li>No dietary needs yet</li>";
+}
+$("#pick").onclick = e => { const b = e.target.closest("button"); if (b) { tid = b.dataset.t; $("#grp").value = ""; draw(); } };
+["#q", "#grp", "#sts"].forEach(s => $(s).addEventListener("input", draw));
+$("#tbl").onclick = async e => { const b = e.target.closest("[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch (x) { b.textContent = "Copy blocked"; } setTimeout(() => b.textContent = "Copy link", 1600); };
+addEventListener("storage", draw); addEventListener("focus", draw);
+draw();
+}
+</script>
+</body>
+</html>

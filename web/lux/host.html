@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>My invitations · LockIn</title>
+<link rel="stylesheet" href="lux.css">
+<style>
+/* REVIEW-ONLY PROTOTYPE: host drafts, revisions and local preview links, kept in this browser's fake store. No accounts, no network. */
+:root{--white:#fff;--ivory:#f9f7f2;--silver:#e8ebed;--blue:#e4f0f8;--sage:#e4efe8;--slate:#263b3b;--soft:#5b6b69;--line:#e0e7e5;--accent:#5f8a78;--warn:#fdf3df;--warnInk:#6b4708;--err:#9a2b2b;
+  --gut:20px;--r:16px;--shadow:0 8px 36px rgba(38,59,59,.08)}
+@media(min-width:900px){:root{--gut:40px}}
+body{margin:0;background:var(--ivory);color:var(--slate);font:400 16px/1.55 'Josefin Sans',system-ui,sans-serif}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:8px;min-height:60px;padding:0 var(--gut);max-width:1400px;margin:0 auto;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;min-height:44px;font:600 19px/1 'Cormorant Garamond',serif;letter-spacing:.3em;text-decoration:none}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--soft)}
+.top nav a[aria-current]{color:var(--slate);background:var(--sage)}
+main{max-width:1400px;margin:0 auto;padding:20px var(--gut) 64px}
+.banner .tag{position:static;flex:none}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--warn);color:var(--warnInk);border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 20px}
+h1{font:500 clamp(32px,4.4vw,48px)/1.05 'Cormorant Garamond',serif;margin:0 0 6px}
+h2{font:500 26px/1.15 'Cormorant Garamond',serif;margin:0 0 12px}
+.lead{color:var(--soft);margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--slate);background:transparent;color:var(--slate);
+  font:600 15px/1 'Josefin Sans',sans-serif;text-decoration:none;cursor:pointer}
+.btn.p{background:var(--slate);color:#fff}.btn.ghost{border-color:var(--line);background:#fff}.btn.danger{border-color:#d9b8b8;color:var(--err);background:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.inv{display:flex;flex-direction:column;gap:6px}
+.inv b{font:600 22px/1.2 'Cormorant Garamond',serif}
+.inv .meta{font-size:14px;color:var(--soft)}
+.inv .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+label.f{display:grid;gap:5px;font-weight:600;font-size:14px;color:var(--soft)}
+.f input,.f select{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 12px;font:400 16px/1.35 'Josefin Sans';color:var(--slate)}
+.f input[aria-invalid=true]{border-color:var(--err)}
+.f .e{color:var(--err);font-size:13px;font-weight:600}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.new{display:grid;gap:12px;grid-template-columns:2fr 2fr auto;align-items:end}
+@media(max-width:760px){.new{grid-template-columns:1fr}}
+.edit{display:grid;gap:20px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+@media(max-width:1023px){.edit{grid-template-columns:1fr}}
+.stack{display:grid;gap:16px}
+.status{font-size:14px;color:var(--soft);min-height:22px}
+.status.dirty{color:var(--warnInk)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sticky{position:sticky;top:76px}
+@media(max-width:1023px){.sticky{position:static;order:-1}}
+.phone{width:min(330px,100%);aspect-ratio:9/18;margin:0 auto;border-radius:38px;padding:9px;background:linear-gradient(145deg,#fbfbfc,#d4d8dc 42%,#f2f3f4 70%,#c3c8cd);box-shadow:0 30px 60px -30px rgba(38,59,59,.45)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:30px;background:#fff;display:block}
+ul.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.list li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+ul.list .t{display:grid;gap:2px;min-width:0}
+ul.list .t small{color:var(--soft)}
+.chip{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--silver)}
+.chip.live{background:var(--sage);color:#2f5a4b}.chip.expired,.chip.revoked{background:#f3e6e6;color:#8a3b3b}.chip.stale{background:var(--warn);color:var(--warnInk)}
+.link{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+.link input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:400 14px/1 'Josefin Sans';color:var(--soft);background:var(--ivory)}
+.confirm{border:1px solid #e6cfa3;background:var(--warn);border-radius:12px;padding:12px;display:grid;gap:10px}
+.empty{text-align:center;padding:30px 18px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+details.pv>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.mgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.slot{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start;background:var(--ivory)}
+.slot h3{margin:0;font:600 16px/1.2 'Josefin Sans',sans-serif}
+.slot .ph{display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--sage));color:var(--soft);font-size:14px;text-align:center;padding:10px}
+.slot img.thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#fff}
+.slot audio{width:100%;min-height:44px}
+.slot .fname{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.slot .miss{background:var(--warn);color:var(--warnInk);border-radius:10px;padding:10px;font-size:14px;margin:0}
+.slot .e{color:var(--err);font-size:14px;font-weight:600;margin:0}
+.slot .e:empty{display:none}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.busy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.small{font-size:13px;color:var(--soft);margin:0}
+.cfg .f textarea{width:100%;box-sizing:border-box;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:400 16px/1.4 'Josefin Sans';color:var(--slate);resize:vertical}
+.cfg .f textarea[aria-invalid=true],.cfg .f input[aria-invalid=true]{border-color:var(--err)}
+.cfg .e{color:var(--err);font-size:14px;font-weight:600;margin:0}.cfg .e:empty{display:none}
+.cfg ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--ivory);display:grid;gap:10px}
+.evrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start}
+.evicon{width:52px;height:52px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#4c6f63;overflow:hidden;font-size:11px;text-align:center;line-height:1.1}
+.evicon img{width:40px;height:40px;object-fit:contain}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.hrow{display:grid;gap:8px;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) auto;align-items:end}
+@media(max-width:620px){.hrow{grid-template-columns:1fr}}
+.hrow .wide{grid-column:1/-1}
+.later{background:var(--blue);border-radius:14px;padding:12px 14px;font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="home-preview.html">LOCKIN</a>
+  <nav aria-label="Main"><a href="catalog.html">Designs</a><a href="host.html" aria-current="page">My invitations</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+  <p class="banner" role="note"><span class="tag demo">Local prototype</span><span>Drafts, preview links and replies are kept in this browser only, in a practice store. There are no accounts, nothing is sent, and the guests are made up.</span></p>
+  <div id="view"></div>
+</main>
+
+<script src="schema.js"></script>
+<script src="catalog-data.js"></script>
+<script src="kits.js"></script>
+<script src="catalog.js"></script>
+<script src="drafts.js"></script>
+<script>
+{
+const L = window.LUX, esc = L.esc, $ = s => document.querySelector(s), view = $("#view");
+const S = LuxDrafts.createStore({ adapter: LuxDrafts.localAdapter(), makeDraft: tid => L.draftFor(tid) });
+const STARTERS = ["european-chateau", "royal-punjabi", "santorini-destination", "cinematic-birthday", "cloud-baby-shower", "AU101", "US101", "W015", "EU001", "B019"].filter(t => L.templates[t]);
+const when = t => new Date(t).toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+const day = t => new Date(t).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+const linkFor = (tk, h) => new URL(`preview.html?p=${tk}${h ? "&h=" + h : ""}`, location.href).href;
+let dirty = false, cur = null, work = null, pending = null;
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+function go(id) { const u = new URL(location.href); if (id) u.searchParams.set("d", id); else u.searchParams.delete("d"); history.pushState({}, "", u); route(); }
+addEventListener("popstate", () => route());
+function route() {
+  dirty = false; pending = null; stopPick(); for (const k in mErr) mErr[k] = ""; S.gc({ graceMs: 864e5 });
+  const id = new URLSearchParams(location.search).get("d");
+  if (id === null) return listView();
+  const r = S.get(id);
+  if (!r) return missingView(id);
+  cur = r; work = JSON.parse(JSON.stringify(r.head)); editView();
+}
+
+/* ---------- list ---------- */
+function listView(msg) {
+  const items = S.list();
+  document.title = "My invitations · LockIn";
+  view.innerHTML = `<h1>My invitations</h1><p class="lead">Start from a design, save as you go, and share a local preview with made-up guests to try replies.</p>
+  ${msg ? `<p class="status" role="status">${esc(msg)}</p>` : ""}
+  <section class="panel" aria-labelledby="h-new" style="margin-bottom:22px"><h2 id="h-new">Start a new invitation</h2>
+    <form id="newF" class="new" novalidate><label class="f">Design<select id="nT">${STARTERS.map(t => `<option value="${esc(t)}">${esc(L.templates[t].name)}${L.templates[t].catalog ? " · " + esc(L.templates[t].brief.country) : ""}</option>`).join("")}</select></label>
+    <label class="f">Name it (just for you)<input id="nN" maxlength="80" placeholder="e.g. Our wedding" autocomplete="off"></label>
+    <button class="btn p" type="submit">Start</button></form><p class="status" id="nS" role="status"></p></section>
+  <section aria-labelledby="h-list"><h2 id="h-list">Saved drafts <span class="chip">${items.length}</span></h2>
+  ${items.length ? `<div class="grid">${items.map(i => `<article class="panel inv" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><span class="meta">${esc(i.names)} · ${esc((L.templates[i.template] || {}).name || i.template)}</span>
+    <span class="meta">Saved ${esc(when(i.updated))} · revision ${i.rev}${i.previews ? ` · ${i.previews} preview link${i.previews > 1 ? "s" : ""}` : ""}</span>
+    <div class="acts"><a class="btn p" href="?d=${esc(i.id)}" data-open="${esc(i.id)}" aria-label="Resume ${esc(i.title)}">Resume</a></div></article>`).join("")}</div>`
+    : `<div class="panel empty"><p class="lead" style="margin:0">No drafts yet. Pick a design above to start one.</p></div>`}</section>`;
+  view.querySelectorAll("[data-open]").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.open); });
+  $("#newF").onsubmit = e => { e.preventDefault(); const r = S.create($("#nT").value, $("#nN").value.trim());
+    if (!r.ok) { $("#nS").textContent = r.message || "Couldn't start a draft here."; return; } go(r.id); };
+}
+
+function missingView(id) {
+  document.title = "Invitation not found · LockIn";
+  view.innerHTML = `<section class="panel empty" data-state="missing"><h1>We couldn't find that invitation</h1>
+    <p class="lead">${LuxDrafts.patterns.ID.test(id) ? "It may have been deleted, or it was saved in a different browser." : "That link doesn't look like one of your drafts."}</p>
+    <a class="btn p" href="host.html" id="back">See my invitations</a></section>`;
+  $("#back").onclick = e => { e.preventDefault(); go(null); };
+  $("#back").focus();
+}
+
+/* ---------- editor ---------- */
+const FIELDS = [["a", "First name", "given-name"], ["b", "Second name (optional)", "off"], ["title", "Invitation line", "off"], ["date", "Date", "off", "date"], ["time", "Time", "off", "time"], ["venueName", "Venue", "off"], ["caption", "A line about you (optional)", "off"], ["rsvpBy", "Replies close (optional)", "off", "date"]];
+const val = (d, k) => k === "venueName" ? (d.venue && d.venue.name) || "" : d[k] || "";
+function setVal(d, k, v) { if (k === "venueName") d.venue = { ...(d.venue || {}), name: v }; else d[k] = v; }
+
+function editView(msg) {
+  dirty = false; cfgErr = {}; /* the editor always opens on the saved head */
+  document.title = `${cur.title} · My invitations`;
+  const T = L.templates[cur.template] || {};
+  view.innerHTML = `<p style="margin:0 0 8px"><a href="host.html" id="toList" class="btn ghost">← My invitations</a></p>
+  <h1 id="ttl">${esc(cur.title)}</h1><p class="lead">${esc(T.name || cur.template)} · started ${esc(day(cur.created))}</p>
+  <div class="edit">
+    <div class="stack">
+      <form class="panel stack" id="F" novalidate aria-labelledby="h-d"><h2 id="h-d">Details</h2>
+        <div class="row">${FIELDS.map(([k, lab, ac, type]) => `<label class="f">${esc(lab)}<input id="f-${k}" name="${k}" ${type ? `type="${type}"` : ""} autocomplete="${ac}" value="${esc(val(work, k))}" aria-describedby="e-${k}"><span class="e" id="e-${k}"></span></label>`).join("")}</div>
+        <label class="f">What changed? (optional, for your history)<input id="note" maxlength="80" placeholder="e.g. Added the venue"></label>
+        <div class="bar"><button class="btn p" type="submit" id="save">Save</button><button class="btn ghost" type="button" id="cancel" disabled>Cancel changes</button></div>
+        <p class="status" id="st" role="status" aria-live="polite">${esc(msg || `All changes saved · revision ${cur.rev}`)}</p>
+        <div id="cf"></div>
+      </form>
+      <section class="panel" id="media" aria-labelledby="h-m" tabindex="-1"><h2 id="h-m">Photo &amp; music</h2>
+        <p class="lead" style="margin-bottom:12px">Optional. Files stay in this browser and go into the next preview you share. Save to keep them.</p>
+        <div class="mgrid"><div class="slot" id="slot-photo"></div><div class="slot" id="slot-music"></div></div>
+        <input type="file" id="in-photo" hidden aria-label="Photo file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+        <input type="file" id="in-music" hidden aria-label="Music file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav,audio/ogg,.mp3,.m4a,.wav,.ogg">
+        <p class="status" id="mst" role="status" aria-live="polite"></p></section>
+      <section class="panel cfg" id="sched" aria-labelledby="h-sc" tabindex="-1"><h2 id="h-sc">Schedule icons</h2>
+        <p class="lead" style="margin-bottom:12px">Pick an icon for each part of the day, or upload your own PNG. Guests who can't see it hear the description.</p>
+        <ul id="schedList"></ul><input type="file" id="in-icon" hidden aria-label="Icon file" accept="image/png,image/webp,.png,.webp"><p class="status" id="sst" role="status" aria-live="polite"></p></section>
+      <section class="panel cfg" id="rq" aria-labelledby="h-rq" tabindex="-1"><h2 id="h-rq">Reply questions</h2>
+        <h3 class="small" style="font-size:15px;font-weight:600;margin:0 0 8px">Meal choices</h3><ul id="mealList"></ul>
+        <p class="e" id="e-meals" role="alert"></p><p class="bar" style="margin:10px 0 16px"><button class="btn ghost" type="button" id="addMeal">Add a meal</button></p>
+        <h3 class="small" style="font-size:15px;font-weight:600;margin:0 0 8px">Your questions</h3><ul id="qList"></ul>
+        <p class="e" id="e-questions" role="alert"></p><p class="bar" style="margin:10px 0 0"><button class="btn ghost" type="button" id="addQ">Add a question</button></p></section>
+      <section class="panel cfg" id="pl" aria-labelledby="h-pl"><h2 id="h-pl">Plus-ones</h2>
+        <p class="lead" style="margin-bottom:12px">Choose which households may bring a guest. This applies to previews you share after changing it.</p><ul id="plList"></ul>
+        <p class="status" id="plst" role="status" aria-live="polite"></p></section>
+      <section class="panel cfg" id="tr" aria-labelledby="h-tr" tabindex="-1"><h2 id="h-tr">Travel &amp; stay</h2>
+        <ul id="hotelList"></ul><p class="e" id="e-hotels" role="alert"></p><p class="bar" style="margin:10px 0 14px"><button class="btn ghost" type="button" id="addHotel">Add a place to stay</button></p>
+        <div class="row"><label class="f">Airport<textarea id="t-airport" maxlength="240" aria-describedby="e-airport" placeholder="e.g. Sydney Airport is 25 minutes by taxi"></textarea><span class="e" id="e-airport"></span></label>
+        <label class="f">Getting there<textarea id="t-transit" maxlength="240" aria-describedby="e-transit" placeholder="e.g. Ferry to Circular Quay, then a 5 minute walk"></textarea><span class="e" id="e-transit"></span></label></div></section>
+      <p class="later" role="note" id="later"><b>Coming later:</b> gift registries, bank or cash-fund details and embedded maps. They need privacy, security and live-service decisions first, so they aren't in this preview.</p>
+      <section class="panel" aria-labelledby="h-p"><h2 id="h-p">Preview link</h2>
+        <p class="lead" style="margin-bottom:12px">Share a snapshot of the saved invitation. Later edits stay private until you share again. Links close after ${LuxDrafts.TTL_DAYS} days.</p>
+        <div class="bar" style="margin-bottom:12px"><button class="btn p" type="button" id="pub">Share a preview</button></div>
+        <div id="pvs"></div></section>
+      <section class="panel" aria-labelledby="h-r"><h2 id="h-r">Replies</h2><div id="reps"></div></section>
+      <section class="panel" aria-labelledby="h-h"><h2 id="h-h">History</h2><ul class="list" id="revs"></ul></section>
+      <section class="panel" aria-labelledby="h-x"><h2 id="h-x">Delete</h2><p class="lead" style="margin-bottom:10px">Removes the draft, its history and closes its preview links.</p>
+        <button class="btn danger" type="button" id="del">Delete this invitation</button><div id="dcf"></div></section>
+    </div>
+    <div class="sticky"><details class="pv panel" ${matchMedia("(min-width:1024px)").matches ? "open" : ""}><summary>Live preview</summary><div class="phone" style="margin-top:10px"><iframe id="pv" title="Live preview of your invitation" src="invite.html?embed=1&amp;t=${encodeURIComponent(cur.template)}"></iframe></div></details></div>
+  </div>`;
+  $("#toList").onclick = e => { e.preventDefault(); if (!guard(() => go(null))) return; };
+  const F = $("#F");
+  F.addEventListener("input", e => { if (e.target.id === "note") return; for (const [k] of FIELDS) setVal(work, k, $("#f-" + k).value); markDirty(); push(); });
+  F.onsubmit = e => { e.preventDefault(); doSave(); };
+  $("#cancel").onclick = () => confirmIn("#cf", "Discard your unsaved changes?", "Discard", () => { stopPick(); for (const k in mErr) mErr[k] = ""; work = JSON.parse(JSON.stringify(cur.head)); S.gc(); editView("Changes discarded"); });
+  $("#pub").onclick = () => { if (dirty) { status("Save your changes first, so the preview shows them.", true); $("#save").focus(); return; }
+    const r = S.publish(cur.id);
+    if (!r.ok && r.code === "missing-media") { status(`Your ${r.missing.map(k => k === "photo" ? "photo" : "music track").join(" and ")} isn't in this browser any more. Add it again or remove it, save, then share.`, true); renderMedia(); $("#media").focus(); return; }
+    if (!r.ok) return status(r.code === "invalid" ? "Fix the highlighted details first." : "Couldn't make a preview here.", true);
+    cur = S.get(cur.id); renderSide(); status(`Preview shared from revision ${r.rev}`); const i = $("#pvs input"); i && i.focus(); };
+  $("#del").onclick = () => confirmIn("#dcf", "Delete this invitation and close its preview links? This can't be undone here.", "Delete", () => { S.remove(cur.id); dirty = false; go(null); listView("Invitation deleted"); });
+  $("#pv").addEventListener("load", push);
+  for (const k of ["photo", "music"]) $("#in-" + k).onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) pick(k, f); };
+  renderMedia(); renderCfg(); bindCfg(); renderSide();
+}
+
+/* ---------- photo & music (kept in this browser's fake store) ---------- */
+const MK = LuxDrafts.MEDIA.KINDS, RAW_PHOTO_MAX = 12 * 1048576, mb = n => (n / 1048576).toFixed(n < 1048576 ? 2 : 1) + " MB";
+const mins = s => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "";
+let rightsOk = false, job = null;
+const mErr = {};
+function renderMedia() {
+  const M = S.mediaFor(work), busy = job ? job.kind : null;
+  const ph = M.photo, mu = M.music;
+  const btns = (k, has, label) => busy === k ? `<div class="busy" role="group" aria-label="Checking"><span>${k === "photo" ? "Checking your photo…" : "Checking your track…"}</span><button class="btn ghost" type="button" data-stop>Stop</button></div>`
+    : `<div class="bar"><button class="btn ${has ? "ghost" : "p"}" type="button" data-pick="${k}" aria-describedby="hint-${k} err-${k}"${k === "music" && !rightsOk ? " disabled" : ""}>${has ? "Replace" : label}</button>${has ? `<button class="btn danger" type="button" data-remove="${k}" aria-label="Remove ${k === "photo" ? "photo" : "music track"}">Remove</button>` : ""}</div>`;
+  $("#slot-photo").innerHTML = `<h3>Photo</h3>${ph && !ph.missing ? `<img class="thumb" src="${esc(ph.url)}" alt="Your photo, ${esc(ph.name)}" data-media="photo"><p class="fname">${esc(ph.name)} · ${esc(mb(ph.size))}</p>`
+    : ph && ph.missing ? `<p class="miss" data-missing="photo">Your photo isn't in this browser any more. It may have been cleared. Add it again or remove it.</p>`
+    : `<div class="ph" data-empty="photo">No photo yet. The design's own portrait is used.</div>`}
+    ${btns("photo", !!ph, "Add a photo")}<p class="small" id="hint-photo">JPG, PNG or WebP. Big photos are made smaller here first.</p><p class="e" id="err-photo" role="alert">${esc(mErr.photo || "")}</p>`;
+  $("#slot-music").innerHTML = `<h3>Music</h3>${mu && !mu.missing ? `<audio controls preload="metadata" src="${esc(mu.url)}" aria-label="Your music track, ${esc(mu.name)}" data-media="music"></audio><p class="fname">${esc(mu.name)} · ${esc(mb(mu.size))}${mu.duration ? " · " + mins(mu.duration) : ""}</p>`
+    : mu && mu.missing ? `<p class="miss" data-missing="music">Your music track isn't in this browser any more. Add it again or remove it.</p>`
+    : `<div class="ph" data-empty="music">No track. The design's own music plays.</div>`}
+    <label class="ck"><input type="checkbox" id="rights" ${rightsOk ? "checked" : ""}> This is my own recording, or I have permission to share it</label>
+    ${btns("music", !!mu, "Add a track")}<p class="small" id="hint-music">MP3, M4A, WAV or OGG, up to ${mb(MK.music.max)}. Songs from streaming services or the charts can't be used.</p><p class="e" id="err-music" role="alert">${esc(mErr.music || "")}</p>`;
+  $("#media").querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { mErr[b.dataset.pick] = ""; $("#in-" + b.dataset.pick).click(); });
+  $("#media").querySelectorAll("[data-remove]").forEach(b => b.onclick = () => { const k = b.dataset.remove; const m = { ...(work.media || {}) }; delete m[k];
+    if (Object.keys(m).length) work.media = m; else delete work.media; mErr[k] = ""; markDirty(); push(); renderMedia(); mstatus(k === "photo" ? "Photo removed. Save to keep this change." : "Music track removed. Save to keep this change."); const n = $(`[data-pick="${k}"]`); n && !n.disabled && n.focus(); });
+  const st = $("#media [data-stop]"); if (st) st.onclick = () => { stopPick(); mstatus("Stopped. Nothing was added."); };
+  $("#rights").onchange = e => { rightsOk = e.target.checked; renderMedia(); $("#rights").focus(); };
+}
+function mstatus(t) { const s = $("#mst"); if (s) s.textContent = t; }
+function stopPick() { if (job) { job.ac.abort(); job = null; } }
+const abortable = (p, sig) => new Promise((res, rej) => { if (sig.aborted) return rej(new DOMException("Stopped", "AbortError")); sig.addEventListener("abort", () => rej(new DOMException("Stopped", "AbortError")), { once: true }); p.then(res, rej); });
+const readUrl = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error("read")); r.readAsDataURL(blob); });
+const fail = code => Object.assign(new Error(code), { code });
+async function photoFile(f, sig) {
+  const okType = MK.photo.types.includes(f.type) || (!f.type && MK.photo.ext.some(x => f.name.toLowerCase().endsWith(x)));
+  if (!f.size) throw fail("empty"); if (!okType) throw fail("unsupported"); if (f.size > RAW_PHOTO_MAX) throw fail("too-large");
+  const u = URL.createObjectURL(f), img = new Image(); img.src = u;
+  try { await abortable(img.decode(), sig); } catch (e) { URL.revokeObjectURL(u); if (e.name === "AbortError") throw e; throw fail("corrupt"); }
+  const w = img.naturalWidth, h = img.naturalHeight; if (!w || !h) { URL.revokeObjectURL(u); throw fail("corrupt"); }
+  if (f.size <= MK.photo.max && Math.max(w, h) <= 2400) { URL.revokeObjectURL(u); return { name: f.name, type: f.type, size: f.size, dataUrl: await abortable(readUrl(f), sig) }; }
+  const sc = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+  const blob = await abortable(new Promise(r => c.toBlob(r, "image/jpeg", .86)), sig); if (!blob) throw fail("corrupt");
+  return { name: f.name.replace(/\.[a-z0-9]+$/i, "") + ".jpg", type: "image/jpeg", size: blob.size, dataUrl: await abortable(readUrl(blob), sig), resized: true };
+}
+async function musicFile(f, sig) {
+  const okType = MK.music.types.includes(f.type) || ["audio/mp3", "audio/x-m4a", "audio/x-wav", "audio/wave"].includes(f.type) || (!/^audio\//.test(f.type) && MK.music.ext.some(x => f.name.toLowerCase().endsWith(x)));
+  if (!f.size) throw fail("empty"); if (!okType) throw fail("unsupported"); if (f.size > MK.music.max) throw fail("too-large");
+  const buf = await abortable(f.arrayBuffer(), sig); let dur = 0;
+  try { const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext; const ab = await abortable(new OC(1, 1, 44100).decodeAudioData(buf.slice(0)), sig); dur = ab.duration; }
+  catch (e) { if (e.name === "AbortError") throw e; throw fail("corrupt"); }
+  if (!(dur > 0.2)) throw fail("corrupt");
+  return { name: f.name, type: f.type, size: f.size, duration: dur, dataUrl: await abortable(readUrl(f), sig) };
+}
+async function pick(kind, f) {
+  stopPick(); mErr[kind] = "";
+  if (kind === "music" && !rightsOk) { mErr.music = "Tick the box to confirm you can use this music."; renderMedia(); return; }
+  const me = job = { kind, ac: new AbortController() }; renderMedia(); mstatus(kind === "photo" ? "Checking your photo…" : "Checking your track…");
+  const sb = $("#media [data-stop]"); sb && sb.focus();
+  let res;
+  try { const file = await (kind === "photo" ? photoFile(f, me.ac.signal) : musicFile(f, me.ac.signal)); if (job !== me) return; res = S.addMedia(kind, file); if (res.ok) res.resized = file.resized; }
+  catch (e) { if (e.name === "AbortError" || job !== me) return; res = { ok: false, code: e.code || "corrupt", message: LuxDrafts.mediaMessage(e.code || "corrupt", kind) }; }
+  job = null;
+  if (!res.ok) { mErr[kind] = res.message; renderMedia(); mstatus(res.message); const b = $(`[data-pick="${kind}"]`); b && b.focus(); return; }
+  const had = work.media && work.media[kind];
+  work.media = { ...(work.media || {}), [kind]: res.id }; markDirty(); push(); renderMedia();
+  mstatus(`${kind === "photo" ? "Photo" : "Music track"} ${had ? "replaced" : "added"}${res.resized ? " (made smaller to fit)" : ""}. Save to keep it.`);
+  const b = $(`[data-pick="${kind}"]`); b && b.focus();
+}
+
+/* ---------- schedule icons, reply questions, plus-ones, travel (all kept in this browser) ---------- */
+const IC = LuxDrafts.ICONS, MIDRE = LuxDrafts.patterns.MID;
+let cfgErr = {}, iconFor = -1;
+const qid = () => "q" + Math.random().toString(36).slice(2, 8).replace(/[^a-z0-9]/g, "x");
+const invalid = k => cfgErr[k] ? ` aria-invalid="true"` : "";
+function renderCfg() {
+  const icons = S.iconsFor(work);
+  $("#schedList").innerHTML = (work.events || []).map((e, i) => { const own = MIDRE.test(String(e.icon || "")), r = icons[e.id];
+    const prev = own ? (r && r.url ? `<img src="${esc(r.url)}" alt="">` : `<span>${esc((e.iconAlt || e.name || "").slice(0, 14))}</span>`) : e.icon ? LuxDrafts.iconSvg(e.icon, "") : "";
+    return `<li class="evrow" data-ev="${i}"><div class="evicon" aria-hidden="true">${prev}</div><div class="card"><b>${esc(e.name)}</b><span class="small">${esc(e.time || "")}${e.place ? " · " + esc(e.place) : ""}</span>
+      <div class="row"><label class="f">Icon<select data-ev-icon="${i}"${invalid("icon." + i)} aria-describedby="e-icon-${i}"><option value="">No icon</option>${Object.entries(IC).map(([k, v]) => `<option value="${k}" ${e.icon === k ? "selected" : ""}>${esc(v)}</option>`).join("")}${own ? `<option value="${esc(e.icon)}" selected>Your own icon</option>` : ""}</select></label>
+      <label class="f">Icon description${own ? "" : " (optional)"}<input data-ev-alt="${i}" maxlength="60" value="${esc(e.iconAlt || "")}" placeholder="${esc(e.icon && IC[e.icon] ? IC[e.icon] : "e.g. Dancing shoes")}"${invalid("icon." + i)} aria-describedby="e-icon-${i}"></label></div>
+      <div class="bar"><button class="btn ghost" type="button" data-ev-up="${i}" aria-label="Upload your own icon for ${esc(e.name)}">Upload your own</button></div>
+      ${own && r && r.missing ? `<p class="miss" data-icon-missing="${i}" style="margin:0">Your icon file isn't in this browser any more, so guests see its description instead.</p>` : ""}
+      <p class="e" id="e-icon-${i}" role="alert">${esc(cfgErr["icon." + i] || "")}</p></div></li>`; }).join("");
+  const R = work.rsvp || {}, meals = R.meals || [], qs = R.questions || [];
+  $("#mealList").innerHTML = meals.length ? meals.map((m, i) => `<li class="mrow"><label class="f">Meal ${i + 1}<input data-meal="${i}" maxlength="40" value="${esc(m)}" placeholder="e.g. Garden risotto (V)"${invalid("meals")} aria-describedby="e-meals"></label>
+      <button class="btn danger" type="button" data-meal-rm="${i}" aria-label="Remove meal ${i + 1}">Remove</button></li>`).join("") : `<li class="small">No meal choice. Guests won't be asked.</li>`;
+  $("#e-meals").textContent = cfgErr.meals || ""; $("#addMeal").disabled = meals.length >= 6;
+  $("#qList").innerHTML = qs.length ? qs.map((q, i) => `<li class="card" data-q="${i}"><div class="row"><label class="f">Question ${i + 1}<input data-q-label="${i}" maxlength="120" value="${esc(q.label || "")}" placeholder="e.g. Will you take the shuttle bus?"${invalid("q." + i)} aria-describedby="e-q-${i}"></label>
+      <label class="f">Answer type<select data-q-type="${i}"><option value="text" ${q.type === "text" ? "selected" : ""}>Short answer</option><option value="choice" ${q.type === "choice" ? "selected" : ""}>Choose one</option></select></label></div>
+      ${q.type === "choice" ? `<label class="f">Choices, one per line<textarea data-q-opts="${i}" rows="3"${invalid("q." + i)} aria-describedby="e-q-${i}">${esc((q.options || []).join("\n"))}</textarea></label>` : ""}
+      <div class="bar"><label class="ck"><input type="checkbox" data-q-req="${i}" ${q.required ? "checked" : ""}> Guests must answer</label><button class="btn danger" type="button" data-q-rm="${i}" aria-label="Remove question ${i + 1}">Remove</button></div>
+      <p class="e" id="e-q-${i}" role="alert">${esc(cfgErr["q." + i] || "")}</p></li>`).join("") : `<li class="small">No extra questions.</li>`;
+  $("#e-questions").textContent = cfgErr.questions || ""; $("#addQ").disabled = qs.length >= 5;
+  const V = work.travel || {}, hs = V.hotels || [];
+  $("#hotelList").innerHTML = hs.map((h, i) => `<li class="card hrow" data-h="${i}"><label class="f">Hotel<input data-h-name="${i}" maxlength="60" value="${esc(h.name || "")}"${invalid("hotel." + i)} aria-describedby="e-h-${i}"></label>
+      <label class="f">Booking code<input data-h-code="${i}" maxlength="20" value="${esc(h.code || "")}" autocapitalize="characters" spellcheck="false"${invalid("hotel." + i)} aria-describedby="e-h-${i}"></label>
+      <button class="btn danger" type="button" data-h-rm="${i}" aria-label="Remove ${esc(h.name || "this place")}">Remove</button>
+      <label class="f wide">Note for guests (optional)<input data-h-note="${i}" maxlength="140" value="${esc(h.note || "")}" placeholder="e.g. Mention the wedding for the group rate"></label>
+      <p class="e wide" id="e-h-${i}" role="alert">${esc(cfgErr["hotel." + i] || "")}</p></li>`).join("");
+  $("#e-hotels").textContent = cfgErr.hotels || ""; $("#addHotel").disabled = hs.length >= 4;
+  for (const k of ["airport", "transit"]) { const t = $("#t-" + k); t.value = V[k] || ""; cfgErr[k] ? t.setAttribute("aria-invalid", "true") : t.removeAttribute("aria-invalid"); $("#e-" + k).textContent = cfgErr[k] || ""; }
+  const g = (S.get(cur.id) || cur).guests;
+  $("#plList").innerHTML = g.map(h => `<li><label class="ck"><input type="checkbox" data-plus="${esc(h.id)}" ${h.plusOne ? "checked" : ""}> <span><b>${esc(h.name)}</b> can bring a guest</span></label></li>`).join("");
+}
+function tidy() { /* drop empty sections so an untouched draft compares equal to its saved version */
+  const R = work.rsvp; if (R && !(R.meals || []).length && !(R.questions || []).length) delete work.rsvp;
+  else if (R) { if (!(R.meals || []).length) delete R.meals; if (!(R.questions || []).length) delete R.questions; }
+  const V = work.travel; if (V) { if (!(V.hotels || []).length) delete V.hotels; for (const k of ["airport", "transit"]) if (!V[k]) delete V[k]; if (!Object.keys(V).length) delete work.travel; }
+  (work.events || []).forEach(e => { if (!e.icon) { delete e.icon; } if (!e.iconAlt) delete e.iconAlt; });
+}
+function readCfg() {
+  const R = work.rsvp = work.rsvp || {}, V = work.travel = work.travel || {};
+  R.meals = [...document.querySelectorAll("[data-meal]")].map(i => i.value);
+  R.questions = (R.questions || []).map((q, i) => { const o = { id: q.id, type: $(`[data-q-type="${i}"]`).value, label: $(`[data-q-label="${i}"]`).value, required: $(`[data-q-req="${i}"]`).checked };
+    const t = $(`[data-q-opts="${i}"]`); if (o.type === "choice") o.options = t ? t.value.split("\n").map(x => x.trim()).filter(Boolean) : (q.options || []); return o; });
+  V.hotels = (V.hotels || []).map((h, i) => { const o = { name: $(`[data-h-name="${i}"]`).value }, c = $(`[data-h-code="${i}"]`).value.trim(), n = $(`[data-h-note="${i}"]`).value; if (c) o.code = c; if (n) o.note = n; return o; });
+  V.airport = $("#t-airport").value; V.transit = $("#t-transit").value;
+  (work.events || []).forEach((e, i) => { const sel = $(`[data-ev-icon="${i}"]`), alt = $(`[data-ev-alt="${i}"]`); if (sel) e.icon = sel.value; if (alt) e.iconAlt = alt.value; });
+  tidy(); markDirty(); push();
+}
+function changeCfg(fn, focusSel) { readCfg(); fn(); tidy(); markDirty(); push(); renderCfg(); bindCfg(); const f = focusSel && $(focusSel); f && f.focus(); }
+function bindCfg() {
+  for (const id of ["#sched", "#rq", "#tr"]) { const el = $(id); el.oninput = e => { if (e.target.type !== "file") readCfg(); }; el.onchange = e => { if (e.target.matches("[data-q-type], [data-ev-icon]")) changeCfg(() => {}, `[${e.target.matches("[data-q-type]") ? "data-q-type" : "data-ev-icon"}="${e.target.dataset.qType || e.target.dataset.evIcon}"]`); }; }
+  $("#addMeal").onclick = () => changeCfg(() => { work.rsvp = work.rsvp || {}; (work.rsvp.meals = work.rsvp.meals || []).push(""); }, `[data-meal="${((work.rsvp || {}).meals || []).length}"]`);
+  $("#addQ").onclick = () => changeCfg(() => { work.rsvp = work.rsvp || {}; (work.rsvp.questions = work.rsvp.questions || []).push({ id: qid(), type: "text", label: "", required: false }); }, `[data-q-label="${((work.rsvp || {}).questions || []).length}"]`);
+  $("#addHotel").onclick = () => changeCfg(() => { work.travel = work.travel || {}; (work.travel.hotels = work.travel.hotels || []).push({ name: "" }); }, `[data-h-name="${((work.travel || {}).hotels || []).length}"]`);
+  document.querySelectorAll("[data-meal-rm]").forEach(b => b.onclick = () => changeCfg(() => work.rsvp.meals.splice(+b.dataset.mealRm, 1), "#addMeal"));
+  document.querySelectorAll("[data-q-rm]").forEach(b => b.onclick = () => changeCfg(() => work.rsvp.questions.splice(+b.dataset.qRm, 1), "#addQ"));
+  document.querySelectorAll("[data-h-rm]").forEach(b => b.onclick = () => changeCfg(() => work.travel.hotels.splice(+b.dataset.hRm, 1), "#addHotel"));
+  document.querySelectorAll("[data-ev-up]").forEach(b => b.onclick = () => { iconFor = +b.dataset.evUp; $("#in-icon").click(); });
+  $("#in-icon").onchange = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || iconFor < 0) return; const i = iconFor;
+    const st = $("#sst"), fail = m => { cfgErr["icon." + i] = m; renderCfg(); bindCfg(); st.textContent = m; const b = $(`[data-ev-up="${i}"]`); b && b.focus(); };
+    if (!f.size) return fail(LuxDrafts.mediaMessage("empty", "icon"));
+    if (!/^image\/(png|webp)$/.test(f.type) && !/\.(png|webp)$/i.test(f.name)) return fail(LuxDrafts.mediaMessage("unsupported", "icon"));
+    if (f.size > LuxDrafts.MEDIA.KINDS.icon.max) return fail(LuxDrafts.mediaMessage("too-large", "icon"));
+    const u = URL.createObjectURL(f), im = new Image(); im.src = u; try { await im.decode(); } catch (x) { URL.revokeObjectURL(u); return fail(LuxDrafts.mediaMessage("corrupt", "icon")); } URL.revokeObjectURL(u);
+    const url = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+    const r = S.addMedia("icon", { name: f.name, type: f.type, size: f.size, dataUrl: url }); if (!r.ok) return fail(r.message);
+    readCfg(); const ev = work.events[i]; ev.icon = r.id; if (!ev.iconAlt || IC[ev.iconAlt] || Object.values(IC).includes(ev.iconAlt)) ev.iconAlt = ""; delete cfgErr["icon." + i];
+    tidy(); markDirty(); push(); renderCfg(); bindCfg(); st.textContent = `Icon added for ${ev.name}. Describe it in a few words, then save.`; const a = $(`[data-ev-alt="${i}"]`); a && a.focus(); };
+  document.querySelectorAll("[data-plus]").forEach(c => c.onchange = () => { const r = S.setPlusOne(cur.id, c.dataset.plus, c.checked);
+    $("#plst").textContent = r.ok ? `${c.checked ? "Plus-one allowed" : "Plus-one off"} for ${c.closest("li").querySelector("b").textContent}. Share a new preview to include it.` : "This browser would not save that.";
+    cur = S.get(cur.id) || cur; renderSide(); });
+}
+function showCfgErrors(errs) {
+  cfgErr = {}; for (const [k, m] of Object.entries(errs || {})) if (/^(meals|questions|q\.|hotels|hotel\.|airport|transit|icon\.)/.test(k)) cfgErr[k] = m;
+  renderCfg(); bindCfg(); return Object.keys(cfgErr).length ? document.querySelector(".cfg [aria-invalid=true]") || document.querySelector(".cfg .e:not(:empty)") : null;
+}
+function markDirty() { const d = JSON.stringify(work) !== JSON.stringify(cur.head); dirty = d; $("#cancel").disabled = !d;
+  status(d ? "Unsaved changes" : `All changes saved · revision ${cur.rev}`, d); }
+function status(t, warn) { const s = $("#st"); if (!s) return; s.textContent = t; s.classList.toggle("dirty", !!warn); }
+let pt = 0;
+function push() { clearTimeout(pt); pt = setTimeout(() => { const w = $("#pv") && $("#pv").contentWindow; if (!w) return;
+  const ph = S.mediaFor(work).photo, d = { ...work }; if (ph && ph.url) d.photos = [ph.url];
+  w.postMessage({ type: "lux:draft", draft: d }, location.origin); }, 150); }
+function doSave() {
+  for (const [k] of FIELDS) { const i = $("#f-" + k); i.removeAttribute("aria-invalid"); $("#e-" + k).textContent = ""; }
+  const r = S.save(cur.id, work, $("#note").value.trim());
+  if (!r.ok) {
+    if (r.code === "invalid") { let first = null; for (const [k, m] of Object.entries(r.errors)) { const i = document.getElementById("f-" + k); if (i) { i.setAttribute("aria-invalid", "true"); document.getElementById("e-" + k).textContent = m; first = first || i; } }
+      if (r.errors.media) { mErr.photo = r.errors.media; renderMedia(); }
+      const cf = showCfgErrors(r.errors); if (!first && cf) { status("Some settings need a look", true); cf.focus(); return; }
+      status(r.errors.media && !first ? r.errors.media : "Some details need a look", true); first ? first.focus() : $("#media").focus(); return; }
+    return status(r.code === "missing" ? "This draft was removed in another tab." : "This browser would not save. Try freeing some space.", true);
+  }
+  cur = S.get(cur.id); dirty = false; $("#note").value = ""; $("#cancel").disabled = true; if (!job) S.gc(); if (Object.keys(cfgErr).length) showCfgErrors({});
+  status(r.changed ? `Saved · revision ${r.rev}` : `No changes to save · revision ${r.rev}`); renderSide();
+}
+function guard(fn) { if (!dirty) { fn(); return true; } confirmIn("#cf", "You have unsaved changes. Leave without saving?", "Leave", () => { dirty = false; fn(); }); return false; }
+function confirmIn(sel, text, yes, fn) {
+  const box = $(sel); box.innerHTML = `<div class="confirm" role="alertdialog" aria-labelledby="cfq"><p id="cfq" style="margin:0">${esc(text)}</p><div class="bar"><button class="btn danger" type="button" data-y>${esc(yes)}</button><button class="btn ghost" type="button" data-n>Keep editing</button></div></div>`;
+  box.querySelector("[data-y]").onclick = () => { box.innerHTML = ""; fn(); };
+  box.querySelector("[data-n]").onclick = () => { box.innerHTML = ""; };
+  box.querySelector("[data-n]").focus();
+}
+function renderSide() {
+  const revs = S.revisions(cur.id), pvs = S.previews(cur.id), reps = S.replies(cur.id);
+  $("#revs").innerHTML = revs.map(r => `<li><span class="t"><b>Revision ${r.rev}${r.rev === cur.rev ? ` <span class="chip live">current</span>` : ""}</b><small>${esc(when(r.at))}${r.note ? " · " + esc(r.note) : ""}</small></span>
+    ${r.rev === cur.rev ? "" : `<button class="btn ghost" type="button" data-rev="${r.rev}" aria-label="Restore revision ${r.rev}">Restore</button>`}</li>`).join("");
+  $("#revs").querySelectorAll("[data-rev]").forEach(b => b.onclick = () => {
+    const doIt = () => { const r = S.restore(cur.id, +b.dataset.rev); if (!r.ok) return status("That revision is no longer available.", true);
+      stopPick(); cur = S.get(cur.id); work = JSON.parse(JSON.stringify(cur.head)); editView(`Restored revision ${b.dataset.rev} as revision ${cur.rev}`); };
+    dirty ? confirmIn("#cf", "Restoring will discard your unsaved changes.", "Restore", doIt) : doIt(); });
+  const live = pvs.find(p => p.status === "ok");
+  $("#pvs").innerHTML = pvs.length ? `<ul class="list">${pvs.map(p => `<li data-token="${esc(p.token)}"><span class="t"><span><span class="chip ${p.status === "ok" ? "live" : p.status}">${p.status === "ok" ? "Open" : p.status === "expired" ? "Expired" : "Closed"}</span>
+      ${p.status === "ok" && p.stale ? `<span class="chip stale">Older than your latest save</span>` : ""}</span><small>From revision ${p.rev} · ${p.status === "ok" ? "open until " + esc(day(p.expires)) : "made " + esc(day(p.created))}</small></span>
+      ${p.status === "ok" ? `<span class="link"><label class="vh" for="l-${esc(p.token)}">Preview link</label><input id="l-${esc(p.token)}" readonly value="${esc(linkFor(p.token))}">
+      <button class="btn ghost" type="button" data-copy="${esc(p.token)}">Copy</button><a class="btn ghost" href="${esc(linkFor(p.token))}" target="_blank" rel="noopener" data-openpv>Open</a>
+      <button class="btn danger" type="button" data-revoke="${esc(p.token)}">Close link</button></span>` : ""}</li>`).join("")}</ul>` : `<p class="lead" style="margin:0">No preview shared yet.</p>`;
+  $("#pvs").querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { const i = $("#l-" + b.dataset.copy); let ok = false;
+    try { await navigator.clipboard.writeText(i.value); ok = true; } catch (e) { i.select(); }
+    status(ok ? "Link copied" : "Link selected. Press copy on your keyboard."); });
+  $("#pvs").querySelectorAll("[data-revoke]").forEach(b => b.onclick = () => { S.revoke(b.dataset.revoke); cur = S.get(cur.id); renderSide(); status("Preview link closed"); });
+  $("#reps").innerHTML = `${live ? `<p class="lead" style="margin-bottom:12px">Each made-up household has a personal link on the open preview. Reply as them to try it out.</p>` : `<p class="lead" style="margin-bottom:12px">Share a preview to open replies.</p>`}
+    <ul class="list">${reps.map(h => { const r = h.reply, n = r ? r.people.filter(p => Object.values(p.go).some(Boolean)).length : 0;
+      return `<li data-hid="${esc(h.id)}"><span class="t"><b>${esc(h.name)}</b><small>${esc(h.group)} · ${r ? (n ? `${n} of ${r.people.length} coming` : "Can't come") + ` · replied ${esc(when(r.at))}` : "Waiting"}${r && r.people.some(p => p.diet) ? " · " + esc(r.people.map(p => p.diet).filter(Boolean).join(", ")) : ""}${r && r.people.some(p => p.meal) ? " · Meals: " + esc(r.people.map(p => p.meal).filter(Boolean).join(", ")) : ""}${r && r.plusOne ? " · Guest: " + esc(r.plusOne.name) + (r.plusOne.meal ? " (" + esc(r.plusOne.meal) + ")" : "") : ""}${r && r.answers && Object.keys(r.answers).length ? " · " + Object.keys(r.answers).length + " answer" + (Object.keys(r.answers).length > 1 ? "s" : "") : ""}${h.plusOne ? ` <span class="chip">plus-one allowed</span>` : ""}</small></span>
+      ${live ? `<a class="btn ghost" href="${esc(linkFor(live.token, h.id))}" target="_blank" rel="noopener" data-guest="${esc(h.id)}" aria-label="Open the guest link for ${esc(h.name)}">Guest link</a>` : ""}</li>`; }).join("")}</ul>
+    <p style="margin:12px 0 0"><button class="btn ghost" type="button" id="refresh">Refresh replies</button></p>`;
+  $("#refresh").onclick = () => { cur = S.get(cur.id); renderSide(); status("Replies refreshed"); };
+}
+addEventListener("storage", e => { if (cur && e.key && e.key.startsWith(LuxDrafts.PREFIX + "rsvp.") && $("#reps")) renderSide(); });
+route();
+}
+</script>
+</body>
+</html>

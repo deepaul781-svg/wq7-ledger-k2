@@ -1,0 +1,21 @@
+/* LockIn Studio shared base: local fonts (OFL, shipped with the demo), tokens, controls. */
+@font-face{font-family:'Cormorant Garamond';src:url(../demo/fonts/cormorant-garamond-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(../demo/fonts/cormorant-garamond-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(../demo/fonts/cormorant-garamond-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Great Vibes';src:url(../demo/fonts/great-vibes-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Pinyon Script';src:url(../demo/fonts/pinyon-script-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Parisienne';src:url(../demo/fonts/parisienne-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Sacramento';src:url(../demo/fonts/sacramento-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Yeseva One';src:url(../demo/fonts/yeseva-one-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Josefin Sans';src:url(../demo/fonts/josefin-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Josefin Sans';src:url(../demo/fonts/josefin-sans-600.woff2) format('woff2');font-weight:600;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6aa5c9;outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 'Josefin Sans',system-ui,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.tag.real{background:#e5f2ea;color:#245a3c}.tag.demo{background:#fdf0d8;color:#7a4b06}.tag.soon{background:#e8eef4;color:#3d5568}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

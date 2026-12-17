@@ -1,0 +1,8 @@
+# Used by the Supabase CLI when GitHub Actions deploys the AI painter.
+project_id = "lockin"
+
+[functions.paint-theme]
+verify_jwt = false
+
+[functions.theme-status]
+verify_jwt = false
